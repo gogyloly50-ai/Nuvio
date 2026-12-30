@@ -11,7 +11,7 @@
 - Added a real Android frame extractor using `MediaMetadataRetriever`.
 - Passes the playback request headers through to remote extraction (including Authorization, Referer, User-Agent and Cookies when present).
 - Supports HTTP/HTTPS and local filesystem paths / file:// URLs.
-- Uses 50-second extraction buckets and a bounded 24 MiB LRU bitmap cache.
+- Uses 50-second extraction buckets and a bounded 24 MiB LRU bitmap cache.\n- Loads a 280 px preview first, then upgrades it to a 720 px frame when the higher-resolution extraction succeeds.
 - Shows a thumbnail and selected-time label above the seek track while scrubbing; horizontal placement is clamped to the track width.
 - Cancels obsolete coroutine requests when the selected 50-second bucket changes.
 - Does not call seekTo until the user's existing scrub-finished callback runs; the existing playback engine remains unchanged.
@@ -23,7 +23,7 @@
 - TV: the fold timeline receives the same preview source and headers; keyboard/remote behavior depends on the existing Compose Slider focus behavior.
 
 ## Known limitations
-- Progressive low-resolution-then-high-resolution replacement is not implemented; the Android extractor currently returns one 420 px-wide preview.
+- Progressive 280 px then 720 px replacement is implemented on Android; the higher-resolution frame is optional and the low-resolution preview remains if it fails.
 - Android content:// URIs, P2P streams and non-HTTP custom schemes are not handled by this extractor.
 - MediaMetadataRetriever support depends on the source container/codec and Android version; some HLS/DASH or protected streams may not yield frames even when playback works.
 - Legacy player layout's separate PlayerSeekBar is not yet wired to the overlay.
