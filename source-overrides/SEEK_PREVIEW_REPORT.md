@@ -1,46 +1,60 @@
 # Seek Preview Thumbnails — Implementation Report
 
 ## Source and build path
-- Base source: verified `Source-v1/Build-Modified.zip`.
-- Archive SHA-256: `7da45a5106226d9151211e1893bb7e9bcdbe6f060ff759ee3bb1aeec176cc070`.
-- Changes are stored under `source-overrides/` on branch `automation/android-sdk-build`.
-- The Android workflow overlays these reviewed files onto the verified archive before building.
+- Baseline: verified `Source-v1/Build-Modified.zip`.
+- Baseline SHA-256: `7da45a5106226d9151211e1893bb7e9bcdbe6f060ff759ee3bb1aeec176cc070`.
+- Changes are maintained on branch `automation/android-sdk-build` under `source-overrides/`.
+- The GitHub Actions workflow overlays the reviewed changes onto the checksum-verified baseline before building.
+- The workflow is configured to publish a progress/verification pre-release with source overrides and report even when the build fails. Successful builds add the full modified source archive, APK, report and checksums.
 
 ## Implemented in this iteration
 - Connected the active stream URL and request headers to the standard and fold-device player timelines.
-- Added a real Android frame extractor using `MediaMetadataRetriever`.
-- Passes the playback request headers through to remote extraction (including Authorization, Referer, User-Agent and Cookies when present).
-- Supports HTTP/HTTPS and local filesystem paths / file:// URLs.
-- Uses a shared, tested 50-second extraction-bucket policy and a bounded 24 MiB LRU bitmap cache.\n- Loads a 280 px preview first, then upgrades it to a 720 px frame when the higher-resolution extraction succeeds.
-- Shows a thumbnail and selected-time label above the seek track while scrubbing; horizontal placement is clamped to the track width.
-- Cancels obsolete coroutine requests when the selected 50-second bucket changes; extraction no longer uses a global mutex that could queue a new seek behind an old one.
-- Does not call seekTo until the user's existing scrub-finished callback runs; the existing playback engine remains unchanged.
+- Added real Android frame extraction with `MediaMetadataRetriever`.
+- Passes the playback headers to remote extraction, including Authorization, Referer, User-Agent and Cookies when supplied by the player.
+- Supports HTTP/HTTPS URLs and local filesystem paths / `file://` URLs.
+- Uses a shared 50-second extraction bucket policy.
+- Loads a 280 px preview first, then upgrades to a 720 px frame when higher-resolution extraction succeeds.
+- Uses a bounded 24 MiB LRU bitmap cache keyed by source, headers, time bucket and requested resolution.
+- Cancels stale coroutine work when the selected bucket changes; no global mutex blocks a newer seek behind an old extraction.
+- Shows the thumbnail and selected timestamp above the timeline, clamped horizontally to the track.
+- Keeps actual playback position unchanged until the existing scrub-finished callback is invoked.
+- The existing playback engine, audio and subtitle paths were not replaced.
 
 ## Platform behavior
-- Android: real extraction path added.
-- iOS: current platform actual remains a safe no-preview fallback; AVFoundation extraction is not implemented or claimed as supported yet. The iOS target is separate from the Android APK and requires an Apple/Kotlin-Native build to validate.
-- Desktop: current platform actual remains a safe no-preview fallback.
-- TV: the fold timeline receives the same preview source and headers; keyboard/remote behavior depends on the existing Compose Slider focus behavior.
+- Android: implementation compiles and produces a debug APK.
+- iOS: safe no-preview fallback only. AVFoundation extraction is not implemented in this iteration. The repository has a separate iOS target; it requires a macOS/Xcode Kotlin-Native build for implementation and validation.
+- Desktop: safe no-preview fallback.
+- TV: the fold timeline receives preview source and headers; physical remote behavior remains unverified.
 
 ## Known limitations
-- Progressive 280 px then 720 px replacement is implemented on Android; the higher-resolution frame is optional and the low-resolution preview remains if it fails.
-- Android content:// URIs, P2P streams and non-HTTP custom schemes are not handled by this extractor.
-- MediaMetadataRetriever support depends on the source container/codec and Android version; some HLS/DASH or protected streams may not yield frames even when playback works.
-- Legacy player layout's separate PlayerSeekBar is not yet wired to the overlay.
-- Added common unit tests for exact 50-second bucket boundaries and negative timestamp handling; execution is pending the Android/common test task.\n- No physical-device tests were run. The Higgsfield sandbox does not have Java/JDK installed, so local Gradle compilation could not run there.
-- GitHub Actions is queued/pending; no successful build or APK is claimed until the workflow completes.
+- Android `content://` URIs, P2P streams and non-HTTP custom schemes are not handled by the extractor.
+- `MediaMetadataRetriever` support depends on container/codec and Android version; some HLS/DASH or DRM-protected sources may not yield frames despite playback being available.
+- The legacy player layout's separate `PlayerSeekBar` is not yet wired to the overlay.
+- Low-resolution/high-resolution progressive extraction is implemented, but the higher-resolution request is optional and the low-resolution preview remains if it fails.
+- No physical-device tests were run for local/remote/authenticated video, rapid scrubbing, memory behavior or TV remote input.
+
+## Build and test verification
+- Baseline archive SHA-256: PASS.
+- Android Kotlin compilation: PASS.
+- Android debug APK assembly: PASS.
+- APK signature verification: PASS (Android Debug certificate, not the existing production release key).
+- APK package: `com.nuviodebug.com`, version `1.1.0-beta.11`, versionCode `169`.
+- APK size: 258,868,951 bytes.
+- APK SHA-256: `2d04acc5085db55e05cff007e937259f61a8f9b8739b9c6fe56e7d31e6e8160b`.
+- Targeted `SeekPreviewPolicyTest`: PASS, 2 tests, 0 failures, 0 errors.
+- The full Android host suite was not completed; an unrelated CPU-heavy audio-alignment test was stopped so the two seek-preview policy tests could be run independently.
+- GitHub Actions: latest hosted workflow run is pending/queued; its release automation is configured but no hosted Release asset is claimed yet.
+- Production-signed APK: NOT BUILT because the existing release signing secrets are not configured in this workflow.
+- Device playback tests: NOT RUN.
 
 ## Files changed
 - `composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerTimeline.kt`
 - `composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt`
 - `composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/FoldControls.kt`
 - `composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerScreenRuntimeUi.kt`
+- `composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/SeekPreviewPolicy.kt`
+- `composeApp/src/commonTest/kotlin/com/nuvio/app/features/player/SeekPreviewPolicyTest.kt`
 - `composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/PlayerSeekThumbnail.android.kt`
+- `composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSeekThumbnail.ios.kt` (safe fallback signature)
+- `composeApp/src/desktopMain/kotlin/com/nuvio/app/features/player/PlayerSeekThumbnail.desktop.kt` (safe fallback signature)
 - `.github/workflows/android-build.yml`
-
-## Test status
-- Source archive integrity: PASS (SHA-256 matches Source-v1 release asset).
-- Source wiring review: PASS (standard and fold timeline paths checked).
-- Local Android compile: BLOCKED (no Java/JDK in the Higgsfield sandbox).
-- GitHub Actions Android build: PENDING.
-- Device tests (local video, remote video, authenticated headers, rapid scrubbing, TV remote, memory): NOT RUN.
