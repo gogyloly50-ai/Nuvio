@@ -42,9 +42,24 @@ jobs:
           fi
           echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
 
+      - name: Check whether the existing release signing key is configured
+        id: signing-check
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.NUVIO_RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.NUVIO_RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.NUVIO_RELEASE_KEY_PASSWORD }}
+        run: |
+          if [[ -n "$KEYSTORE_B64" && -n "$STORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Configure the existing release signing key
         id: signing
-        if: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 != '' && secrets.NUVIO_RELEASE_STORE_PASSWORD != '' && secrets.NUVIO_RELEASE_KEY_ALIAS != '' && secrets.NUVIO_RELEASE_KEY_PASSWORD != '' }}
+        if: steps.signing-check.outputs.available == 'true'
         shell: bash
         env:
           KEYSTORE_B64: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 }}
@@ -63,7 +78,7 @@ jobs:
           echo "available=true" >> "$GITHUB_OUTPUT"
 
       - name: Build signed release APK with the existing key
-        if: steps.signing.outputs.available == 'true'
+        if: steps.signing-check.outputs.available == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -75,7 +90,7 @@ jobs:
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
 
       - name: Build debug verification APK (no release key configured)
-        if: steps.signing.outputs.available != 'true'
+        if: steps.signing-check.outputs.available != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -98,7 +113,7 @@ jobs:
           retention-days: 30
 
       - name: Publish signed release to GitHub
-        if: success() && steps.signing.outputs.available == 'true'
+        if: success() && steps.signing-check.outputs.available == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: seek-preview-${{ github.run_number }}
