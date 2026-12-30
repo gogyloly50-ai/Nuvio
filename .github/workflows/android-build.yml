@@ -41,6 +41,11 @@ jobs:
             echo "Could not find gradlew in source archive." >&2
             exit 1
           fi
+          # Apply only reviewed source overrides committed to this branch. The immutable
+          # Source-v1 archive remains the baseline and is verified above on every run.
+          if [ -d "$GITHUB_WORKSPACE/source-overrides" ]; then
+            cp -a "$GITHUB_WORKSPACE/source-overrides/." "$ROOT/"
+          fi
           echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
 
       - name: Build release APK
