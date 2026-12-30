@@ -101,6 +101,31 @@ jobs:
           find androidApp/build/outputs/apk/full/debug -type f -name '*.apk' -exec cp {} "$GITHUB_WORKSPACE/output/" \;
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
 
+      - name: Package modified source and update report
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cd "$PROJECT_ROOT"
+          zip -qr "$GITHUB_WORKSPACE/output/Nuvio-SeekPreview-Source.zip" . \
+            -x '*/.gradle/*' '*/build/*' '*/.git/*' '*/local.properties' '*.jks' '*.keystore' \
+            -x '*/.kotlin/*' '*/captures/*'
+          cat > "$GITHUB_WORKSPACE/output/BUILD-REPORT.md" <<'EOF'
+          # Nuvio Seek Preview — CI Build Report
+
+          The original Source-v1 archive was checksum-verified before applying the source overrides.
+          The project was built by GitHub Actions with Java 17 and Android SDK.
+
+          The APK in this release is signed with the existing release key only when all four
+          NUVIO_RELEASE_* GitHub Actions secrets are configured. Otherwise it is a DEBUG
+          verification APK and must not be treated as an update-compatible release.
+
+          Physical-device playback tests are not performed by this CI job. See SEEK_PREVIEW_REPORT.md
+          in the source archive for implementation details and remaining platform limitations.
+          EOF
+          (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk Nuvio-SeekPreview-Source.zip > SHA256SUMS.txt)
+
       - name: Upload build outputs and report
         if: always()
         uses: actions/upload-artifact@v4
@@ -111,6 +136,27 @@ jobs:
             build-report.txt
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Publish unsigned debug verification pre-release
+        if: success() && steps.signing-check.outputs.available != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: seek-preview-verification-${{ github.run_number }}
+          name: Nuvio Seek Preview — Verification Build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          generate_release_notes: true
+          body: |
+            **Verification build only — DEBUG signed.**
+            This APK is not signed with the existing production signing key and may not install as an update over an existing release.
+            Includes the modified source archive, build report and SHA-256 checksums.
+          files: |
+            output/*.apk
+            output/Nuvio-SeekPreview-Source.zip
+            output/SHA256SUMS.txt
+            output/BUILD-REPORT.md
+            build-report.txt
+          fail_on_unmatched_files: true
 
       - name: Publish signed release to GitHub
         if: success() && steps.signing-check.outputs.available == 'true'
