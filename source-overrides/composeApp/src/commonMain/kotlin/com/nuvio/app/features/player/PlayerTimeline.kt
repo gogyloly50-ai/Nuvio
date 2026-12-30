@@ -159,7 +159,14 @@ internal fun PlayerTimeline(
                 sourceUrl = sourceUrl,
                 headers = sourceHeaders,
                 positionMs = previewRequestPosition!!,
+                maxWidth = 280,
             )
+            previewBitmap = loadPlayerSeekThumbnail(
+                sourceUrl = sourceUrl,
+                headers = sourceHeaders,
+                positionMs = previewRequestPosition!!,
+                maxWidth = 720,
+            ) ?: previewBitmap
         }
     }
 
@@ -296,4 +303,5 @@ internal expect suspend fun loadPlayerSeekThumbnail(
     sourceUrl: String,
     headers: Map<String, String>,
     positionMs: Long,
+    maxWidth: Int = 420,
 ): ImageBitmap?
