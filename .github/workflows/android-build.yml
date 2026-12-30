@@ -41,26 +41,53 @@ jobs:
             echo "Could not find gradlew in source archive." >&2
             exit 1
           fi
-          # Apply only reviewed source overrides committed to this branch. The immutable
-          # Source-v1 archive remains the baseline and is verified above on every run.
           if [ -d "$GITHUB_WORKSPACE/source-overrides" ]; then
             cp -a "$GITHUB_WORKSPACE/source-overrides/." "$ROOT/"
           fi
           echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
 
-      - name: Build release APK
+      - name: Configure the existing release signing key
+        id: signing
+        if: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 != '' && secrets.NUVIO_RELEASE_STORE_PASSWORD != '' && secrets.NUVIO_RELEASE_KEY_ALIAS != '' && secrets.NUVIO_RELEASE_KEY_PASSWORD != '' }}
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.NUVIO_RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.NUVIO_RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.NUVIO_RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$PROJECT_ROOT/nuvio-release.jks"
+          {
+            echo "NUVIO_RELEASE_STORE_FILE=nuvio-release.jks"
+            echo "NUVIO_RELEASE_STORE_PASSWORD=$STORE_PASSWORD"
+            echo "NUVIO_RELEASE_KEY_ALIAS=$KEY_ALIAS"
+            echo "NUVIO_RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> "$PROJECT_ROOT/local.properties"
+          echo "available=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build signed release APK with the existing key
+        if: steps.signing.outputs.available == 'true'
         shell: bash
         run: |
           set -euo pipefail
           cd "$PROJECT_ROOT"
           chmod +x ./gradlew
-          ./gradlew --no-daemon assembleRelease --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build-report.txt"
+          ./gradlew --no-daemon :androidApp:assembleFullRelease --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build-report.txt"
           mkdir -p "$GITHUB_WORKSPACE/output"
-          find . -type f -path "*/build/outputs/apk/*/release/*.apk" -exec cp {} "$GITHUB_WORKSPACE/output/" \;
-          if ! compgen -G "$GITHUB_WORKSPACE/output/*.apk" > /dev/null; then
-            echo "Build completed without a release APK." | tee -a "$GITHUB_WORKSPACE/build-report.txt"
-            exit 1
-          fi
+          find androidApp/build/outputs/apk/full/release -type f -name '*.apk' -exec cp {} "$GITHUB_WORKSPACE/output/" \;
+          (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
+
+      - name: Build debug verification APK (no release key configured)
+        if: steps.signing.outputs.available != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          chmod +x ./gradlew
+          ./gradlew --no-daemon :androidApp:assembleFullDebug --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build-report.txt"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          find androidApp/build/outputs/apk/full/debug -type f -name '*.apk' -exec cp {} "$GITHUB_WORKSPACE/output/" \;
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
 
       - name: Upload build outputs and report
@@ -74,12 +101,12 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Publish successful build to GitHub Release
-        if: success()
+      - name: Publish signed release to GitHub
+        if: success() && steps.signing.outputs.available == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ci-build-${{ github.run_number }}
-          name: Nuvio CI Build ${{ github.run_number }}
+          tag_name: seek-preview-${{ github.run_number }}
+          name: Nuvio Seek Preview ${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
           files: |
