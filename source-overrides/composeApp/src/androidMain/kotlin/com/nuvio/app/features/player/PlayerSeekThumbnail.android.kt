@@ -35,7 +35,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
     }.getOrNull()
     if (!isRemote && (localFile == null || !localFile.isFile)) return@withContext null
 
-    val bucketMs = (positionMs.coerceAtLeast(0L) / 50_000L) * 50_000L
+    val bucketMs = seekPreviewBucketMs(positionMs)
     val cacheKey = buildString {
         append(sourceUrl)
         append('|')
