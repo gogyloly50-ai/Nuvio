@@ -13,12 +13,12 @@
 - Supports HTTP/HTTPS and local filesystem paths / file:// URLs.
 - Uses 50-second extraction buckets and a bounded 24 MiB LRU bitmap cache.\n- Loads a 280 px preview first, then upgrades it to a 720 px frame when the higher-resolution extraction succeeds.
 - Shows a thumbnail and selected-time label above the seek track while scrubbing; horizontal placement is clamped to the track width.
-- Cancels obsolete coroutine requests when the selected 50-second bucket changes.
+- Cancels obsolete coroutine requests when the selected 50-second bucket changes; extraction no longer uses a global mutex that could queue a new seek behind an old one.
 - Does not call seekTo until the user's existing scrub-finished callback runs; the existing playback engine remains unchanged.
 
 ## Platform behavior
 - Android: real extraction path added.
-- iOS: current platform actual remains a safe no-preview fallback; AVFoundation extraction is not implemented in this iteration.
+- iOS: current platform actual remains a safe no-preview fallback; AVFoundation extraction is not implemented or claimed as supported yet. The iOS target is separate from the Android APK and requires an Apple/Kotlin-Native build to validate.
 - Desktop: current platform actual remains a safe no-preview fallback.
 - TV: the fold timeline receives the same preview source and headers; keyboard/remote behavior depends on the existing Compose Slider focus behavior.
 
