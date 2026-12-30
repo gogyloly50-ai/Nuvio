@@ -9,10 +9,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: nuvio-android-build
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
