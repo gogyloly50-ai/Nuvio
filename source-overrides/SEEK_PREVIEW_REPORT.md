@@ -11,7 +11,7 @@
 - Added a real Android frame extractor using `MediaMetadataRetriever`.
 - Passes the playback request headers through to remote extraction (including Authorization, Referer, User-Agent and Cookies when present).
 - Supports HTTP/HTTPS and local filesystem paths / file:// URLs.
-- Uses 50-second extraction buckets and a bounded 24 MiB LRU bitmap cache.\n- Loads a 280 px preview first, then upgrades it to a 720 px frame when the higher-resolution extraction succeeds.
+- Uses a shared, tested 50-second extraction-bucket policy and a bounded 24 MiB LRU bitmap cache.\n- Loads a 280 px preview first, then upgrades it to a 720 px frame when the higher-resolution extraction succeeds.
 - Shows a thumbnail and selected-time label above the seek track while scrubbing; horizontal placement is clamped to the track width.
 - Cancels obsolete coroutine requests when the selected 50-second bucket changes; extraction no longer uses a global mutex that could queue a new seek behind an old one.
 - Does not call seekTo until the user's existing scrub-finished callback runs; the existing playback engine remains unchanged.
@@ -27,7 +27,7 @@
 - Android content:// URIs, P2P streams and non-HTTP custom schemes are not handled by this extractor.
 - MediaMetadataRetriever support depends on the source container/codec and Android version; some HLS/DASH or protected streams may not yield frames even when playback works.
 - Legacy player layout's separate PlayerSeekBar is not yet wired to the overlay.
-- No physical-device tests were run. The Higgsfield sandbox does not have Java/JDK installed, so local Gradle compilation could not run there.
+- Added common unit tests for exact 50-second bucket boundaries and negative timestamp handling; execution is pending the Android/common test task.\n- No physical-device tests were run. The Higgsfield sandbox does not have Java/JDK installed, so local Gradle compilation could not run there.
 - GitHub Actions is queued/pending; no successful build or APK is claimed until the workflow completes.
 
 ## Files changed
