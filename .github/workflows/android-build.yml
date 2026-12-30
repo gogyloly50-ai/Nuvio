@@ -28,6 +28,14 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Preserve implementation progress for Releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          zip -qr "$GITHUB_WORKSPACE/output/Nuvio-SeekPreview-Source-Overrides.zip" source-overrides
+          cp source-overrides/SEEK_PREVIEW_REPORT.md "$GITHUB_WORKSPACE/output/SEEK_PREVIEW_REPORT.md"
+
       - name: Download and verify original source archive
         shell: bash
         run: |
@@ -141,39 +149,29 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Publish unsigned debug verification pre-release
-        if: success() && steps.signing-check.outputs.available != 'true'
+      - name: Publish progress and build outputs to GitHub Releases
+        if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: seek-preview-verification-${{ github.run_number }}
-          name: Nuvio Seek Preview — Verification Build ${{ github.run_number }}
+          tag_name: seek-preview-${{ github.run_number }}
+          name: Nuvio Seek Preview — Build ${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           prerelease: true
           generate_release_notes: true
           body: |
-            **Verification build only — DEBUG signed.**
-            This APK is not signed with the existing production signing key and may not install as an update over an existing release.
-            Includes the modified source archive, build report and SHA-256 checksums.
-          files: |
-            output/*.apk
-            output/Nuvio-SeekPreview-Source.zip
-            output/SHA256SUMS.txt
-            output/BUILD-REPORT.md
-            build-report.txt
-          fail_on_unmatched_files: true
+            **Build result:** ${{ job.status }}
 
-      - name: Publish signed release to GitHub
-        if: success() && steps.signing-check.outputs.available == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: seek-preview-${{ github.run_number }}
-          name: Nuvio Seek Preview ${{ github.run_number }}
-          target_commitish: ${{ github.sha }}
-          generate_release_notes: true
+            **Signing:** ${{ steps.signing-check.outputs.available == 'true' && 'Existing release key configured' || 'DEBUG verification key only — not update-compatible' }}
+
+            This progress release always includes the implementation source overrides and implementation report.
+            When the Android build succeeds it also includes the full modified source archive, APK, build report and SHA-256 checksums.
+            No physical-device tests are implied by a successful CI build.
           files: |
-            output/*.apk
+            output/Nuvio-SeekPreview-Source-Overrides.zip
+            output/SEEK_PREVIEW_REPORT.md
             output/Nuvio-SeekPreview-Source.zip
+            output/*.apk
             output/SHA256SUMS.txt
             output/BUILD-REPORT.md
             build-report.txt
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: false
