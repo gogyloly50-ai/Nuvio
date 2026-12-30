@@ -177,7 +177,7 @@ internal fun PlayerTimeline(
                 val position = value.toLong().coerceIn(0L, durationMs)
                 scrubPosition = position
                 previewPosition = position
-                previewRequestPosition = (position / 50_000L) * 50_000L
+                previewRequestPosition = seekPreviewBucketMs(position)
                 onScrubChange(position)
             },
             onValueChangeFinished = {
