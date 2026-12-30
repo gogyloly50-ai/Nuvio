@@ -1,0 +1,84 @@
+name: Nuvio Android Build
+
+on:
+  push:
+    branches:
+      - "automation/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nuvio-android-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Download and verify original source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v1/Build-Modified.zip" -o "$RUNNER_TEMP/Build-Modified.zip"
+          echo "7da45a5106226d9151211e1893bb7e9bcdbe6f060ff759ee3bb1aeec176cc070  $RUNNER_TEMP/Build-Modified.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/nuvio-src"
+          unzip -q "$RUNNER_TEMP/Build-Modified.zip" -d "$RUNNER_TEMP/nuvio-src"
+          ROOT="$(find "$RUNNER_TEMP/nuvio-src" -type f -name gradlew -print -quit | xargs -r dirname)"
+          if [ -z "$ROOT" ]; then
+            echo "Could not find gradlew in source archive." >&2
+            exit 1
+          fi
+          echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleRelease --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build-report.txt"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          find . -type f -path "*/build/outputs/apk/*/release/*.apk" -exec cp {} "$GITHUB_WORKSPACE/output/" \;
+          if ! compgen -G "$GITHUB_WORKSPACE/output/*.apk" > /dev/null; then
+            echo "Build completed without a release APK." | tee -a "$GITHUB_WORKSPACE/build-report.txt"
+            exit 1
+          fi
+          (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
+
+      - name: Upload build outputs and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuvio-build-${{ github.run_number }}
+          path: |
+            output/
+            build-report.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish successful build to GitHub Release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ci-build-${{ github.run_number }}
+          name: Nuvio CI Build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          files: |
+            output/*.apk
+            output/SHA256SUMS.txt
+            build-report.txt
+          fail_on_unmatched_files: true
