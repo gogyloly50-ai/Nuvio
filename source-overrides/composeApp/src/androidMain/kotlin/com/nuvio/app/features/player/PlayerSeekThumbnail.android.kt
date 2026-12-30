@@ -22,6 +22,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
     sourceUrl: String,
     headers: Map<String, String>,
     positionMs: Long,
+    maxWidth: Int,
 ): ImageBitmap? = playerSeekThumbnailMutex.withLock {
     withContext(Dispatchers.IO) {
     val isRemote = sourceUrl.startsWith("https://", ignoreCase = true) ||
@@ -42,7 +43,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
         headers.toSortedMap(String.CASE_INSENSITIVE_ORDER).forEach { (key, value) ->
             append(key.lowercase()).append(':').append(value).append(';')
         }
-        append('|').append(bucketMs)
+        append('|').append(bucketMs).append('|').append(maxWidth.coerceIn(120, 1280))
     }
     playerSeekThumbnailCache.get(cacheKey)?.let { return@withContext it.asImageBitmap() }
 
@@ -57,7 +58,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
                     bucketMs * 1_000L,
                     MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
                 ) ?: return@withContext null
-                val targetWidth = 420
+                val targetWidth = maxWidth.coerceIn(120, 1280)
                 val targetHeight = (frame.height * (targetWidth.toFloat() / frame.width)).toInt().coerceAtLeast(1)
                 val scaled = if (frame.width > targetWidth) {
                     Bitmap.createScaledBitmap(frame, targetWidth, targetHeight, true).also {
@@ -72,7 +73,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
             bucketMs * 1_000L,
             MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
         ) ?: return@withContext null
-        val targetWidth = 420
+        val targetWidth = maxWidth.coerceIn(120, 1280)
         val targetHeight = (frame.height * (targetWidth.toFloat() / frame.width)).toInt().coerceAtLeast(1)
         val scaled = if (frame.width > targetWidth) {
             Bitmap.createScaledBitmap(frame, targetWidth, targetHeight, true).also {
