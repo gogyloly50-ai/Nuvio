@@ -8,12 +8,12 @@ import java.io.FileInputStream
 import java.net.URI
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
-private val playerSeekThumbnailMutex = Mutex()
 private val playerSeekThumbnailCache = object : LruCache<String, Bitmap>(24 * 1024) {
     override fun sizeOf(key: String, value: Bitmap): Int = (value.byteCount / 1024).coerceAtLeast(1)
 }
@@ -23,8 +23,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
     headers: Map<String, String>,
     positionMs: Long,
     maxWidth: Int,
-): ImageBitmap? = playerSeekThumbnailMutex.withLock {
-    withContext(Dispatchers.IO) {
+): ImageBitmap? = withContext(Dispatchers.IO) {
     val isRemote = sourceUrl.startsWith("https://", ignoreCase = true) ||
         sourceUrl.startsWith("http://", ignoreCase = true)
     val localFile = runCatching {
@@ -45,6 +44,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
         }
         append('|').append(bucketMs).append('|').append(maxWidth.coerceIn(120, 1280))
     }
+    currentCoroutineContext().ensureActive()
     playerSeekThumbnailCache.get(cacheKey)?.let { return@withContext it.asImageBitmap() }
 
     val retriever = MediaMetadataRetriever()
@@ -58,6 +58,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
                     bucketMs * 1_000L,
                     MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
                 ) ?: return@withContext null
+                currentCoroutineContext().ensureActive()
                 val targetWidth = maxWidth.coerceIn(120, 1280)
                 val targetHeight = (frame.height * (targetWidth.toFloat() / frame.width)).toInt().coerceAtLeast(1)
                 val scaled = if (frame.width > targetWidth) {
@@ -73,6 +74,7 @@ internal actual suspend fun loadPlayerSeekThumbnail(
             bucketMs * 1_000L,
             MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
         ) ?: return@withContext null
+        currentCoroutineContext().ensureActive()
         val targetWidth = maxWidth.coerceIn(120, 1280)
         val targetHeight = (frame.height * (targetWidth.toFloat() / frame.width)).toInt().coerceAtLeast(1)
         val scaled = if (frame.width > targetWidth) {
@@ -82,10 +84,11 @@ internal actual suspend fun loadPlayerSeekThumbnail(
         } else frame
         playerSeekThumbnailCache.put(cacheKey, scaled)
         scaled.asImageBitmap()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
     } catch (_: Exception) {
         null
     } finally {
         runCatching { retriever.release() }
     }
 }
-    }
