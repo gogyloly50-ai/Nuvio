@@ -89,6 +89,14 @@ jobs:
           } >> "$PROJECT_ROOT/local.properties"
           echo "available=true" >> "$GITHUB_OUTPUT"
 
+      - name: Run seek-preview policy tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          chmod +x ./gradlew
+          ./gradlew --no-daemon :composeApp:testAndroidHostTest --tests 'com.nuvio.app.features.player.SeekPreviewPolicyTest' --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/seek-preview-tests.log"
+
       - name: Build signed release APK with the existing key
         if: steps.signing-check.outputs.available == 'true'
         shell: bash
@@ -137,6 +145,8 @@ jobs:
           in the source archive for implementation details and remaining platform limitations.
           EOF
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk Nuvio-SeekPreview-Source.zip > SHA256SUMS.txt)
+          cp "$GITHUB_WORKSPACE/seek-preview-tests.log" "$GITHUB_WORKSPACE/output/SEEK-PREVIEW-TESTS.log"
+          cp "$PROJECT_ROOT/composeApp/build/test-results/testAndroidHostTest/TEST-com.nuvio.app.features.player.SeekPreviewPolicyTest.xml" "$GITHUB_WORKSPACE/output/SEEK-PREVIEW-TESTS.xml"
 
       - name: Upload build outputs and report
         if: always()
@@ -173,5 +183,7 @@ jobs:
             output/*.apk
             output/SHA256SUMS.txt
             output/BUILD-REPORT.md
+            output/SEEK-PREVIEW-TESTS.log
+            output/SEEK-PREVIEW-TESTS.xml
             build-report.txt
           fail_on_unmatched_files: false
