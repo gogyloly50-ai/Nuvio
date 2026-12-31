@@ -1,13 +1,21 @@
-# Nuvio Full Release artifacts
+# Nuvio Seek Preview — Full Release artifacts
 
-Verified on 2026-12-31.
+Verified and built in Higgsfield on 2026-12-31.
 
-- [ARM64 Full Release APK package](https://d2ol7oe51mr4n9.cloudfront.net/user_3NxXj0AOUkBzmMGkhmyELQFLDfG/ddac5a4b-4a0f-499a-8755-116fef60a801.zip)
-- [Modified full source archive](https://d2ol7oe51mr4n9.cloudfront.net/user_3NxXj0AOUkBzmMGkhmyELQFLDfG/186c7d6d-282c-4020-a195-8c7cb16278c1.zip)
-- [Build report](https://d2ol7oe51mr4n9.cloudfront.net/user_3NxXj0AOUkBzmMGkhmyELQFLDfG/ac07f123-e45a-4945-ab4f-73adf891174c.md)
+- [Download Full Release package (ZIP)](https://d2ol7oe51mr4n9.cloudfront.net/user_3NxXj0AOUkBzmMGkhmyELQFLDfG/949ebc8d-b3e9-42e1-ad28-e4399f696da7.zip)
 
-ARM64 APK SHA-256: `c9f2fa0822075f7b99078aefed1cf0c7917c5c87d83d339446999bf0bce3e777`
+The package contains the signed ARM64 APK, modified full source archive, build report, SHA-256 checksums, and targeted test report.
 
-Signing certificate SHA-256: `39395ec7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43`
+- Package: `com.nuvio.app`
+- Version: `1.1.0-beta.11` (versionCode `169`)
+- Build variant: `fullRelease` (not Debug)
+- Targeted seek-preview tests: 2 passed, 0 failed
+- Release minification/resource shrinking was disabled for this build to avoid the observed R8 resource/CPU bottleneck.
+- Physical-device playback tests were not performed.
 
-Build variant: `fullRelease`; original Nuvio release certificate verified. Release minification was disabled for this build; see the report.
+SHA-256:
+- ARM64 APK: `2699000ea21b642445ab06edaa2bec57f7152f8833f5681a4c4229e8eaa84dee`
+- Modified source ZIP: `c7309bf6bceb50dab4df18bc72dd602fef38cd7fa84ba04c801d6e08cb7b6d8e`
+- Full package ZIP: `6077f66c96fc28815cb1ddfc51bb7e25a4142c5fdf109e730a1b54ebcfa6429b`
+
+Signing certificate SHA-256: `39395ec7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43` (verified against the original Nuvio release keystore).
