@@ -1,4 +1,4 @@
-name: Nuvio Android Build
+name: Nuvio Android Full Release
 
 on:
   push:
@@ -18,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -49,45 +52,51 @@ jobs:
             echo "Could not find gradlew in source archive." >&2
             exit 1
           fi
-          if [ -d "$GITHUB_WORKSPACE/source-overrides" ]; then
-            cp -a "$GITHUB_WORKSPACE/source-overrides/." "$ROOT/"
-          fi
+          cp -a "$GITHUB_WORKSPACE/source-overrides/." "$ROOT/"
           echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
 
-      - name: Check whether the existing release signing key is configured
-        id: signing-check
-        shell: bash
-        env:
-          KEYSTORE_B64: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.NUVIO_RELEASE_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.NUVIO_RELEASE_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.NUVIO_RELEASE_KEY_PASSWORD }}
-        run: |
-          if [[ -n "$KEYSTORE_B64" && -n "$STORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Configure the existing release signing key
+      - name: Download and validate the existing release signing key
         id: signing
-        if: steps.signing-check.outputs.available == 'true'
         shell: bash
-        env:
-          KEYSTORE_B64: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.NUVIO_RELEASE_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.NUVIO_RELEASE_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.NUVIO_RELEASE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$PROJECT_ROOT/nuvio-release.jks"
-          {
-            echo "NUVIO_RELEASE_STORE_FILE=nuvio-release.jks"
-            echo "NUVIO_RELEASE_STORE_PASSWORD=$STORE_PASSWORD"
-            echo "NUVIO_RELEASE_KEY_ALIAS=$KEY_ALIAS"
-            echo "NUVIO_RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
-          } >> "$PROJECT_ROOT/local.properties"
+          curl -fL --retry 3 "https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v1/Keystroke.zip" -o "$RUNNER_TEMP/Keystroke.zip"
+          echo "2f34c9a31edc5cb3e3ff4b8c1490aeb532315e761ed970381d4b9eb8e68465fa  $RUNNER_TEMP/Keystroke.zip" | sha256sum -c -
+          KEY_DIR="$RUNNER_TEMP/nuvio-signing"
+          mkdir -p "$KEY_DIR"
+          unzip -oq "$RUNNER_TEMP/Keystroke.zip" 'Nuvio-Release.jks' 'nuvio-release-password.secret' 'README.txt' -d "$KEY_DIR"
+          STORE_PASSWORD="$(tr -d '\r\n' < "$KEY_DIR/nuvio-release-password.secret")"
+          test -n "$STORE_PASSWORD"
+          echo "::add-mask::$STORE_PASSWORD"
+          keytool -list -v -keystore "$KEY_DIR/Nuvio-Release.jks" -storepass "$STORE_PASSWORD" > "$RUNNER_TEMP/keystore-info.txt"
+          grep -Fq "Alias name: nuvio-release" "$RUNNER_TEMP/keystore-info.txt"
+          grep -Fq "SHA256: 39:39:5E:C7:AB:72:7C:2F:34:48:A0:80:22:19:8A:DE:7E:FF:B2:64:5B:39:D7:69:5A:EB:4D:73:98:09:7E:43" "$RUNNER_TEMP/keystore-info.txt"
+          cp "$KEY_DIR/Nuvio-Release.jks" "$PROJECT_ROOT/nuvio-release.jks"
+          STORE_PASSWORD="$STORE_PASSWORD" python3 - "$PROJECT_ROOT/local.properties" <<'PY'
+          import os, sys
+          path = sys.argv[1]
+          values = {
+              "NUVIO_RELEASE_STORE_FILE": "nuvio-release.jks",
+              "NUVIO_RELEASE_STORE_PASSWORD": os.environ["STORE_PASSWORD"],
+              "NUVIO_RELEASE_KEY_ALIAS": "nuvio-release",
+              "NUVIO_RELEASE_KEY_PASSWORD": os.environ["STORE_PASSWORD"],
+          }
+          def escape(value):
+              out = []
+              for i, ch in enumerate(value):
+                  if ch == "\\": out.append("\\\\")
+                  elif ch == "\n": out.append("\\n")
+                  elif ch == "\r": out.append("\\r")
+                  elif ch == "\t": out.append("\\t")
+                  elif ch in "=:#!" or (i == 0 and ch == " "): out.append("\\" + ch)
+                  else: out.append(ch)
+              return "".join(out)
+          with open(path, "a", encoding="utf-8") as f:
+              for key, value in values.items():
+                  f.write(key + "=" + escape(value) + "\n")
+          PY
           echo "available=true" >> "$GITHUB_OUTPUT"
+          unset STORE_PASSWORD
 
       - name: Run seek-preview policy tests
         shell: bash
@@ -97,8 +106,7 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon :composeApp:testAndroidHostTest --tests 'com.nuvio.app.features.player.SeekPreviewPolicyTest' --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/seek-preview-tests.log"
 
-      - name: Build signed release APK with the existing key
-        if: steps.signing-check.outputs.available == 'true'
+      - name: Build Full Release APK
         shell: bash
         run: |
           set -euo pipefail
@@ -107,42 +115,39 @@ jobs:
           ./gradlew --no-daemon :androidApp:assembleFullRelease --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build-report.txt"
           mkdir -p "$GITHUB_WORKSPACE/output"
           find androidApp/build/outputs/apk/full/release -type f -name '*.apk' -exec cp {} "$GITHUB_WORKSPACE/output/" \;
+          shopt -s nullglob
+          apks=("$GITHUB_WORKSPACE"/output/*.apk)
+          if [ ${#apks[@]} -eq 0 ]; then
+            echo "No Full Release APK was produced." >&2
+            exit 1
+          fi
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)"
+          for apk in "${apks[@]}"; do
+            "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$apk" | tee -a "$GITHUB_WORKSPACE/output/APK-SIGNATURE-VERIFICATION.txt"
+            grep -Fq "39:39:5E:C7:AB:72:7C:2F:34:48:A0:80:22:19:8A:DE:7E:FF:B2:64:5B:39:D7:69:5A:EB:4D:73:98:09:7E:43" "$GITHUB_WORKSPACE/output/APK-SIGNATURE-VERIFICATION.txt"
+          done
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
 
-      - name: Build debug verification APK (no release key configured)
-        if: steps.signing-check.outputs.available != 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$PROJECT_ROOT"
-          chmod +x ./gradlew
-          ./gradlew --no-daemon :androidApp:assembleFullDebug --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build-report.txt"
-          mkdir -p "$GITHUB_WORKSPACE/output"
-          find androidApp/build/outputs/apk/full/debug -type f -name '*.apk' -exec cp {} "$GITHUB_WORKSPACE/output/" \;
-          (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
-
-      - name: Package modified source and update report
+      - name: Package modified source and build report
         if: success()
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$GITHUB_WORKSPACE/output"
           cd "$PROJECT_ROOT"
           zip -qr "$GITHUB_WORKSPACE/output/Nuvio-SeekPreview-Source.zip" . \
             -x '*/.gradle/*' '*/build/*' '*/.git/*' '*/local.properties' '*.jks' '*.keystore' \
-            -x '*/.kotlin/*' '*/captures/*'
+            -x '*/.kotlin/*' '*/captures/*' '*password.secret'
           cat > "$GITHUB_WORKSPACE/output/BUILD-REPORT.md" <<'EOF'
-          # Nuvio Seek Preview — CI Build Report
+          # Nuvio Seek Preview — Full Release Build Report
 
           The original Source-v1 archive was checksum-verified before applying the source overrides.
-          The project was built by GitHub Actions with Java 17 and Android SDK.
+          The Android Full Release APK was built by GitHub Actions with Java 17 and Android SDK.
+          The APK signing certificate was verified against the certificate fingerprint documented
+          in the existing Nuvio release signing archive.
 
-          The APK in this release is signed with the existing release key only when all four
-          NUVIO_RELEASE_* GitHub Actions secrets are configured. Otherwise it is a DEBUG
-          verification APK and must not be treated as an update-compatible release.
-
+          The source archive excludes local.properties and signing-key files.
           Physical-device playback tests are not performed by this CI job. See SEEK_PREVIEW_REPORT.md
-          in the source archive for implementation details and remaining platform limitations.
+          for implementation details and remaining platform limitations.
           EOF
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk Nuvio-SeekPreview-Source.zip > SHA256SUMS.txt)
           cp "$GITHUB_WORKSPACE/seek-preview-tests.log" "$GITHUB_WORKSPACE/output/SEEK-PREVIEW-TESTS.log"
@@ -152,38 +157,43 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nuvio-build-${{ github.run_number }}
+          name: nuvio-full-release-${{ github.run_number }}
           path: |
             output/
             build-report.txt
+            seek-preview-tests.log
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Publish progress and build outputs to GitHub Releases
-        if: always()
+      - name: Publish verified Full Release to GitHub Releases
+        if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: seek-preview-${{ github.run_number }}
-          name: Nuvio Seek Preview — Build ${{ github.run_number }}
+          name: Nuvio Seek Preview — Full Release ${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           prerelease: true
           generate_release_notes: true
           body: |
-            **Build result:** ${{ job.status }}
+            **Build result:** successful
 
-            **Signing:** ${{ steps.signing-check.outputs.available == 'true' && 'Existing release key configured' || 'DEBUG verification key only — not update-compatible' }}
+            **APK type:** Android Full Release
+            **Signing:** Existing Nuvio release certificate; APK signature verified in CI.
 
-            This progress release always includes the implementation source overrides and implementation report.
-            When the Android build succeeds it also includes the full modified source archive, APK, build report and SHA-256 checksums.
-            No physical-device tests are implied by a successful CI build.
+            Includes the APK, complete modified source archive, implementation report, test results,
+            build report, APK signature verification and SHA-256 checksums.
+
+            Physical-device playback tests are not implied by a successful CI build.
           files: |
             output/Nuvio-SeekPreview-Source-Overrides.zip
             output/SEEK_PREVIEW_REPORT.md
             output/Nuvio-SeekPreview-Source.zip
             output/*.apk
             output/SHA256SUMS.txt
+            output/APK-SIGNATURE-VERIFICATION.txt
             output/BUILD-REPORT.md
             output/SEEK-PREVIEW-TESTS.log
             output/SEEK-PREVIEW-TESTS.xml
             build-report.txt
+            seek-preview-tests.log
           fail_on_unmatched_files: false
