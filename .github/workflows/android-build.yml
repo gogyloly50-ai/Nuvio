@@ -110,6 +110,7 @@ jobs:
           EOF
           # Fail closed if the generated Android client config is missing.
           cd "$PROJECT_ROOT"
+          chmod +x ./gradlew
           ./gradlew --no-daemon --no-configuration-cache :composeApp:generateRuntimeConfigs
           CONFIG="$PROJECT_ROOT/composeApp/build/generated/runtime-config/kotlin/com/nuvio/app/core/network/SupabaseConfig.kt"
           grep -Fq 'const val URL = "https://api.nuvio.tv"' "$CONFIG"
