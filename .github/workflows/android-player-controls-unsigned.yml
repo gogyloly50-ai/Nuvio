@@ -72,8 +72,8 @@ jobs:
           ./gradlew --no-daemon --no-configuration-cache -PreleaseMinifyEnabled=false :androidApp:assembleFullRelease --stacktrace
           mkdir -p "$GITHUB_WORKSPACE/output"
           find androidApp/build/outputs/apk/full/release -type f -name '*.apk' -print0 | while IFS= read -r -d '' apk; do
-            abi="$(basename "$(dirname "$apk")")"
-            cp "$apk" "$GITHUB_WORKSPACE/output/Nuvio-FullRelease-Unsigned-${abi}.apk"
+            apk_name="$(basename "$apk" .apk)"
+            cp "$apk" "$GITHUB_WORKSPACE/output/Nuvio-${apk_name}-Unsigned.apk"
           done
           shopt -s nullglob
           apks=("$GITHUB_WORKSPACE"/output/*.apk)
