@@ -1,9 +1,6 @@
 name: Nuvio Player Controls Full Release
 
 on:
-  push:
-    branches:
-      - player-controls-glass
   workflow_dispatch:
 
 permissions:
