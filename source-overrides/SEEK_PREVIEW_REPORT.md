@@ -51,3 +51,5 @@ The build used `-PreleaseMinifyEnabled=false`. R8 minification remained CPU-boun
 
 ## Source archive hygiene
 The attached source archive includes the full modified project and report, but excludes local.properties, keystores, password files, Gradle caches and generated build directories.
+
+CI follow-up: APK signing verification now matches the actual apksigner output format.
