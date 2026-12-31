@@ -99,6 +99,15 @@ jobs:
           echo "available=true" >> "$GITHUB_OUTPUT"
           unset STORE_PASSWORD
 
+      - name: Inspect player source imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '--- FoldControls.kt first 100 lines ---'
+          sed -n '1,100p' "$PROJECT_ROOT/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/FoldControls.kt"
+          echo '--- PlayerControls.kt first 50 lines ---'
+          sed -n '1,50p' "$PROJECT_ROOT/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt"
+
       - name: Run seek-preview policy tests
         shell: bash
         run: |
