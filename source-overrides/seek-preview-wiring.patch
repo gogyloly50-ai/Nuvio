@@ -1,0 +1,60 @@
+--- composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt
++++ composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt
+@@ -129,6 +129,8 @@
+     onOpenInExternalPlayer: (() -> Unit)? = null,
+     castSourceUrl: String? = null,
+     castPositionMs: Long = 0L,
++    seekPreviewSourceUrl: String? = null,
++    seekPreviewSourceHeaders: Map<String, String> = emptyMap(),
+     onSubmitIntroClick: (() -> Unit)? = null,
+     onSwitchEngineClick: (() -> Unit)? = null,
+     onStreamInfoClick: () -> Unit = {},
+@@ -151,6 +153,8 @@
+             episodeTitle = episodeTitle,
+             playbackSnapshot = playbackSnapshot,
+             displayedPositionMs = displayedPositionMs,
++            seekPreviewSourceUrl = seekPreviewSourceUrl,
++            seekPreviewSourceHeaders = seekPreviewSourceHeaders,
+             badges = badges,
+             resizeMode = resizeMode,
+             showRemainingTime = showRemainingTime,
+@@ -373,6 +377,8 @@
+                             onScrubFinished(it)
+                         },
+                         chapters = chapters,
++                        sourceUrl = seekPreviewSourceUrl,
++                        sourceHeaders = seekPreviewSourceHeaders,
+                     )
+                     PlayerControlActions(
+                         playbackSnapshot = playbackSnapshot,
+--- composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/FoldControls.kt
++++ composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/FoldControls.kt
+@@ -106,6 +106,8 @@
+     episodeTitle: String?,
+     playbackSnapshot: PlayerPlaybackSnapshot,
+     displayedPositionMs: Long,
++    seekPreviewSourceUrl: String? = null,
++    seekPreviewSourceHeaders: Map<String, String> = emptyMap(),
+     badges: List<StreamBadge>,
+     resizeMode: PlayerResizeMode,
+     showRemainingTime: Boolean,
+@@ -504,6 +506,8 @@
+             displayedPositionMs = displayedPositionMs,
+             onScrubChange = onScrubChange,
+             onScrubFinished = onScrubFinished,
++            sourceUrl = seekPreviewSourceUrl,
++            sourceHeaders = seekPreviewSourceHeaders,
+             modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
+         )
+         TimeLabel(
+--- composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerScreenRuntimeUi.kt
++++ composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerScreenRuntimeUi.kt
+@@ -472,6 +472,8 @@
+             onChaptersClick = if (chapters.isNotEmpty()) { { openChaptersPanel() } } else null,
+             castSourceUrl = activeSourceUrl,
+             castPositionMs = playbackSnapshot.positionMs,
++            seekPreviewSourceUrl = activeSourceUrl,
++            seekPreviewSourceHeaders = activeSourceHeaders,
+             onOpenInExternalPlayer = args.onOpenInExternalPlayer
+                 // External players cannot be handed ClearKey keys.
+                 ?.takeUnless { ServerStreams.isServerSourceId(activeProviderAddonId) || activeStream?.behaviorHints?.clearKeys != null }
