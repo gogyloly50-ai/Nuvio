@@ -38,7 +38,25 @@
      badges: List<StreamBadge>,
      resizeMode: PlayerResizeMode,
      showRemainingTime: Boolean,
-@@ -504,6 +506,8 @@
+@@ -305,6 +307,8 @@
+                     playbackSnapshot = playbackSnapshot,
+                     displayedPositionMs = displayedPositionMs,
+                     showRemainingTime = showRemainingTime,
++                    seekPreviewSourceUrl = seekPreviewSourceUrl,
++                    seekPreviewSourceHeaders = seekPreviewSourceHeaders,
+                     onScrubChange = onScrubChange,
+                     onScrubFinished = {
+                         onInteraction()
+@@ -489,6 +493,8 @@
+     playbackSnapshot: PlayerPlaybackSnapshot,
+     displayedPositionMs: Long,
+     showRemainingTime: Boolean,
++    seekPreviewSourceUrl: String?,
++    seekPreviewSourceHeaders: Map<String, String>,
+     onScrubChange: (Long) -> Unit,
+     onScrubFinished: (Long) -> Unit,
+     onRuntimeClick: () -> Unit,
+@@ -504,6 +510,8 @@
              displayedPositionMs = displayedPositionMs,
              onScrubChange = onScrubChange,
              onScrubFinished = onScrubFinished,
