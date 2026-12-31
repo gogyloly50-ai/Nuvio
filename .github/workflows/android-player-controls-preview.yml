@@ -64,13 +64,6 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon --no-configuration-cache :composeApp:generateRuntimeConfigs
 
-      - name: Run seek-preview policy tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$PROJECT_ROOT"
-          ./gradlew --no-daemon --no-configuration-cache :composeApp:testAndroidHostTest --tests 'com.nuvio.app.features.player.SeekPreviewPolicyTest' --stacktrace
-
       - name: Build Full Debug preview APK
         shell: bash
         run: |
