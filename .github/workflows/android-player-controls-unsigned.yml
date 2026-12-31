@@ -1,0 +1,118 @@
+name: Nuvio Full Release Unsigned Staging
+
+on:
+  push:
+    branches:
+      - player-controls-glass
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuvio-player-controls-unsigned-release
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Download and verify source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v1/Build-Modified.zip" -o "$RUNNER_TEMP/Build-Modified.zip"
+          echo "7da45a5106226d9151211e1893bb7e9bcdbe6f060ff759ee3bb1aeec176cc070  $RUNNER_TEMP/Build-Modified.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/nuvio-src"
+          unzip -q "$RUNNER_TEMP/Build-Modified.zip" -d "$RUNNER_TEMP/nuvio-src"
+          ROOT="$(find "$RUNNER_TEMP/nuvio-src" -type f -name gradlew -print -quit | xargs -r dirname)"
+          test -n "$ROOT"
+          tar -C "$GITHUB_WORKSPACE/source-overrides" \
+            --exclude='composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/FoldControls.kt' \
+            --exclude='composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt' \
+            --exclude='composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerScreenRuntimeUi.kt' \
+            -cf - . | tar -C "$ROOT" -xf -
+          patch -p0 -d "$ROOT" < "$GITHUB_WORKSPACE/source-overrides/seek-preview-wiring.patch"
+          echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
+
+      - name: Configure public runtime settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+          cat >> local.properties <<'EOF'
+          NUVIO_SUPABASE_URL=https://api.nuvio.tv
+          NUVIO_SUPABASE_ANON_KEY=sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN
+          NUVIO_SUPABASE_FALLBACK_URL=
+          EOF
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --no-configuration-cache :composeApp:generateRuntimeConfigs
+
+      - name: Build Full Release staging APKs (unsigned)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          ./gradlew --no-daemon --no-configuration-cache -PreleaseMinifyEnabled=false :androidApp:assembleFullRelease --stacktrace
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          find androidApp/build/outputs/apk/full/release -type f -name '*.apk' -print0 | while IFS= read -r -d '' apk; do
+            abi="$(basename "$(dirname "$apk")")"
+            cp "$apk" "$GITHUB_WORKSPACE/output/Nuvio-FullRelease-Unsigned-${abi}.apk"
+          done
+          shopt -s nullglob
+          apks=("$GITHUB_WORKSPACE"/output/*.apk)
+          test "${#apks[@]}" -gt 0
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)"
+          for apk in "${apks[@]}"; do
+            "$BUILD_TOOLS/aapt" dump badging "$apk" | grep -F "package: name='com.nuvio.app'" >/dev/null
+            if "$BUILD_TOOLS/apksigner" verify "$apk" >/dev/null 2>&1; then
+              echo "Expected unsigned staging APK, but a signature was found: $apk" >&2
+              exit 1
+            fi
+          done
+          (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
+
+      - name: Package modified source and reports
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          zip -qr "$GITHUB_WORKSPACE/output/Nuvio-Player-Controls-Source.zip" . \
+            -x '*/.gradle/*' '*/build/*' '*/.git/*' 'local.properties' '*/local.properties' '*.jks' '*.keystore' \
+            -x '*/.kotlin/*' '*/captures/*' '*password.secret'
+          cp "$GITHUB_WORKSPACE/source-overrides/PLAYER-CONTROLS-REPORT.md" "$GITHUB_WORKSPACE/output/PLAYER-CONTROLS-REPORT.md"
+          cat > "$GITHUB_WORKSPACE/output/BUILD-REPORT.md" <<'EOF'
+          # Nuvio Player Controls — Full Release Staging
+
+          This artifact contains Android Full Release APKs built without a signing certificate.
+          The APKs are staging outputs only and cannot be installed until signed.
+          They use the production application ID com.nuvio.app.
+          The source archive excludes local.properties and all signing material.
+          EOF
+          (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk *.zip > SHA256SUMS.txt)
+
+      - name: Upload unsigned staging artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuvio-player-controls-fullrelease-unsigned-${{ github.run_number }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 7
