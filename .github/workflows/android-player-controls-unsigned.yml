@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - player-controls-glass
+    paths:
+      - 'source-overrides/composeApp/**'
+      - 'source-overrides/seek-preview-wiring.patch'
   workflow_dispatch:
 
 permissions:
