@@ -1,6 +1,7 @@
 # Nuvio Player Controls — Change Report
 
 ## Implemented
+- Reordered the modern top toolbar visually to Back → Cast → Lock → Group, removing the extra engine-switch icon from that top row.
 - Replaced the horizontally expanding player action strip with a three-dot overflow menu using a dark translucent glass surface and subtle border.
 - Kept the primary player action visible and placed the episode-list action immediately beside it.
 - Added a nested Subtitles / Translation submenu with separate choose and toggle actions, retaining existing callbacks.
