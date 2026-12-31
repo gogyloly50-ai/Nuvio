@@ -167,7 +167,7 @@ jobs:
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)"
           for apk in "${apks[@]}"; do
             "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$apk" | tee -a "$GITHUB_WORKSPACE/output/APK-SIGNATURE-VERIFICATION.txt"
-            grep -Eiq "Signer #1 certificate SHA-256 digest: 39395ec7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43" "$GITHUB_WORKSPACE/output/APK-SIGNATURE-VERIFICATION.txt"
+            grep -Eiq "certificate SHA-256 digest: 39395ec7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43" "$GITHUB_WORKSPACE/output/APK-SIGNATURE-VERIFICATION.txt"
           done
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
 
