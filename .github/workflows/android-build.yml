@@ -102,6 +102,19 @@ jobs:
           PY
           echo "available=true" >> "$GITHUB_OUTPUT"
           unset STORE_PASSWORD
+          # Public Nuvio Cloud client configuration required by Supabase Auth.
+          cat >> "$PROJECT_ROOT/local.properties" <<'EOF'
+          NUVIO_SUPABASE_URL=https://api.nuvio.tv
+          NUVIO_SUPABASE_ANON_KEY=sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN
+          NUVIO_SUPABASE_FALLBACK_URL=
+          EOF
+          # Fail closed if the generated Android client config is missing.
+          cd "$PROJECT_ROOT"
+          ./gradlew --no-daemon --no-configuration-cache :composeApp:generateRuntimeConfigs
+          CONFIG="$PROJECT_ROOT/composeApp/build/generated/runtime-config/kotlin/com/nuvio/app/core/network/SupabaseConfig.kt"
+          grep -Fq 'const val URL = "https://api.nuvio.tv"' "$CONFIG"
+          grep -Fq 'const val ANON_KEY = "sb_publishable_' "$CONFIG"
+          test -s "$CONFIG"
 
       - name: Inspect player source imports
         shell: bash
