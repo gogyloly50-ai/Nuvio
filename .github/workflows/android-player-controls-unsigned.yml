@@ -64,16 +64,19 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon --no-configuration-cache :composeApp:generateRuntimeConfigs
 
-      - name: Build Full Release staging APKs (unsigned)
+      - name: Build Full Release staging APKs (temporary debug signature)
         shell: bash
         run: |
           set -euo pipefail
           cd "$PROJECT_ROOT"
+          cp androidApp/build.gradle.kts "$RUNNER_TEMP/androidApp.build.gradle.kts.original"
+          # Use the CI debug certificate only to satisfy Android packaging. Re-sign locally with Keystroke before distribution.
+          sed -i 's/signingConfig = signingConfigs.getByName("release")/signingConfig = signingConfigs.getByName("debug")/' androidApp/build.gradle.kts
           ./gradlew --no-daemon --no-configuration-cache -PreleaseMinifyEnabled=false :androidApp:assembleFullRelease --stacktrace
           mkdir -p "$GITHUB_WORKSPACE/output"
           find androidApp/build/outputs/apk/full/release -type f -name '*.apk' -print0 | while IFS= read -r -d '' apk; do
             apk_name="$(basename "$apk" .apk)"
-            cp "$apk" "$GITHUB_WORKSPACE/output/Nuvio-${apk_name}-Unsigned.apk"
+            cp "$apk" "$GITHUB_WORKSPACE/output/Nuvio-${apk_name}-Staging.apk"
           done
           shopt -s nullglob
           apks=("$GITHUB_WORKSPACE"/output/*.apk)
@@ -81,12 +84,10 @@ jobs:
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)"
           for apk in "${apks[@]}"; do
             "$BUILD_TOOLS/aapt" dump badging "$apk" | grep -F "package: name='com.nuvio.app'" >/dev/null
-            if "$BUILD_TOOLS/apksigner" verify "$apk" >/dev/null 2>&1; then
-              echo "Expected unsigned staging APK, but a signature was found: $apk" >&2
-              exit 1
-            fi
+            "$BUILD_TOOLS/apksigner" verify --verbose "$apk" >/dev/null
           done
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk > SHA256SUMS.txt)
+          cp "$RUNNER_TEMP/androidApp.build.gradle.kts.original" androidApp/build.gradle.kts
 
       - name: Package modified source and reports
         if: success()
@@ -101,10 +102,10 @@ jobs:
           cat > "$GITHUB_WORKSPACE/output/BUILD-REPORT.md" <<'EOF'
           # Nuvio Player Controls — Full Release Staging
 
-          This artifact contains Android Full Release APKs built without a signing certificate.
-          The APKs are staging outputs only and cannot be installed until signed.
+          This artifact contains Android Full Release APKs temporarily signed with the CI debug certificate so Android packaging can complete without exposing release credentials.
+          These are staging outputs only. They must be re-signed with the Keystroke release certificate before distribution.
           They use the production application ID com.nuvio.app.
-          The source archive excludes local.properties and all signing material.
+          The source archive restores the original release signing configuration and excludes local.properties and all signing material.
           EOF
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk *.zip > SHA256SUMS.txt)
 
@@ -112,7 +113,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nuvio-player-controls-fullrelease-unsigned-${{ github.run_number }}
+          name: nuvio-player-controls-fullrelease-staging-${{ github.run_number }}
           path: output/
           if-no-files-found: warn
           retention-days: 7
