@@ -1,0 +1,34 @@
+name: Inspect Nuvio TV source for feature sync
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and inspect TV source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p input source output
+          curl -fL --retry 3 'https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v2/NuvioTV-modified-source-recovery.zip' -o input/source.zip
+          unzip -q input/source.zip -d source
+          ROOT="$(find source -name gradlew -type f -print -quit | xargs -r dirname)"
+          test -n "$ROOT"
+          {
+            echo "PROJECT_ROOT=$ROOT"
+            echo "=== Gradle modules ==="
+            find "$ROOT" -maxdepth 3 -name build.gradle -o -name build.gradle.kts | sort
+            echo "=== Player and network Kotlin files ==="
+            find "$ROOT" -type f -name '*.kt' | grep -Ei 'player|playback|stream|torbox|debrid|buffer|network|source|settings|theme' | sort
+            echo "=== Relevant symbols ==="
+            grep -RInE 'PlayerControl|ExoPlayer|MPV|Mpv|TorBox|Torbox|buffer|demuxer|read.?ahead|parallel|concurr|retry|Bandwidth|SeekBar|PlayerScreen|PlayerControls' "$ROOT" --include='*.kt' | head -n 1500 || true
+          } > output/source-inventory.txt
+          find "$ROOT" -type f -name '*.kt' -print0 | tar --null -T - -czf output/tv-kotlin-source.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuvio-tv-source-inspection
+          path: output/
+          retention-days: 3
