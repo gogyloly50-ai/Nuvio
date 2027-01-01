@@ -94,7 +94,9 @@ jobs:
           cp "$APK" dist/NuvioTV-Full-Release.apk
           sha256sum dist/NuvioTV-Full-Release.apk > dist/SHA256SUMS.txt
           { echo 'Build: assembleFullRelease'; echo 'Debug signing: disabled'; cat "$RUNNER_TEMP/apk-verify.txt"; } > dist/BUILD-REPORT.txt
+          cd "$PROJECT_ROOT"
+          zip -qr "$GITHUB_WORKSPACE/dist/NuvioTV-Full-Release-Source.zip" . -x "./.git/*" "./.gradle/*" "*/build/*" "*/.gradle/*"
       - name: Publish verified APK to Source-v2
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload Source-v2 dist/NuvioTV-Full-Release.apk dist/SHA256SUMS.txt dist/BUILD-REPORT.txt --clobber
+        run: gh release upload Source-v2 dist/NuvioTV-Full-Release.apk dist/NuvioTV-Full-Release-Source.zip dist/SHA256SUMS.txt dist/BUILD-REPORT.txt --clobber
