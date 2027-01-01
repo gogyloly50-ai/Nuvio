@@ -52,6 +52,10 @@ jobs:
           mkdir -p "$FONT_DIR"
           cp input/SF-Arabic.ttf "$FONT_DIR/sf_arabic.ttf"
           cp input/SF-Pro.ttf "$FONT_DIR/sf_pro.ttf"
+          cp input/SF-Arabic.ttf "$FONT_DIR/sf_regular.ttf"
+          cp input/SF-Pro.ttf "$FONT_DIR/sf_medium.ttf"
+          cp input/SF-Pro.ttf "$FONT_DIR/sf_semibold.ttf"
+          cp input/SF-Pro.ttf "$FONT_DIR/sf_bold.ttf"
       - name: Prepare release signing
         shell: bash
         run: |
