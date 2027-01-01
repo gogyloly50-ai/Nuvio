@@ -1,0 +1,313 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 40e9bf1..25f390c 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -139,8 +139,8 @@ android {
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+         minSdk = 24
+         targetSdk = 36
+-        versionCode = 1087
+-        versionName = "1.2.0-beta.8"
++        versionCode = 1088
++        versionName = "1.2.0-beta.9"
+ 
+         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
+         buildConfigField("String", "INTRODB_API_URL", "\"${localProperties.getProperty("INTRODB_API_URL", "")}\"")
+diff --git a/app/src/main/java/com/nuvio/tv/NuvioApplication.kt b/app/src/main/java/com/nuvio/tv/NuvioApplication.kt
+index f48f868..3a96654 100644
+--- a/app/src/main/java/com/nuvio/tv/NuvioApplication.kt
++++ b/app/src/main/java/com/nuvio/tv/NuvioApplication.kt
+@@ -149,8 +149,9 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
+         val weakTv = LowPowerTv.isXiaomiTvStickClass(this)
+         val imageOkHttpClient by lazy {
+             val imageDispatcher = okhttp3.Dispatcher().apply {
+-                maxRequests = if (weakTv) 16 else 32
+-                maxRequestsPerHost = if (weakTv) 8 else 16
++                // Keep image/network bursts bounded across TV hardware, not only low-power sticks.
++                maxRequests = 16
++                maxRequestsPerHost = 8
+             }
+             OkHttpClient.Builder()
+                 .dispatcher(imageDispatcher)
+@@ -237,7 +238,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
+             .precision(coil3.size.Precision.INEXACT)
+             .allowHardware(false)
+             .allowRgb565(imagePerformancePreferences.rgb565Enabled)
+-            .bitmapFactoryMaxParallelism(if (weakTv) 2 else 4)
++            .bitmapFactoryMaxParallelism(2)
+             .build()
+     }
+ }
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/player/NuvioMpvSurfaceView.kt b/app/src/main/java/com/nuvio/tv/ui/screens/player/NuvioMpvSurfaceView.kt
+index 81f7ef5..3786bba 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/player/NuvioMpvSurfaceView.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/player/NuvioMpvSurfaceView.kt
+@@ -1,5 +1,6 @@
+ package com.nuvio.tv.ui.screens.player
+ 
++import android.app.ActivityManager
+ import android.content.Context
+ import android.util.AttributeSet
+ import android.util.Log
+@@ -948,11 +949,22 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
+         mpv.setOptionString("tls-verify", "yes")
+         mpv.setOptionString("tls-ca-file", "${context.filesDir.path}/cacert.pem")
+         mpv.setOptionString("input-default-bindings", "yes")
+-        mpv.setOptionString("demuxer-max-bytes", "${64 * 1024 * 1024}")
+-        // Already mpv's default, so nothing changes for other streams: stated because Usenet
+-        // payloads must stay in memory whatever a later default or configuration says.
++        // Smart Playback: keep a 45-second forward read-ahead window for VOD/CDN/TorBox
++        // streams, sizing the byte cap to physical RAM and limiting backward cache to one quarter.
++        val memoryInfo = ActivityManager.MemoryInfo()
++        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
++        val totalRamBytes = runCatching {
++            activityManager?.getMemoryInfo(memoryInfo)
++            memoryInfo.totalMem
++        }.getOrDefault(0L)
++        val mpvCacheBytes = smartMpvCacheBytes(totalRamBytes)
++        mpv.setOptionString("cache", "yes")
++        mpv.setOptionString("cache-secs", "45")
++        mpv.setOptionString("demuxer-readahead-secs", "45")
++        mpv.setOptionString("demuxer-max-bytes", mpvCacheBytes.toString())
++        // Keep cache data in memory; do not create disk-backed cache files.
+         mpv.setOptionString("cache-on-disk", "no")
+-        mpv.setOptionString("demuxer-max-back-bytes", "${64 * 1024 * 1024}")
++        mpv.setOptionString("demuxer-max-back-bytes", (mpvCacheBytes / 4).toString())
+         mpv.setOptionString("keep-open", "yes")
+         mpv.setOptionString("softvol", "yes")
+         mpv.setOptionString("volume-max", MPV_MAX_VOLUME_PERCENT.toInt().toString())
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt b/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+index 15eda1c..5308dd0 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+@@ -615,14 +615,40 @@ internal fun PlayerRuntimeController.initializePlayer(
+                     budgetBytes = budgetBytes,
+                     allocator = allocator
+                 ).also { currentBitrateAwareLoadControl = it }
++            } else if (url.startsWith("http://", ignoreCase = true) || url.startsWith("https://", ignoreCase = true)) {
++                // Smart Playback is the memory-aware default for remote VOD (including TorBox).
++                // Explicit custom buffer settings and native performance mode above retain priority.
++                val heapMb = Runtime.getRuntime().maxMemory() / (1024L * 1024L)
++                val profile = SmartPlaybackBufferProfile.forHeap(heapMb)
++                val targetBytes = (profile.targetBufferMb.toLong() * 1024L * 1024L)
++                    .coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
++                effectiveBackBufferDurationMs = 10_000
++                currentBitrateAwareLoadControl = null
++                Log.i(
++                    PlayerRuntimeController.TAG,
++                    "SMART_PLAYBACK: heapMb=$heapMb minMs=${profile.minBufferMs} " +
++                        "maxMs=${profile.maxBufferMs} startMs=${profile.startBufferMs} " +
++                        "rebufferMs=${profile.rebufferMs} targetMb=${profile.targetBufferMb} host=${url.safeHost()}"
++                )
++                DefaultLoadControl.Builder()
++                    .setTargetBufferBytes(targetBytes)
++                    .setBufferDurationsMs(
++                        profile.minBufferMs,
++                        profile.maxBufferMs,
++                        profile.startBufferMs,
++                        profile.rebufferMs
++                    )
++                    .setPrioritizeTimeOverSizeThresholds(false)
++                    .setBackBuffer(10_000, true)
++                    .build()
+             } else {
+-                // Stock LoadControl: DefaultLoadControl configured with 1.5s back buffer so 1s rewind doesn't clear buffer.
++                // Local and non-HTTP playback keeps the existing stock load-control path.
+                 effectiveBackBufferDurationMs = 1_500
+                 currentBitrateAwareLoadControl = null
+                 Log.i(
+                     PlayerRuntimeController.TAG,
+-                    "BUFFER_GATE: engine=exo-stock master=off; DefaultLoadControl " +
+-                            "(1.5s back buffer, no VOD cache) host=${url.safeHost()}"
++                    "BUFFER_GATE: engine=exo-stock local/non-http; DefaultLoadControl " +
++                            "(1.5s back buffer) host=${url.safeHost()}"
+                 )
+                 DefaultLoadControl.Builder()
+                     .setBackBuffer(1_500, /* retainBackBufferFromKeyframe = */ true)
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt b/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+index 2a0b8f8..4bb9717 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+@@ -3114,19 +3114,28 @@ private fun PlayerControlsOverlay(
+                         )
+                     }
+ 
+-                    if (hasSubtitleControl) {
++                    if (hasEpisodeContext) {
+                         ControlButton(
+-                            icon = Icons.Default.ClosedCaption,
+-                            iconPainter = customSubtitlePainter,
+-                            contentDescription = stringResource(R.string.cd_subtitles),
+-                            onClick = onShowSubtitleDialog,
+-                            onLongClick = onToggleSubtitles,
++                            icon = Icons.AutoMirrored.Filled.List,
++                            iconPainter = customEpisodesPainter,
++                            contentDescription = stringResource(R.string.cd_episodes),
++                            onClick = onShowEpisodesPanel,
+                             upFocusRequester = progressUpTarget,
+                             onDownKey = onHideControls,
+                             onFocused = onResetHideTimer
+                         )
+                     }
+ 
++                    ControlButton(
++                        icon = Icons.Default.SwapHoriz,
++                        iconPainter = customSourcePainter,
++                        contentDescription = stringResource(R.string.cd_sources),
++                        onClick = onShowSourcesPanel,
++                        upFocusRequester = progressUpTarget,
++                        onDownKey = onHideControls,
++                        onFocused = onResetHideTimer
++                    )
++
+                     if (hasAudioControl) {
+                         ControlButton(
+                             icon = Icons.AutoMirrored.Filled.VolumeUp,
+@@ -3139,45 +3148,24 @@ private fun PlayerControlsOverlay(
+                         )
+                     }
+ 
+-                    if (uiState.chapters.isNotEmpty() && !isLivePlayback) {
+-                        ControlButton(
+-                            icon = Icons.AutoMirrored.Filled.Toc,
+-                            contentDescription = stringResource(R.string.player_chapters),
+-                            onClick = onShowChaptersPanel,
+-                            upFocusRequester = progressUpTarget,
+-                            onDownKey = onHideControls,
+-                            onFocused = onResetHideTimer
+-                        )
+-                    }
+-
+-                    ControlButton(
+-                        icon = Icons.Default.SwapHoriz,
+-                        iconPainter = customSourcePainter,
+-                        contentDescription = stringResource(R.string.cd_sources),
+-                        onClick = onShowSourcesPanel,
+-                        upFocusRequester = progressUpTarget,
+-                        onDownKey = onHideControls,
+-                        onFocused = onResetHideTimer
+-                    )
+-
+-                    // In the main row: a disc's extras are easy to miss behind the more-actions button.
+-                    if (uiState.discTitles.size > 1 && uiState.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER) {
++                    if (hasSubtitleControl) {
+                         ControlButton(
+-                            icon = Icons.Default.Album,
+-                            contentDescription = stringResource(R.string.player_disc_titles),
+-                            onClick = onShowDiscTitles,
++                            icon = Icons.Default.ClosedCaption,
++                            iconPainter = customSubtitlePainter,
++                            contentDescription = stringResource(R.string.cd_subtitles),
++                            onClick = onShowSubtitleDialog,
++                            onLongClick = onToggleSubtitles,
+                             upFocusRequester = progressUpTarget,
+                             onDownKey = onHideControls,
+                             onFocused = onResetHideTimer
+                         )
+                     }
+ 
+-                    if (hasEpisodeContext) {
++                    if (uiState.chapters.isNotEmpty() && !isLivePlayback) {
+                         ControlButton(
+-                            icon = Icons.AutoMirrored.Filled.List,
+-                            iconPainter = customEpisodesPainter,
+-                            contentDescription = stringResource(R.string.cd_episodes),
+-                            onClick = onShowEpisodesPanel,
++                            icon = Icons.AutoMirrored.Filled.Toc,
++                            contentDescription = stringResource(R.string.player_chapters),
++                            onClick = onShowChaptersPanel,
+                             upFocusRequester = progressUpTarget,
+                             onDownKey = onHideControls,
+                             onFocused = onResetHideTimer
+@@ -3212,6 +3200,17 @@ private fun PlayerControlsOverlay(
+                             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
+                             verticalAlignment = Alignment.CenterVertically
+                         ) {
++                            if (uiState.discTitles.size > 1 && uiState.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER) {
++                                ControlButton(
++                                    icon = Icons.Default.Album,
++                                    contentDescription = stringResource(R.string.player_disc_titles),
++                                    onClick = onShowDiscTitles,
++                                    upFocusRequester = progressUpTarget,
++                                    onDownKey = onHideControls,
++                                    onFocused = onResetHideTimer
++                                )
++                            }
++
+                             ControlButton(
+                                 icon = Icons.Default.Speed,
+                                 contentDescription = stringResource(R.string.cd_playback_speed),
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/player/SmartPlaybackBufferProfile.kt b/app/src/main/java/com/nuvio/tv/ui/screens/player/SmartPlaybackBufferProfile.kt
+new file mode 100644
+index 0000000..0fa0378
+--- /dev/null
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/player/SmartPlaybackBufferProfile.kt
+@@ -0,0 +1,30 @@
++package com.nuvio.tv.ui.screens.player
++
++/** Memory-aware defaults for remote VOD streams. Manual buffer settings and local files keep
++ * their existing paths; this profile is only selected for HTTP(S) streams when no custom engine
++ * or native performance mode has been requested. */
++data class SmartPlaybackBufferProfile(
++    val minBufferMs: Int,
++    val maxBufferMs: Int,
++    val startBufferMs: Int,
++    val rebufferMs: Int,
++    val targetBufferMb: Int,
++) {
++    companion object {
++        fun forHeap(maxHeapMb: Long): SmartPlaybackBufferProfile = when {
++            maxHeapMb >= 512L -> SmartPlaybackBufferProfile(25_000, 75_000, 1_000, 6_000, 128)
++            maxHeapMb >= 384L -> SmartPlaybackBufferProfile(20_000, 60_000, 1_000, 5_000, 96)
++            maxHeapMb >= 256L -> SmartPlaybackBufferProfile(15_000, 45_000, 1_000, 4_000, 64)
++            else -> SmartPlaybackBufferProfile(10_000, 30_000, 1_000, 3_000, 48)
++        }
++    }
++}
++
++internal fun smartMpvCacheBytes(totalRamBytes: Long): Int {
++    val gb = 1024L * 1024L * 1024L
++    return when {
++        totalRamBytes >= 6L * gb -> 128 * 1024 * 1024
++        totalRamBytes >= 3L * gb -> 96 * 1024 * 1024
++        else -> 64 * 1024 * 1024
++    }
++}
+diff --git a/app/src/test/java/com/nuvio/tv/ui/screens/player/SmartPlaybackBufferProfileTest.kt b/app/src/test/java/com/nuvio/tv/ui/screens/player/SmartPlaybackBufferProfileTest.kt
+new file mode 100644
+index 0000000..5839e3d
+--- /dev/null
++++ b/app/src/test/java/com/nuvio/tv/ui/screens/player/SmartPlaybackBufferProfileTest.kt
+@@ -0,0 +1,32 @@
++package com.nuvio.tv.ui.screens.player
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class SmartPlaybackBufferProfileTest {
++    @Test
++    fun highHeapProfileKeepsFastStartAndDeeperRebufferReserve() {
++        val profile = SmartPlaybackBufferProfile.forHeap(512L)
++        assertEquals(1_000, profile.startBufferMs)
++        assertEquals(25_000, profile.minBufferMs)
++        assertEquals(75_000, profile.maxBufferMs)
++        assertEquals(6_000, profile.rebufferMs)
++        assertEquals(128, profile.targetBufferMb)
++    }
++
++    @Test
++    fun lowHeapProfileUsesSmallerMemoryBudget() {
++        val profile = SmartPlaybackBufferProfile.forHeap(192L)
++        assertEquals(48, profile.targetBufferMb)
++        assertTrue(profile.maxBufferMs < SmartPlaybackBufferProfile.forHeap(512L).maxBufferMs)
++    }
++
++    @Test
++    fun mpvCacheIsTieredByPhysicalMemory() {
++        val gb = 1024L * 1024L * 1024L
++        assertEquals(64 * 1024 * 1024, smartMpvCacheBytes(2L * gb))
++        assertEquals(96 * 1024 * 1024, smartMpvCacheBytes(4L * gb))
++        assertEquals(128 * 1024 * 1024, smartMpvCacheBytes(8L * gb))
++    }
++}

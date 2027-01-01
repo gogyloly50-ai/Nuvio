@@ -1,9 +1,12 @@
-name: Nuvio TV Full Release (Source-v2)
+name: Nuvio TV Smart Playback Full Release (Source-v3)
 
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/nuvio-tv-full-release.yml]
+    paths:
+      - .github/workflows/nuvio-tv-full-release.yml
+      - source-overrides/tv-smart-playback.patch
+      - source-overrides/SMART-PLAYBACK-TV-REPORT.md
   workflow_dispatch:
 
 permissions:
@@ -15,6 +18,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+
       - name: Download Source-v2 inputs
         shell: bash
         run: |
@@ -29,13 +33,16 @@ jobs:
           test -n "$ROOT"
           echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
           echo "Source root: $ROOT"
-          find "$ROOT/app/src/main/res/font" -maxdepth 1 -type f -printf '%f\n' 2>/dev/null || true
-          grep -Rho '@font/[A-Za-z0-9_]*' "$ROOT/app/src/main/res/font"/*.xml 2>/dev/null | sort -u || true
+          patch --batch --forward -p1 -d "$ROOT" < "$GITHUB_WORKSPACE/source-overrides/tv-smart-playback.patch"
+          grep -Fq 'versionCode = 1088' "$ROOT/app/build.gradle.kts"
+          grep -Fq 'versionName = "1.2.0-beta.9"' "$ROOT/app/build.gradle.kts"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
           cache: gradle
+
       - name: Install Android SDK packages
         shell: bash
         run: |
@@ -44,6 +51,7 @@ jobs:
           test -n "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
       - name: Install SF font assets
         shell: bash
         run: |
@@ -56,6 +64,7 @@ jobs:
           cp input/SF-Pro.ttf "$FONT_DIR/sf_medium.ttf"
           cp input/SF-Pro.ttf "$FONT_DIR/sf_semibold.ttf"
           cp input/SF-Pro.ttf "$FONT_DIR/sf_bold.ttf"
+
       - name: Prepare release signing
         shell: bash
         run: |
@@ -66,6 +75,8 @@ jobs:
           PASS_FILE="$(find "$RUNNER_TEMP/nuvio-signing" \( -name '*.secret' -o -iname '*password*' \) -print -quit)"
           test -n "$STORE" && test -n "$PASS_FILE"
           PASS="$(tr -d '\r\n' < "$PASS_FILE")"
+          test -n "$PASS"
+          echo "::add-mask::$PASS"
           keytool -list -keystore "$STORE" -storepass "$PASS" >/dev/null
           ALIAS="$(keytool -list -keystore "$STORE" -storepass "$PASS" 2>/dev/null | awk -F, '/PrivateKeyEntry/ {gsub(/^ +| +$/, "", $1); print $1; exit}')"
           test -n "$ALIAS"
@@ -74,6 +85,16 @@ jobs:
           echo "NUVIO_RELEASE_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
           echo "NUVIO_RELEASE_STORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
           echo "Resolved release alias: $ALIAS"
+          unset PASS
+
+      - name: Run Smart Playback unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace :app:testFullDebugUnitTest --tests 'com.nuvio.tv.ui.screens.player.SmartPlaybackBufferProfileTest' 2>&1 | tee "$GITHUB_WORKSPACE/smart-playback-tests.log"
+
       - name: Build signed Full Release
         shell: bash
         run: |
@@ -81,8 +102,9 @@ jobs:
           cd "$PROJECT_ROOT"
           chmod +x ./gradlew
           unset CI_USE_DEBUG_SIGNING
-          ./gradlew --no-daemon --stacktrace :app:assembleFullRelease
-      - name: Verify APK
+          ./gradlew --no-daemon --stacktrace :app:assembleFullRelease 2>&1 | tee "$GITHUB_WORKSPACE/build-report.log"
+
+      - name: Verify APK and package source
         shell: bash
         run: |
           set -euo pipefail
@@ -90,13 +112,66 @@ jobs:
           test -n "$APK"
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n1)"
           "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-verify.txt"
+          grep -Eiq 'certificate SHA-256 digest: 39395ec7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43' "$RUNNER_TEMP/apk-verify.txt"
           mkdir -p dist
           cp "$APK" dist/NuvioTV-Full-Release.apk
-          sha256sum dist/NuvioTV-Full-Release.apk > dist/SHA256SUMS.txt
-          { echo 'Build: assembleFullRelease'; echo 'Debug signing: disabled'; cat "$RUNNER_TEMP/apk-verify.txt"; } > dist/BUILD-REPORT.txt
+          cp "$GITHUB_WORKSPACE/source-overrides/SMART-PLAYBACK-TV-REPORT.md" dist/SMART-PLAYBACK-TV-REPORT.md
+          cp "$GITHUB_WORKSPACE/smart-playback-tests.log" dist/SMART-PLAYBACK-TV-TESTS.log
+          cp "$GITHUB_WORKSPACE/build-report.log" dist/GRADLE-BUILD-LOG.txt
+          {
+            echo '# Nuvio TV Full Release — Build 1088'
+            echo
+            echo 'Base: Source-v2 recovery source; TV Smart Playback patch applied.'
+            echo 'Version: 1.2.0-beta.9 (1088)'
+            echo 'Build task: :app:assembleFullRelease'
+            echo 'Unit test: SmartPlaybackBufferProfileTest'
+            echo 'APK signature: verified against the existing Nuvio TV release certificate.'
+            echo 'The CI build does not claim physical TV playback or live Supabase authentication testing.'
+            echo
+            cat "$RUNNER_TEMP/apk-verify.txt"
+          } > dist/BUILD-REPORT.txt
           cd "$PROJECT_ROOT"
-          zip -qr "$GITHUB_WORKSPACE/dist/NuvioTV-Full-Release-Source.zip" . -x "./.git/*" "./.gradle/*" "*/build/*" "*/.gradle/*"
-      - name: Publish verified APK to Source-v2
+          zip -qr "$GITHUB_WORKSPACE/dist/NuvioTV-Full-Release-Source.zip" . \
+            -x "./.git/*" "./.gradle/*" "*/build/*" "*/.gradle/*" "./local.properties" "*.jks" "*.keystore" "*password.secret"
+          cd "$GITHUB_WORKSPACE/dist"
+          sha256sum NuvioTV-Full-Release.apk NuvioTV-Full-Release-Source.zip BUILD-REPORT.txt SMART-PLAYBACK-TV-REPORT.md SMART-PLAYBACK-TV-TESTS.log > SHA256SUMS.txt
+
+      - name: Upload CI artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuvio-tv-smart-playback-${{ github.run_number }}
+          path: |
+            dist/
+            smart-playback-tests.log
+            build-report.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish verified Source-v3 release
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload Source-v2 dist/NuvioTV-Full-Release.apk dist/NuvioTV-Full-Release-Source.zip dist/SHA256SUMS.txt dist/BUILD-REPORT.txt --clobber
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view Source-v3 >/dev/null 2>&1; then
+            gh release upload Source-v3 \
+              dist/NuvioTV-Full-Release.apk \
+              dist/NuvioTV-Full-Release-Source.zip \
+              dist/BUILD-REPORT.txt \
+              dist/SMART-PLAYBACK-TV-REPORT.md \
+              dist/SMART-PLAYBACK-TV-TESTS.log \
+              dist/SHA256SUMS.txt --clobber
+          else
+            gh release create Source-v3 \
+              dist/NuvioTV-Full-Release.apk \
+              dist/NuvioTV-Full-Release-Source.zip \
+              dist/BUILD-REPORT.txt \
+              dist/SMART-PLAYBACK-TV-REPORT.md \
+              dist/SMART-PLAYBACK-TV-TESTS.log \
+              dist/SHA256SUMS.txt \
+              --title 'Nuvio TV — Smart Playback Full Release (Build 1088)' \
+              --notes 'Full Release APK and complete modified source. Includes Smart Playback, MPV read-ahead, player-control ordering, TV resource limits, unit-test log, build report and SHA-256 checksums. Physical TV playback and live Supabase authentication are not claimed as tested by CI.' \
+              --prerelease
+          fi
