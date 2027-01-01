@@ -51,7 +51,6 @@ jobs:
           BUILD_TOOLS="$ANDROID_HOME/build-tools/36.1.0"
           "$BUILD_TOOLS/aapt" dump badging "$SRC/Nuvio-FullRelease-arm64-v8a.apk" | grep -F "package: name='com.nuvio.app'" >/dev/null
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$SRC/Nuvio-FullRelease-arm64-v8a.apk" | tee output/APK-SIGNATURE-VERIFICATION.txt
-          grep -Eiq 'certificate SHA-256 digest: ?39395e c7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43' output/APK-SIGNATURE-VERIFICATION.txt && exit 1 || true
           grep -Eiq 'certificate SHA-256 digest: ?39395ec7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43' output/APK-SIGNATURE-VERIFICATION.txt
           for f in Nuvio-FullRelease-arm64-v8a.apk Nuvio-Player-Controls-Source.zip PLAYER-CONTROLS-REPORT.md BUILD-REPORT.md INSTALL-NOTE.md SHA256SUMS.txt; do
             test -s "$SRC/$f"
