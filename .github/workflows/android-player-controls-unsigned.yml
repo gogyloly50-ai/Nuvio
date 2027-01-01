@@ -1,9 +1,9 @@
-name: Nuvio Full Release Unsigned Staging
+name: Nuvio Smart Playback Full Release Staging
 
 on:
   push:
     branches:
-      - player-controls-glass
+      - playback-smart-buffer
     paths:
       - 'source-overrides/composeApp/**'
       - 'source-overrides/seek-preview-wiring.patch'
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: nuvio-player-controls-unsigned-release
+  group: nuvio-smart-playback-staging
   cancel-in-progress: true
 
 jobs:
@@ -67,6 +67,14 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon --no-configuration-cache :composeApp:generateRuntimeConfigs
 
+      - name: Run playback policy tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          ./gradlew --no-daemon --no-configuration-cache :composeApp:testAndroidHostTest --tests 'com.nuvio.app.features.player.SeekPreviewPolicyTest' --tests 'com.nuvio.app.features.player.SmartPlaybackBufferProfileTest' --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/output/SMART-PLAYBACK-TESTS.log"
+
       - name: Build Full Release staging APKs (temporary debug signature)
         shell: bash
         run: |
@@ -98,17 +106,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_ROOT"
-          zip -qr "$GITHUB_WORKSPACE/output/Nuvio-Player-Controls-Source.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/output/Nuvio-Smart-Playback-Source.zip" . \
             -x '*/.gradle/*' '*/build/*' '*/.git/*' 'local.properties' '*/local.properties' '*.jks' '*.keystore' \
             -x '*/.kotlin/*' '*/captures/*' '*password.secret'
           cp "$GITHUB_WORKSPACE/source-overrides/PLAYER-CONTROLS-REPORT.md" "$GITHUB_WORKSPACE/output/PLAYER-CONTROLS-REPORT.md"
+          cp "$GITHUB_WORKSPACE/source-overrides/SMART-PLAYBACK-REPORT.md" "$GITHUB_WORKSPACE/output/SMART-PLAYBACK-REPORT.md"
           cat > "$GITHUB_WORKSPACE/output/BUILD-REPORT.md" <<'EOF'
-          # Nuvio Player Controls — Full Release Staging
+          # Nuvio Smart Playback — Full Release Staging
 
           This artifact contains Android Full Release APKs temporarily signed with the CI debug certificate so Android packaging can complete without exposing release credentials.
           These are staging outputs only. They must be re-signed with the Keystroke release certificate before distribution.
-          They use the production application ID com.nuvio.app.
-          The source archive restores the original release signing configuration and excludes local.properties and all signing material.
+          They use the production application ID com.nuvio.app and version 1.1.0-beta.12 (170).
+          Smart Playback policy tests are included in SMART-PLAYBACK-TESTS.log.
+          The source archive excludes local.properties and all signing material.
+          Supabase is configured with the existing production endpoint and public publishable key; no Supabase source or account configuration was changed.
           EOF
           (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk *.zip > SHA256SUMS.txt)
 
@@ -116,7 +127,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nuvio-player-controls-fullrelease-staging-${{ github.run_number }}
+          name: nuvio-smart-playback-fullrelease-staging-${{ github.run_number }}
           path: output/
           if-no-files-found: warn
           retention-days: 7
