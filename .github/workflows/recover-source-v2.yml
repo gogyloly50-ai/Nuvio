@@ -1,0 +1,43 @@
+name: Recover Source-v2 Archive
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/recover-source-v2.yml"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download private release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered
+          curl -fL --retry 3 \
+            -H "Accept: application/octet-stream" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/gogyloly50-ai/Nuvio/releases/assets/983302606" \
+            -o recovered/NuvioTV-modified-source-recovery.zip
+          echo "a4480baadc840301d4ab9e43eb0ef8db2c7ed6620ab121f67253d1882bd06d81  recovered/NuvioTV-modified-source-recovery.zip" | sha256sum -c -
+          unzip -tq recovered/NuvioTV-modified-source-recovery.zip
+          unzip -l recovered/NuvioTV-modified-source-recovery.zip | head -n 120 | tee recovered/ARCHIVE-CONTENTS.txt
+
+      - name: Upload recovered source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuvio-tv-source-v2-recovered
+          path: recovered/
+          if-no-files-found: error
+          retention-days: 3
