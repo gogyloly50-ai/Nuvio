@@ -1,0 +1,81 @@
+name: Publish Nuvio Player Controls Full Release
+
+on:
+  push:
+    branches:
+      - player-controls-glass
+    paths:
+      - 'release-assets/player-controls-bundle-url.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nuvio-player-controls-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout release metadata
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK verification tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            build-tools;36.1.0
+
+      - name: Download and verify signed release bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUNDLE_URL="$(tr -d '\r\n' < release-assets/player-controls-bundle-url.txt)"
+          test -n "$BUNDLE_URL"
+          mkdir -p "$RUNNER_TEMP/release-bundle" output
+          curl -fL --retry 3 "$BUNDLE_URL" -o "$RUNNER_TEMP/release-bundle/bundle.zip"
+          unzip -q "$RUNNER_TEMP/release-bundle/bundle.zip" -d "$RUNNER_TEMP/release-bundle/files"
+          SRC="$RUNNER_TEMP/release-bundle/files"
+          test -s "$SRC/Nuvio-FullRelease-arm64-v8a.apk"
+          test -s "$SRC/Nuvio-Player-Controls-Source.zip"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.1.0"
+          "$BUILD_TOOLS/aapt" dump badging "$SRC/Nuvio-FullRelease-arm64-v8a.apk" | grep -F "package: name='com.nuvio.app'" >/dev/null
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$SRC/Nuvio-FullRelease-arm64-v8a.apk" | tee output/APK-SIGNATURE-VERIFICATION.txt
+          grep -Eiq 'certificate SHA-256 digest: ?39395ec7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43' output/APK-SIGNATURE-VERIFICATION.txt
+          for f in Nuvio-FullRelease-arm64-v8a.apk Nuvio-Player-Controls-Source.zip PLAYER-CONTROLS-REPORT.md BUILD-REPORT.md INSTALL-NOTE.md SHA256SUMS.txt; do
+            test -s "$SRC/$f"
+            cp "$SRC/$f" output/
+          done
+          (cd output && sha256sum Nuvio-FullRelease-arm64-v8a.apk Nuvio-Player-Controls-Source.zip PLAYER-CONTROLS-REPORT.md BUILD-REPORT.md INSTALL-NOTE.md APK-SIGNATURE-VERIFICATION.txt > SHA256SUMS.txt)
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: player-controls-full-${{ github.run_number }}
+          name: Nuvio Player Controls — Full Release ${{ github.run_number }}
+          draft: false
+          prerelease: false
+          body: |
+            Android Full Release for arm64-v8a.
+
+            Includes the player controls overflow menu, reordered toolbar, preserved subtitles/translation and playback callbacks, pause overlay clock, and disabled Android Full in-app updater prompts.
+
+            Signed with the Keystroke release certificate. Its fingerprint differs from the certificate used by the previously published production APK, so it cannot update that older installation in place. See INSTALL-NOTE.md before installing.
+          files: |
+            output/Nuvio-FullRelease-arm64-v8a.apk
+            output/Nuvio-Player-Controls-Source.zip
+            output/PLAYER-CONTROLS-REPORT.md
+            output/BUILD-REPORT.md
+            output/APK-SIGNATURE-VERIFICATION.txt
+            output/INSTALL-NOTE.md
+            output/SHA256SUMS.txt
