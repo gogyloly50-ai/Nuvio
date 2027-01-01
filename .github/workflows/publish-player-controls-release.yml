@@ -1,4 +1,4 @@
-name: Publish Nuvio Player Controls Full Release
+name: Publish Nuvio Smart Playback Full Release
 
 on:
   push:
@@ -50,29 +50,30 @@ jobs:
           "$BUILD_TOOLS/aapt" dump badging "$SRC/Nuvio-FullRelease-arm64-v8a.apk" | grep -F "package: name='com.nuvio.app'" >/dev/null
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$SRC/Nuvio-FullRelease-arm64-v8a.apk" | tee output/APK-SIGNATURE-VERIFICATION.txt
           grep -Eiq 'certificate SHA-256 digest: ?39395ec7ab727c2f3448a08022198ade7effb2645b39d7695aeb4d7398097e43' output/APK-SIGNATURE-VERIFICATION.txt
-          for f in Nuvio-FullRelease-arm64-v8a.apk Nuvio-Player-Controls-Source.zip PLAYER-CONTROLS-REPORT.md BUILD-REPORT.md INSTALL-NOTE.md SHA256SUMS.txt; do
+          for f in Nuvio-FullRelease-arm64-v8a.apk Nuvio-Player-Controls-Source.zip PLAYER-CONTROLS-REPORT.md SMART-PLAYBACK-REPORT.md BUILD-REPORT.md INSTALL-NOTE.md SHA256SUMS.txt; do
             test -s "$SRC/$f"
             cp "$SRC/$f" output/
           done
-          (cd output && sha256sum Nuvio-FullRelease-arm64-v8a.apk Nuvio-Player-Controls-Source.zip PLAYER-CONTROLS-REPORT.md BUILD-REPORT.md INSTALL-NOTE.md APK-SIGNATURE-VERIFICATION.txt > SHA256SUMS.txt)
+          (cd output && sha256sum Nuvio-FullRelease-arm64-v8a.apk Nuvio-Player-Controls-Source.zip PLAYER-CONTROLS-REPORT.md SMART-PLAYBACK-REPORT.md BUILD-REPORT.md INSTALL-NOTE.md APK-SIGNATURE-VERIFICATION.txt > SHA256SUMS.txt)
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: player-controls-full-${{ github.run_number }}
-          name: Nuvio Player Controls — Full Release ${{ github.run_number }}
+          tag_name: nuvio-smart-playback-full-${{ github.run_number }}
+          name: Nuvio Smart Playback — Full Release ${{ github.run_number }}
           draft: false
           prerelease: false
           body: |
             Android Full Release for arm64-v8a.
 
-            Includes the player controls overflow menu, reordered toolbar, preserved subtitles/translation and playback callbacks, pause overlay clock, and disabled Android Full in-app updater prompts.
+            Includes Smart Playback buffer tuning, MPV cache/read-ahead tuning, bandwidth diagnostics, existing retry behavior, and preserved player controls and Supabase configuration.
 
-            Signed with the Keystroke release certificate. Its fingerprint differs from the certificate used by the previously published production APK, so it cannot update that older installation in place. See INSTALL-NOTE.md before installing.
+            Signed with the same Keystroke release certificate as player-controls-full-3. Signature verification is performed in this workflow. No physical-device playback test is claimed; see SMART-PLAYBACK-REPORT.md.
           files: |
             output/Nuvio-FullRelease-arm64-v8a.apk
             output/Nuvio-Player-Controls-Source.zip
             output/PLAYER-CONTROLS-REPORT.md
+            output/SMART-PLAYBACK-REPORT.md
             output/BUILD-REPORT.md
             output/APK-SIGNATURE-VERIFICATION.txt
             output/INSTALL-NOTE.md
