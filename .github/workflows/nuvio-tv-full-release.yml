@@ -1,0 +1,118 @@
+name: Nuvio TV Full Release (Source-v2)
+
+on:
+  push:
+    branches:
+      - automation/full-release-source-v2
+    paths:
+      - .github/workflows/nuvio-tv-full-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout workflow
+        uses: actions/checkout@v4
+
+      - name: Download recovery source and release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p input source
+          curl -fL --retry 3 'https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v2/NuvioTV-modified-source-recovery.zip' -o input/source.zip
+          curl -fL --retry 3 'https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v2/SF-Arabic.ttf' -o input/SF-Arabic.ttf
+          curl -fL --retry 3 'https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v2/SF-Pro.ttf' -o input/SF-Pro.ttf
+          curl -fL --retry 3 'https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v2/keystroke.zip' -o input/keystroke.zip
+          unzip -q input/source.zip -d source
+          ROOT="$(find source -name gradlew -type f -print -quit | xargs -r dirname)"
+          test -n "$ROOT"
+          echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
+          echo "Source root: $ROOT"
+          find "$ROOT/app/src/main/res/font" -maxdepth 1 -type f -printf '%f\n' 2>/dev/null || true
+          grep -Rho '@font/[A-Za-z0-9_]*' "$ROOT/app/src/main/res/font"/*.xml 2>/dev/null | sort -u || true
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SF fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          FONT_DIR="$PROJECT_ROOT/app/src/main/res/font"
+          mkdir -p "$FONT_DIR"
+          cp input/SF-Arabic.ttf "$FONT_DIR/sf_arabic.ttf"
+          cp input/SF-Pro.ttf "$FONT_DIR/sf_pro.ttf"
+          # Preserve the supplied font files; add resource aliases only when the
+          # source's family XML explicitly references these resource names.
+          if [ -f "$FONT_DIR/sf_family.xml" ]; then
+            sed -n 's/.*@font\/\([A-Za-z0-9_]*\).*/\1/p' "$FONT_DIR/sf_family.xml" | sort -u | while read -r name; do
+              case "$name" in
+                sf_arabic) test -f "$FONT_DIR/sf_arabic.ttf" ;;
+                sf_pro) test -f "$FONT_DIR/sf_pro.ttf" ;;
+                *) echo "Unresolved SF font resource: $name"; exit 1 ;;
+              esac
+            done
+          fi
+
+      - name: Prepare release signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nuvio-signing"
+          unzip -q input/keystroke.zip -d "$RUNNER_TEMP/nuvio-signing"
+          STORE="$(find "$RUNNER_TEMP/nuvio-signing" -name '*.jks' -o -name '*.keystore' | head -n1)"
+          PASS_FILE="$(find "$RUNNER_TEMP/nuvio-signing" -name '*.secret' -o -name '*password*' | head -n1)"
+          test -n "$STORE" && test -n "$PASS_FILE"
+          PASS="$(tr -d '\r\n' < "$PASS_FILE")"
+          test -n "$PASS"
+          keytool -list -keystore "$STORE" -storepass "$PASS" >/dev/null
+          ALIAS="$(keytool -list -keystore "$STORE" -storepass "$PASS" 2>/dev/null | awk -F, '/PrivateKeyEntry/ {gsub(/^ +| +$/, "", $1); print $1; exit}')"
+          test -n "$ALIAS"
+          echo "NUVIO_RELEASE_STORE_FILE=$STORE" >> "$GITHUB_ENV"
+          echo "NUVIO_RELEASE_KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
+          echo "NUVIO_RELEASE_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "NUVIO_RELEASE_STORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "Resolved signing alias: $ALIAS"
+
+      - name: Build signed Full Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          chmod +x ./gradlew
+          unset CI_USE_DEBUG_SIGNING
+          ./gradlew --no-daemon --stacktrace :app:assembleFullRelease
+
+      - name: Verify APK and signing certificate
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$(find "$PROJECT_ROOT/app/build/outputs/apk" -type f -name '*.apk' | grep -v -i debug | head -n1)"
+          test -n "$APK"
+          apksigner verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-verify.txt"
+          mkdir -p dist
+          cp "$APK" dist/NuvioTV-Full-Release.apk
+          sha256sum dist/NuvioTV-Full-Release.apk > dist/SHA256SUMS.txt
+          printf 'Build: Full Release\nVariant: assembleFullRelease\nSource: Source-v2 recovery archive\nDebug signing: disabled\n' > dist/BUILD-REPORT.txt
+          cat "$RUNNER_TEMP/apk-verify.txt" >> dist/BUILD-REPORT.txt
+
+      - name: Upload APK and report to Source-v2 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release upload Source-v2 dist/NuvioTV-Full-Release.apk dist/SHA256SUMS.txt dist/BUILD-REPORT.txt --clobber
