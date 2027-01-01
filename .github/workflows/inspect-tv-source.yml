@@ -1,5 +1,7 @@
 name: Inspect Nuvio TV source for feature sync
 on:
+  push:
+    branches: [automation/tv-feature-sync-inspect]
   workflow_dispatch:
 permissions:
   contents: read
