@@ -36,7 +36,14 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n1)"
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
       - name: Install SF font assets
         shell: bash
         run: |
@@ -77,7 +84,8 @@ jobs:
           set -euo pipefail
           APK="$(find "$PROJECT_ROOT/app/build/outputs/apk" -type f -name '*.apk' | grep -vi debug | head -n1)"
           test -n "$APK"
-          apksigner verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-verify.txt"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n1)"
+          "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-verify.txt"
           mkdir -p dist
           cp "$APK" dist/NuvioTV-Full-Release.apk
           sha256sum dist/NuvioTV-Full-Release.apk > dist/SHA256SUMS.txt
