@@ -76,3 +76,74 @@
              onOpenInExternalPlayer = args.onOpenInExternalPlayer
                  // External players cannot be handed ClearKey keys.
                  ?.takeUnless { ServerStreams.isServerSourceId(activeProviderAddonId) || activeStream?.behaviorHints?.clearKeys != null }
+--- composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/PlayerEngine.android.kt
++++ composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/PlayerEngine.android.kt
+@@ -4,6 +4,7 @@
+ import androidx.compose.foundation.layout.fillMaxSize
+ 
+ import android.app.Activity
++import android.app.ActivityManager
+ import android.content.Context
+ import android.content.ContextWrapper
+ import android.net.Uri
+@@ -1040,6 +1041,25 @@
+         }
+         exoPlayer.addListener(listener)
+         val usenetStartupListener = object : AnalyticsListener {
++            private var lastBandwidthLogAtMs = 0L
++
++            override fun onBandwidthEstimate(
++                eventTime: AnalyticsListener.EventTime,
++                totalLoadTimeMs: Int,
++                totalBytesLoaded: Long,
++                bitrateEstimate: Long,
++            ) {
++                val now = SystemClock.elapsedRealtime()
++                if (now - lastBandwidthLogAtMs < 10_000L) return
++                lastBandwidthLogAtMs = now
++                val estimateKbps = bitrateEstimate.coerceAtLeast(0L) / 1_000L
++                Log.i(
++                    PLAYER_DIAGNOSTIC_TAG,
++                    "networkEstimateKbps=$estimateKbps sampleBytes=$totalBytesLoaded " +
++                        "loadMs=$totalLoadTimeMs positionMs=${exoPlayer.currentPosition.coerceAtLeast(0L)}",
++                )
++            }
++
+             override fun onVideoDecoderInitialized(
+                 eventTime: AnalyticsListener.EventTime,
+                 decoderName: String,
+@@ -2118,8 +2138,14 @@
+         mpv.setOptionString("ytdl", "no").logIfMpvError("ytdl")
+         mpv.setOptionString("tls-verify", "yes")
+         mpv.setOptionString("tls-ca-file", "${context.filesDir.path}/cacert.pem")
+-        mpv.setOptionString("demuxer-max-bytes", "${libmpvCacheBytes()}").logIfMpvError("demuxer-max-bytes")
+-        mpv.setOptionString("demuxer-max-back-bytes", "${libmpvCacheBytes()}").logIfMpvError("demuxer-max-back-bytes")
++        // Keep a useful forward read-ahead window for VOD/CDN streams. The byte cap is
++        // tiered by physical RAM; the backwards cache is smaller to avoid wasting memory.
++        val mpvCacheBytes = libmpvCacheBytes(context)
++        mpv.setOptionString("cache", "yes").logIfMpvError("cache")
++        mpv.setOptionString("cache-secs", "45").logIfMpvError("cache-secs")
++        mpv.setOptionString("demuxer-readahead-secs", "45").logIfMpvError("demuxer-readahead-secs")
++        mpv.setOptionString("demuxer-max-bytes", "$mpvCacheBytes").logIfMpvError("demuxer-max-bytes")
++        mpv.setOptionString("demuxer-max-back-bytes", "${mpvCacheBytes / 4}").logIfMpvError("demuxer-max-back-bytes")
+         // Room above 100% for the player's amplification (+10 dB is about 316%).
+         mpv.setOptionString("volume-max", "$LIBMPV_MAX_VOLUME_PERCENT").logIfMpvError("volume-max")
+         mpv.setOptionString("vd-lavc-film-grain", "cpu")
+@@ -2867,8 +2893,15 @@
+ 
+ private const val LIBMPV_MAX_VOLUME_PERCENT = 400
+ 
+-private fun libmpvCacheBytes(): Int =
+-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 64 * 1024 * 1024 else 32 * 1024 * 1024
++private fun libmpvCacheBytes(context: Context): Int {
++    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
++    val memoryInfo = android.app.ActivityManager.MemoryInfo()
++    val totalRam = runCatching {
++        activityManager?.getMemoryInfo(memoryInfo)
++        memoryInfo.totalMem
++    }.getOrDefault(0L)
++    return smartMpvCacheBytes(totalRam)
++}
+ 
+ private fun Int.logIfMpvError(option: String) {
+     if (this < 0) Log.w(TAG, "libmpv option failed: $option status=$this")
