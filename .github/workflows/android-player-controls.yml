@@ -1,13 +1,16 @@
-name: Nuvio Player Controls Full Release
+name: Nuvio Smart Playback Full Release
 
 on:
+  push:
+    branches:
+      - playback-smart-buffer
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: nuvio-player-controls-release
+  group: nuvio-smart-playback-release
   cancel-in-progress: true
 
 jobs:
@@ -76,7 +79,8 @@ jobs:
           set -euo pipefail
           cd "$PROJECT_ROOT"
           chmod +x ./gradlew
-          ./gradlew --no-daemon --no-configuration-cache :composeApp:testAndroidHostTest --tests 'com.nuvio.app.features.player.SeekPreviewPolicyTest' --stacktrace
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          ./gradlew --no-daemon --no-configuration-cache :composeApp:testAndroidHostTest --tests 'com.nuvio.app.features.player.SeekPreviewPolicyTest' --tests 'com.nuvio.app.features.player.SmartPlaybackBufferProfileTest' --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/output/SMART-PLAYBACK-TESTS.log"
 
       - name: Build Full Release APK
         shell: bash
@@ -104,28 +108,32 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_ROOT"
-          zip -qr "$GITHUB_WORKSPACE/output/Nuvio-Player-Controls-Source.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/output/Nuvio-Smart-Playback-Source.zip" . \
             -x '*/.gradle/*' '*/build/*' '*/.git/*' 'local.properties' '*/local.properties' '*.jks' '*.keystore' \
             -x '*/.kotlin/*' '*/captures/*' '*password.secret'
           cp "$GITHUB_WORKSPACE/source-overrides/PLAYER-CONTROLS-REPORT.md" "$GITHUB_WORKSPACE/output/PLAYER-CONTROLS-REPORT.md"
+          cp "$GITHUB_WORKSPACE/source-overrides/SMART-PLAYBACK-REPORT.md" "$GITHUB_WORKSPACE/output/SMART-PLAYBACK-REPORT.md"
           cat > "$GITHUB_WORKSPACE/output/BUILD-REPORT.md" <<'EOF'
-          # Nuvio Player Controls — Full Release Build
+          # Nuvio Smart Playback — Full Release Build
 
           The original Build-Modified.zip was checksum-verified before applying source overrides.
+          Smart Playback changes were applied without modifying Supabase endpoints, credentials,
+          authentication, database, RLS, or existing player feature implementations.
+          Android host tests cover the memory-aware buffering and MPV cache profiles.
           The Android Full Release APK was built with Java 17 and Android SDK.
           The APK signature was verified against the currently published Nuvio release certificate.
           The source archive excludes local.properties and signing-key material.
 
-          Physical-device playback and UI interaction tests are not implied by CI success.
-          See PLAYER-CONTROLS-REPORT.md for the change summary and remaining validation.
+          Physical-device playback tests are not implied by CI success.
+          See SMART-PLAYBACK-REPORT.md for implementation details and limitations.
           EOF
-          (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk Nuvio-Player-Controls-Source.zip > SHA256SUMS.txt)
+          (cd "$GITHUB_WORKSPACE/output" && sha256sum *.apk Nuvio-Smart-Playback-Source.zip > SHA256SUMS.txt)
 
       - name: Upload build outputs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nuvio-player-controls-${{ github.run_number }}
+          name: nuvio-smart-playback-${{ github.run_number }}
           path: output/
           if-no-files-found: warn
           retention-days: 30
@@ -134,8 +142,8 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: player-controls-${{ github.run_number }}
-          name: Nuvio Player Controls — Full Release ${{ github.run_number }}
+          tag_name: smart-playback-${{ github.run_number }}
+          name: Nuvio Smart Playback — Full Release ${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           prerelease: true
           generate_release_notes: true
@@ -143,12 +151,15 @@ jobs:
             **Build result:** successful
             **APK type:** Android Full Release
             **Signing:** existing Nuvio release certificate verified against the currently published APK.
-            Includes APK, modified source, reports, signature verification and SHA-256 checksums.
+            Includes APK, modified source, Smart Playback implementation report, build report,
+            test results, signature verification and SHA-256 checksums.
             Physical-device playback tests are not implied by CI success.
           files: |
-            output/Nuvio-Player-Controls-Source.zip
+            output/Nuvio-Smart-Playback-Source.zip
             output/PLAYER-CONTROLS-REPORT.md
+            output/SMART-PLAYBACK-REPORT.md
             output/BUILD-REPORT.md
+            output/SMART-PLAYBACK-TESTS.log
             output/*.apk
             output/SHA256SUMS.txt
             output/APK-SIGNATURE-VERIFICATION.txt
