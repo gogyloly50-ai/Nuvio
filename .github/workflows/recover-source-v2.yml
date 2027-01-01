@@ -1,4 +1,4 @@
-name: Recover TV Source Archives
+name: Inspect Source-v2 TV APK
 
 on:
   workflow_dispatch:
@@ -12,48 +12,38 @@ permissions:
   contents: read
 
 jobs:
-  recover:
+  inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - name: Set up Android SDK inspection tools
         uses: android-actions/setup-android@v3
         with:
           packages: build-tools;36.1.0
 
-      - name: Download newer TV source and reference APK
+      - name: Download and inspect the Source-v2 TV APK
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p recovered
+          mkdir -p inspection
           curl -fL --retry 3 \
             -H "Accept: application/octet-stream" \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/gogyloly50-ai/Nuvio/releases/assets/980976927" \
-            -o recovered/Nuvio-SeekPreview-Source.zip
-          echo "82d72cde288543763dd791f57385a9392fb0f3247f05c4c1acecaddeb35d959f  recovered/Nuvio-SeekPreview-Source.zip" | sha256sum -c -
-          unzip -tq recovered/Nuvio-SeekPreview-Source.zip
-          unzip -l recovered/Nuvio-SeekPreview-Source.zip | head -n 140 | tee recovered/SEEKPREVIEW-SOURCE-CONTENTS.txt
-
-          curl -fL --retry 3 \
-            -H "Accept: application/octet-stream" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/gogyloly50-ai/Nuvio/releases/assets/980976930" \
-            -o recovered/seek-preview-59-arm64.apk
-          echo "db15e8fd3fd57ed083913ee898f46a1cb13caf804c117580176fc1cf30587e61  recovered/seek-preview-59-arm64.apk" | sha256sum -c -
+            "https://api.github.com/repos/gogyloly50-ai/Nuvio/releases/assets/983307700" \
+            -o inspection/NuvioTV-Source-v2-arm64.apk
+          echo "236e91b2f96844a67f66c3a91a10b70c3daf6e725cbc1f968010ee5cae8c2c85  inspection/NuvioTV-Source-v2-arm64.apk" | sha256sum -c -
           BUILD_TOOLS="$ANDROID_HOME/build-tools/36.1.0"
-          "$BUILD_TOOLS/aapt" dump badging recovered/seek-preview-59-arm64.apk | head -n 3 | tee recovered/APK-BADGING.txt
-          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs recovered/seek-preview-59-arm64.apk > recovered/APK-SIGNATURE.txt
-          (cd recovered && sha256sum Nuvio-SeekPreview-Source.zip seek-preview-59-arm64.apk > SHA256SUMS.txt)
+          "$BUILD_TOOLS/aapt" dump badging inspection/NuvioTV-Source-v2-arm64.apk | head -n 3 | tee inspection/APK-BADGING.txt
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs inspection/NuvioTV-Source-v2-arm64.apk > inspection/APK-SIGNATURE.txt
+          (cd inspection && sha256sum NuvioTV-Source-v2-arm64.apk > SHA256SUMS.txt)
 
-      - name: Upload source and reference APK
+      - name: Upload inspection output
         uses: actions/upload-artifact@v4
         with:
-          name: nuvio-tv-seek-preview-59-source-inspection
-          path: recovered/
+          name: nuvio-tv-source-v2-apk-inspection
+          path: inspection/
           if-no-files-found: error
           retention-days: 3
