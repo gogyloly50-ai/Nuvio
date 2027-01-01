@@ -19,3 +19,13 @@ No Supabase endpoint, key, auth, database, RLS, account, or API integration file
 - Added host tests for high-heap, low-heap and MPV cache-tier selection.
 - CI must pass the Android host tests, build the Full Release APK, verify its package identity and original release signing certificate, and publish the release assets.
 - A successful CI build does not replace physical-device playback testing. Network conditions and individual TorBox/CDN sources vary, so zero buffering cannot be guaranteed for every source.
+
+
+## CI validation — 2027-01-01
+- GitHub Actions run: https://github.com/gogyloly50-ai/Nuvio/actions/runs/53066874908
+- Android host tests: passed (SeekPreviewPolicyTest and SmartPlaybackBufferProfileTest).
+- Full Release assembly: succeeded for arm64-v8a, armeabi-v7a, x86 and x86_64.
+- CI uploaded staging artifacts. The APKs in that artifact use a temporary CI debug signature and are **not install-ready**.
+- The final release workflow stopped before signing because the repository does not have the required `NUVIO_LOCAL_PROPERTIES_BASE64` and `NUVIO_RELEASE_KEYSTORE_BASE64` secrets.
+- The workflow is intentionally strict about the original production signing certificate. The locally available Keystroke certificate (SHA-256 starts with `39:39:5E:C7`) differs from the original production certificate (starts with `BA:23:33:42`), so it must not be substituted blindly; Android may reject an update or require uninstalling the existing app.
+- No physical-device playback test was performed. Do not install the staging APK as a normal update.
