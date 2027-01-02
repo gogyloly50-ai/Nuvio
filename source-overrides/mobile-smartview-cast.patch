@@ -22,157 +22,496 @@ index 4dcf1a4..1d6d4f8 100644
 +        android:name="android.hardware.bluetooth_le"
 +        android:required="false" />
  
-     <applicatiÕÈZ®Ëkºwµçkz»§Â+a…æþ
-Þ§ûZŠWè­û¥–‹­¦ëHBŠÈYˆ
-Z[•‘T”ÒSÓ‹”Ñ×ÒS•HÌJHÂŠÈYˆ
-ÛÛ^ÛÛ\]˜ÚXÚÔÙ[”\›Z\ÜÚ[ÛŠXÝ]š]KX[šY™\Ýœ\›Z\ÜÚ[Û‹“QUÓÕÔÐÐSŠHOHXÚØYÙSX[˜YÙ\‹”T“RTÔÒSÓ—ÑÔS•Q
-HY
-X[šY™\Ýœ\›Z\ÜÚ[Û‹“QUÓÕÔÐÐSŠBŠÈYˆ
-ÛÛ^ÛÛ\]˜ÚXÚÔÙ[”\›Z\ÜÚ[ÛŠXÝ]š]KX[šY™\Ýœ\›Z\ÜÚ[Û‹“QUÓÕÐÓÓ“‘PÕ
-HOHXÚØYÙSX[˜YÙ\‹”T“RTÔÒSÓ—ÑÔS•Q
-HY
-X[šY™\Ýœ\›Z\ÜÚ[Û‹“QUÓÕÐÓÓ“‘PÕ
-BŠÈBŠÈBŠÈYˆ
-Z\ÜÚ[™Ô\›Z\ÜÚ[ÛœËš\Ó›Ý[\J
-JHÂŠÈXÝ]š]PÛÛ\]œ™\]Y\Ý\›Z\ÜÚ[ÛœÊXÝ]š]KZ\ÜÚ[™Ô\›Z\ÜÚ[ÛœËÕ\Y\œ˜^J
-KÌÌ
-BŠÈØ\Ý›XZÙU^
-XÝ]š]K[ÝÈ™X\˜žKY]šXÙH\›Z\ÜÚ[ÛœÈÈ\ØÛÝ™\ˆØ[\Ý[™ÈœË[ˆ\YØZ[ˆ‹Ø\Ý“S‘ÕÓÓ‘ÊKœÚÝÊ
-BŠÈ™]\›‚ŠÈBŠÂŠÈ˜[]šXÙ\ÈH]]X›S\ÝÙÙ\šXÙOŠ
-BŠÈ˜[˜[Y\ÈH]]X›S\ÝÙÝš[™ÏŠ
-BŠÈ˜[Y\\ˆH\œ˜^PY\\ŠXÝ]š]K[™›ÚY”‹›^[Ý]œÚ[\WÛ\ÝÚ][WÌK˜[Y\ÊBŠÈ˜[\ÝH\ÝšY]ÊXÝ]š]JK˜\HÂŠÈ\Ë˜Y\\ˆHY\\‚ŠÈ]šY\’ZYÚHBŠÈBŠÈ˜[[\HH^šY]ÊXÝ]š]JK˜\HÂŠÈ^H”ÙX\˜Ú[™È›ÜˆØ[\Ý[™ÈœÈÛˆ[Ý\ˆÚKQšx )ˆ‚ŠÈÙ]^ÛÛÜŠ[™›ÚYÛÛÜ‹•ÒUJBŠÈ^Ú^™HHM™‚ŠÈÜ˜]š]HHÜ˜]š]KÑS•T‚ŠÈÙ]Y[™ÊŽÍ‹ŽÍŠBŠÈBŠÈ˜[œ˜[YHHœ˜[YS^[Ý]
-XÝ]š]JK˜\HÂŠÈYšY]Ê\Ýœ˜[YS^[Ý]“^[Ý]\˜[\ÊšY]ÑÜ›Ý\“^[Ý]\˜[\Ë“PUÒÔT‘S•ÌŒ
-JBŠÈYšY]Ê[\Kœ˜[YS^[Ý]“^[Ý]\˜[\ÊšY]ÑÜ›Ý\“^[Ý]\˜[\Ë“PUÒÔT‘S•ÌŒ
-JBŠÈ\Ý™[\UšY]ÈH[\BŠÈBŠÈ˜[X[ÙÈH[\X[ÙËZ[\ŠXÝ]š]JBŠÈœÙ]]J”Ù[XÝØ[\Ý[™ÈˆŠBŠÈœÙ]šY]Êœ˜[YJBŠÈœÙ]™YØ]]™P]ÛŠØ[˜Ù[‹[
-BŠÈ˜Ü™X]J
-BŠÂŠÈ˜[ÙX\˜ÚH[Ø]Ú[™ÈÈÙ\šXÙKœÙX\˜Ú
-XÝ]š]JHK™Ù]Ü‘[ÙHÈ\œ›ÜˆO‚ŠÈØ\Ý›XZÙU^
-XÝ]š]K”Ø[\Ý[™Èˆ\ØÛÝ™\žH˜Z[Yˆ	Ù\œ›Ü‹›Y\ÜØYÙHÎˆ[šÛ›ÝÛˆ\œ›ÜˆŸH‹Ø\Ý“S‘ÕÓÓ‘ÊKœÚÝÊ
-BŠÈ™]\›‚ŠÈBŠÂŠÈ\ÝœÙ]Û’][PÛXÚÓ\Ý[™\ˆÈËËÜÚ][Û‹ÈO‚ŠÈ˜[Ù[XÝYH]šXÙ\Ë™Ù]Ü“[
-ÜÚ][ÛŠHÎˆ™]\›Ù]Û’][PÛXÚÓ\Ý[™\‚ŠÈ[Ø]Ú[™ÈÈÙX\˜ÚœÝÜ
-
-HBŠÈX[ÙË™\ÛZ\ÜÊ
-BŠÈÛÛ›™XÝ[™^JŠÈXÝ]š]HHXÝ]š]KŠÈÙ\šXÙHHÙ[XÝYŠÈ\›H\›ŠÈ]HH]KŠÈÜÚ][Û“\ÈHÜÚ][Û“\ËŠÈ][U\HH][U\KŠÈ][RYH][RYŠÈÙX\ÛÛ“[X™\ˆHÙX\ÛÛ“[X™\‹ŠÈ\\ÛÙS[X™\ˆH\\ÛÙS[X™\‹ŠÈ›Ùš[R[™^H›Ùš[R[™^ŠÈ
-BŠÈBŠÂŠÈX[ÙËœÙ]ÛØ[˜Ù[\Ý[™\ˆÈ[Ø]Ú[™ÈÈÙX\˜ÚœÝÜ
-
-HHBŠÈX[ÙËœÙ]Û‘\ÛZ\ÜÓ\Ý[™\ˆÈ[Ø]Ú[™ÈÈÙX\˜ÚœÝÜ
-
-HHBŠÂŠÈÙX\˜ÚœÙ]Û”Ù\šXÙQ›Ý[™\Ý[™\ŠØš™XÝˆÙX\˜Ú“Û”Ù\šXÙQ›Ý[™\Ý[™\ˆÂŠÈÝ™\œšYH[ˆÛ‘›Ý[™
-Ù\šXÙNˆÙ\šXÙJHÂŠÈXÝ]š]Kœ[“Û•ZU™XYÂŠÈYˆ
-Y]šXÙ\Ë˜ÛÛZ[œÊÙ\šXÙJJHÂŠÈ]šXÙ\Ë˜Y
-Ù\šXÙJBŠÈ˜[Y\Ë˜Y
-Ù\šXÙK›˜[YHÎˆ”Ø[\Ý[™ÈˆŠBŠÈY\\‹››ÝYžQ]TÙ]Ú[™ÙY
-
-BŠÈBŠÈBŠÈBŠÈJBŠÈÙX\˜ÚœÙ]Û”Ù\šXÙSÜÝ\Ý[™\ŠØš™XÝˆÙX\˜Ú“Û”Ù\šXÙSÜÝ\Ý[™\ˆÂŠÈÝ™\œšYH[ˆÛ“ÜÝ
-Ù\šXÙNˆÙ\šXÙJHÂŠÈXÝ]š]Kœ[“Û•ZU™XYÂŠÈ˜[[™^H]šXÙ\Ëš[™^ÙŠÙ\šXÙJBŠÈYˆ
-[™^H
-HÂŠÈ]šXÙ\Ëœ™[[Ý™P]
-[™^
-BŠÈ˜[Y\Ëœ™[[Ý™P]
-[™^
-BŠÈY\\‹››ÝYžQ]TÙ]Ú[™ÙY
-
-BŠÈBŠÈBŠÈBŠÈJBŠÈX[ÙËœÙ]Û‘\ÛZ\ÜÓ\Ý[™\ˆÈ[Ø]Ú[™ÈÈÙX\˜ÚœÝÜ
-
-HHBŠÈX[ÙËœÚÝÊ
-BŠÈ[Ø]Ú[™ÈÈÙX\˜ÚœÝ\
-
-HK›Û‘˜Z[\™HÈ\œ›ÜˆO‚ŠÈØ\Ý›XZÙU^
-XÝ]š]K”Ø[\Ý[™Èˆ\ØÛÝ™\žHÛÝ[›ÝÝ\ˆ	Ù\œ›Ü‹›Y\ÜØYÙHÎˆ[šÛ›ÝÛˆ\œ›ÜˆŸH‹Ø\Ý“S‘ÕÓÓ‘ÊKœÚÝÊ
-BŠÈBŠÈBŠÂŠÈš]˜]H[ˆÛÛ›™XÝ[™^JŠÈXÝ]š]NˆXÝ]š]KŠÈÙ\šXÙNˆÙ\šXÙKŠÈ\›ˆÝš[™ËŠÈ]NˆÝš[™ËŠÈÜÚ][Û“\ÎˆÛ™ËŠÈ][U\NˆÝš[™ËŠÈ][RYˆÝš[™ÏËŠÈÙX\ÛÛ“[X™\Žˆ[ËŠÈ\\ÛÙS[X™\Žˆ[ËŠÈ›Ùš[R[™^ˆ[ŠÈ
-HÂŠÈ˜[\XØ][ÛˆH[Ø]Ú[™ÈÈÙ\šXÙK˜Ü™X]P\XØ][ÛŠ—ÐTPÐUSÓ—ÒQ—ÐÒS“‘SÒQ
-HK™Ù]Ü‘[ÙHÈ\œ›ÜˆO‚ŠÈØ\Ý›XZÙU^
-XÝ]š]KÛÝ[›ÝÜ[ˆ]š[ÈÛˆ	ÜÙ\šXÙK›˜[Y_Nˆ	Ù\œ›Ü‹›Y\ÜØYÙHÎˆ[šÛ›ÝÛˆ\œ›ÜˆŸH‹Ø\Ý“S‘ÕÓÓ‘ÊKœÚÝÊ
-BŠÈ™]\›‚ŠÈBŠÈ˜[^[ØYH”ÓÓ“Øš™XÝ
-
-BŠÈœ]
-šY[Ó˜[YH‹]JBŠÈœ]
-]H‹]JBŠÈœ]
-šY[ÒY‹][RYËZÙRYˆÈ]š\Ó›Ý›[šÊ
-HHÎˆ]JBŠÈœ]
-š][RY‹][RYËZÙRYˆÈ]š\Ó›Ý›[šÊ
-HHÎˆ]JBŠÈœ]
-š][U\H‹][U\JBŠÈœ]
-œÝ™X[U\›‹\›
-BŠÈœ]
-œÜÚ][Û“\È‹ÜÚ][Û“\Ë˜ÛÙ\˜ÙP]X\Ý
-
-JBŠÈœ]
-œ›Ùš[R[™^‹›Ùš[R[™^˜ÛÙ\˜ÙP]X\Ý
-JJBŠÈœ]
-œÛÝ\˜ÙS˜[YH‹“]š[È[Øš[HŠBŠÈYˆ
-ÙX\ÛÛ“[X™\ˆOH[
-H^[ØYœ]
-œÙX\ÛÛˆ‹ÙX\ÛÛ“[X™\ŠBŠÈYˆ
-\\ÛÙS[X™\ˆOH[
-H^[ØYœ]
-™\\ÛÙH‹\\ÛÙS[X™\ŠBŠÂŠÈ˜[™\ÜÛœÙT™XÙZ]™YH]ÛZXÐ›ÛÛX[Š˜[ÙJBŠÈ˜[^TÙ[H]ÛZXÐ›ÛÛX[Š˜[ÙJBŠÈ˜[Ù[™^HHÂŠÈYˆ
-^TÙ[˜ÛÛ\\™P[™Ù]
-˜[ÙKYJJHÂŠÈ[Ø]Ú[™ÈÂŠÈ\XØ][Û‹œX›\Ú
-œ^H‹^[ØYÔÝš[™Ê
-JBŠÈXÝ]š]Kœ[“Û•ZU™XYÂŠÈØ\Ý›XZÙU^
-XÝ]š]K”Ù[™[™È^X˜XÚÈÈ	ÜÙ\šXÙK›˜[Y_x )ˆ‹Ø\Ý“S‘ÕÔÒÔ•
-KœÚÝÊ
-BŠÈBŠÈ[™\ŠÛÜ\‹™Ù]XZ[“ÛÜ\Š
-JKœÜÝ[^YY
-ÂŠÈYˆ
-\™\ÜÛœÙT™XÙZ]™Y™Ù]
-
-JHÂŠÈØ\Ý›XZÙU^
-XÝ]š]K“›È™\ÜÛœÙHœ›ÛH]š[ÈÛˆ	ÜÙ\šXÙK›˜[Y_KˆÚXÚÈ]Hˆ\\ÈÜ[‹ˆ‹Ø\Ý“S‘ÕÓÓ‘ÊKœÚÝÊ
-BŠÈBŠÈKL
-BŠÈK›Û‘˜Z[\™HÈ\œ›ÜˆO‚ŠÈ^TÙ[œÙ]
-˜[ÙJBŠÈXÝ]š]Kœ[“Û•ZU™XYÂŠÈØ\Ý›XZÙU^
-XÝ]š]KÛÝ[›ÝÙ[™^X˜XÚÎˆ	Ù\œ›Ü‹›Y\ÜØYÙHÎˆ[šÛ›ÝÛˆ\œ›ÜˆŸH‹Ø\Ý“S‘ÕÓÓ‘ÊKœÚÝÊ
-BŠÈBŠÈBŠÈBŠÈBŠÈ\XØ][Û‹˜YÛ“Y\ÜØYÙS\Ý[™\Š˜ÛÛ›™XÝ‹Øš™XÝˆÛX\šY]Ð\XØ][Û‹“Û“Y\ÜØYÙS\Ý[™\ˆÂŠÈÝ™\œšYH[ˆÛ“Y\ÜØYÙJY\ÜØYÙNˆY\ÜØYÙJHÂŠÈÙ[™^J
-BŠÈBŠÈJBŠÈ\XØ][Û‹˜YÛ“Y\ÜØYÙS\Ý[™\Šœ^WÕˆ‹Øš™XÝˆÛX\šY]Ð\XØ][Û‹“Û“Y\ÜØYÙS\Ý[™\ˆÂŠÈÝ™\œšYH[ˆÛ“Y\ÜØYÙJY\ÜØYÙNˆY\ÜØYÙJHÂŠÈYˆ
-\™\ÜÛœÙT™XÙZ]™Y˜ÛÛ\\™P[™Ù]
-˜[ÙKYJJH™]\›‚ŠÈ˜[™\ÜÛœÙHHY\ÜØYÙKÔÝš[™Ê
-BŠÈ˜[™Z™XÝYH™\ÜÛœÙK˜ÛÛZ[œÊ—›Ú×Ž™˜[ÙHŠH™\ÜÛœÙK˜ÛÛZ[œÊ›ÚÏY˜[ÙHŠBŠÈXÝ]š]Kœ[“Û•ZU™XYÂŠÈ˜[Ý]\ÈHYˆ
-™Z™XÝY
-H“]š[ÈÛˆ	ÜÙ\šXÙK›˜[Y_HÛÝ[›ÝÝ\\ÈÝ™X[Hˆ[ÙH“]š[ÈXØÙ\Y^X˜XÚÈÛˆ	ÜÙ\šXÙK›˜[Y_H‚ŠÈØ\Ý›XZÙU^
-XÝ]š]KÝ]\ËYˆ
-™Z™XÝY
-HØ\Ý“S‘ÕÓÓ‘È[ÙHØ\Ý“S‘ÕÔÒÔ•
-KœÚÝÊ
-BŠÈBŠÈBŠÈJBŠÂŠÈ\XØ][Û‹˜ÛÛ›™XÝ
-Øš™XÝˆÛX\šY]Ô™\Ý[ÛY[Š
-HÂŠÈÝ™\œšYH[ˆÛ”ÝXØÙ\ÜÊÛY[ˆÛY[
-HÂŠÈËÈH™XÙZ]™\ˆÙ[™ÈH™XYH]™[Û˜ÙH]È^™[ˆÚ[›™[\ÈÛÛ›™XÝY‚ŠÈËÈ˜[˜XÚÈY\ˆHÚÜ[^H›ÜˆÛ\ˆÛX\šY]È[[Y\È]ÛZ]]‚ŠÈ[™\ŠÛÜ\‹™Ù]XZ[“ÛÜ\Š
-JKœÜÝ[^YY
-ÈÙ[™^J
-HKL
-BŠÈBŠÂŠÈÝ™\œšYH[ˆÛ‘\œ›ÜŠ\œ›ÜŽˆÛX\šY]Ñ\œ›ÜŠHÂŠÈXÝ]š]Kœ[“Û•ZU™XYÂŠÈØ\Ý›XZÙU^
-XÝ]š]KÛÝ[›Ý][˜Ú]š[ÈÛˆ	ÜÙ\šXÙK›˜[Y_Nˆ	\œ›Üˆ‹Ø\Ý“S‘ÕÓÓ‘ÊKœÚÝÊ
-BŠÈBŠÈBŠÈJBŠÈBŠÂŠÈš]˜]H[ˆÛÛ^™š[™XÝ]š]J
-NˆXÝ]š]OÈÂŠÈ˜\ˆÝ\œ™[ˆÛÛ^ÈH\ÂŠÈÚ[H
-Ý\œ™[OH[
-HÂŠÈYˆ
-Ý\œ™[\ÈXÝ]š]JH™]\›ˆÝ\œ™[ŠÈÝ\œ™[H
-Ý\œ™[\ÏÈÛÛ^Ü˜\\ŠOË˜˜\ÙPÛÛ^ŠÈBŠÈ™]\›ˆ[ŠÈBŠßB™Y™ˆKYÚ]KØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹šÝ‹ØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹šÝš[™^ÌÍMMŽK‹˜ÍLÍLL‹KKHKØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹šÝŠÊÊÈ‹ØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹šÝLËLH
-ÌËMHXÚØYÙHÛÛK›]š[Ë˜\™™X]\™\Ë˜Ø\Ýˆ[\Ü[™›ÚY˜ÛÛ\ÜÙKœ[[YKÛÛ\ÜØX›Bˆ[\Ü[™›ÚY˜ÛÛ\ÜÙKZK“[ÙYšY\‚ˆ‹KÊŠˆ]›Ü›HØ\ÝÙ[™\ˆXÝ[Û‹ˆ[™›ÚY›ÝšY\ÈÛÛÙÛHØ\ÝÈÝ\ˆ\™Ù]ÈÛZ]]ˆ
-‹ÂŠËÊŠˆ]›Ü›HØ\ÝÙ[™\ˆXÝ[Û‹ˆ[™›ÚYÝ\ÜÈÛÛÙÛHØ\Ý[™Ø[\Ý[™ÈÛX\šY]Ëˆ
-‹ÂˆÛÛ\ÜØX›Bˆ[\›˜[^XÝ[ˆ]›Ü›PØ\Ý]ÛŠˆ\›ˆÝš[™Ëˆ]NˆÝš[™ËˆÜÚ][Û“\ÎˆÛ™Ëˆ[ÙYšY\Žˆ[ÙYšY\ˆH[ÙYšY\‹ŠÈ][U\NˆÝš[™ÈH›[ÝšYH‹ŠÈ][RYˆÝš[™ÏÈH[ŠÈÙX\ÛÛ“[X™\Žˆ[ÈH[ŠÈ\\ÛÙS[X™\Žˆ[ÈH[ˆ
-B™Y™ˆKYÚ]KØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËÜ^Y\‹Ô^Y\ÛÛ›ÛXÝ[ÛœËšÝ‹ØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËÜ^Y\‹Ô^Y\ÛÛ›ÛXÝ[ÛœËšÝš[™^LXÌ™Y‹™XÍÍŒˆL‹KKHKØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËÜ^Y\‹Ô^Y\ÛÛ›ÛXÝ[ÛœËšÝŠÊÊÈ‹ØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËÜ^Y\‹Ô^Y\ÛÛ›ÛXÝ[ÛœËšÝNNÈ
-ÎNH[\›˜[[ˆ^Y\•ÛÛ˜\Šˆ\›HØ\ÝÛÝ\˜ÙU\›ˆ]HHØ\Ý]KˆÜÚ][Û“\ÈHØ\ÝÜÚ][Û“\Ë‹H[ÙYšY\ˆH[ÙYšY\‹œÚ^™J™
-KŠÈ[ÙYšY\ˆH[ÙYšY\‹œÚ^™JÚYHL™ZYÚH™
-KŠÈ][U\HH›[ÝšYH‹ŠÈ][RYHØ\Ý]Kˆ
-BˆBˆ^Y\XÝ[ÛŠ™Y™ˆKYÚ]KØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËÜ^Y\‹Ô^Y\ÛÛ›ÛËšÝ‹ØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËÜ^Y\‹Ô^Y\ÛÛ›ÛËšÝš[™^™ÙLË‹ŒMÍÙŒL‹KKHKØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËÜ^Y\‹Ô^Y\ÛÛ›ÛËšÝŠÊÊÈ‹ØÛÛ\ÜÙP\ÜÜ˜ËØÛÛ[[Û“XZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËÜ^Y\‹Ô^Y\ÛÛ›ÛËšÝMMKÈ
-ÍMKLHš]˜]H[ˆ^Y\’XY\Šˆ\›HØ\ÝÛÝ\˜ÙU\›ˆ]HH]KˆÜÚ][Û“\ÈHØ\ÝÜÚ][Û“\Ë‹H[ÙYšY\ˆH[ÙYšY\‹œÚ^™JY]šXÜËšXY\’XÛÛ”Ú^™H
-ÈM‹™
-KŠÈ[ÙYšY\ˆH[ÙYšY\‹œÚ^™JÚYHL™ZYÚHY]šXÜËšXY\’XÛÛ”Ú^™H
-ÈM‹™
-KŠÈ][U\HHYˆ
-ÙX\ÛÛ“[X™\ˆOH[	‰ˆ\\ÛÙS[X™\ˆOH[
-H™\\ÛÙHˆ[ÙH›[ÝšYH‹ŠÈ][RYH]KŠÈÙX\ÛÛ“[X™\ˆHÙX\ÛÛ“[X™\‹ŠÈ\\ÛÙS[X™\ˆH\\ÛÙS[X™\‹ˆ
-BˆBˆYˆ
-Û”\PÛXÚÈOH[
-HÂ™Y™ˆKYÚ]KØÛÛ\ÜÙP\ÜÜ˜ËÙ\ÚÝÜXZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹™\ÚÝÜšÝ‹ØÛÛ\ÜÙP\ÜÜ˜ËÙ\ÚÝÜXZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹™\ÚÝÜšÝš[™^NØÙ‹™NMÙYMˆL‹KKHKØÛÛ\ÜÙP\ÜÜ˜ËÙ\ÚÝÜXZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹™\ÚÝÜšÝŠÊÊÈ‹ØÛÛ\ÜÙP\ÜÜ˜ËÙ\ÚÝÜXZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹™\ÚÝÜšÝNK
-ÎK[\›˜[XÝX[[ˆ]›Ü›PØ\Ý]ÛŠˆ]NˆÝš[™ËˆÜÚ][Û“\ÎˆÛ™Ëˆ[ÙYšY\Žˆ[ÙYšY\‹ŠÈ][U\NˆÝš[™ËŠÈ][RYˆÝš[™ÏËŠÈÙX\ÛÛ“[X™\Žˆ[ËŠÈ\\ÛÙS[X™\Žˆ[Ëˆ
-HH[š]™Y™ˆKYÚ]KØÛÛ\ÜÙP\ÜÜ˜ËÚ[ÜÓXZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹š[ÜËšÝ‹ØÛÛ\ÜÙP\ÜÜ˜ËÚ[ÜÓXZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹š[ÜËšÝš[™^NØÙ‹™NMÙYMˆL‹KKHKØÛÛ\ÜÙP\ÜÜ˜ËÚ[ÜÓXZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹š[ÜËšÝŠÊÊÈ‹ØÛÛ\ÜÙP\ÜÜ˜ËÚ[ÜÓXZ[‹ÚÛÝ[‹ØÛÛKÛ]š[ËØ\Ù™X]\™\ËØØ\ÝÔ]›Ü›PØ\Ý]Û‹š[ÜËšÝNK
-ÎK[\›˜[XÝX[[ˆ]›Ü›PØ\Ý]ÛŠˆ]NˆÝš[™ËˆÜÚ][Û“\ÎˆÛ™Ëˆ[ÙYšY\Žˆ[ÙYšY\‹ŠÈ][U\NˆÝš[™ËŠÈ][RYˆÝš[™ÏËŠÈÙX\ÛÛ“[X™\Žˆ[ËŠÈ\\ÛÙS[X™\Žˆ[Ëˆ
-HH[š]™Y™ˆKYÚ]KÜØÜš\ËÙ™]Ú\Ø[\Ý[™Ë\ÛX\šY]Ë\ÙËœÚ‹ÜØÜš\ËÙ™]Ú\Ø[\Ý[™Ë\ÛX\šY]Ë\ÙËœÚ›™]Èš[H[ÙHLÍMBš[™^‹ŒÍŒŒYB‹KKHÙ]‹Û[ŠÊÊÈ‹ÜØÜš\ËÙ™]Ú\Ø[\Ý[™Ë\ÛX\šY]Ë\ÙËœÚL
-ÌKŠÈÈKÝ\Ü‹Øš[‹Ù[ˆ˜\ÚŠÜÙ]Y][È\Y˜Z[ŠÔ“ÓÕH‰
-Ù‰
-\›˜[YH‰ÐTÒÔÓÕTÑVÌ_HŠKË‹ˆˆ	‰ˆÙ
-H‚ŠÛZÙ\ˆ\‰“ÓÕØÛÛ\ÜÙP\ÛXœÈ‚ŠØÝ\›Y“K\™]žHÈK\™]žKY[^HˆŠÈšÎ‹ËÜ˜]Ë™Ú]X\Ù\˜ÛÛ[˜ÛÛKÔØ[\Ý[™Ñ›Ü[KÔÛX\šY]ÔÑÒ[YÜ˜]TØ[\KÎÎNMMMLŽLÙXŒLL™XNLØŒŽY™ŽNÒ[YÜ˜]YÑ]šXÙWÑ\ØÛÝ™\žWÐ[™›ÚYÛXœËØ[™›ÚY\ÛX\šY]Ë\ÙËL‹ŒËŒš˜\ˆˆŠÈ[È‰“ÓÕØÛÛ\ÜÙP\ÛXœËØ[™›ÚY\ÛX\šY]Ë\ÙËL‹ŒËŒš˜\ˆ‚ŠÜÚLMœÝ[H‰“ÓÕØÛÛ\ÜÙP\ÛXœËØ[™›ÚY\ÛX\šY]Ë\ÙËL‹ŒËŒš˜\ˆ‚
+     <application
+         android:name="com.nuvio.app.NuvioApplication"
+diff --git a/composeApp/build.gradle.kts b/composeApp/build.gradle.kts
+index d32c6e9..8f9a6d1 100644
+--- a/composeApp/build.gradle.kts
++++ b/composeApp/build.gradle.kts
+@@ -508,6 +508,7 @@ kotlin {
+                 implementation(libs.coil.gif)
+                 implementation("androidx.recyclerview:recyclerview:1.4.0")
+                 implementation("com.google.android.gms:play-services-cast-framework:21.5.0")
++                implementation(files("libs/android-smartview-sdk-2.3.0.jar"))
+                 implementation("com.squareup.okhttp3:okhttp:4.12.0")
+                 // Bounded-time matching for the user-written rules of Usenet sorting profiles.
+                 implementation("com.google.re2j:re2j:1.8")
+diff --git a/composeApp/proguard-rules.pro b/composeApp/proguard-rules.pro
+index f390817..e82ed4e 100644
+--- a/composeApp/proguard-rules.pro
++++ b/composeApp/proguard-rules.pro
+@@ -66,3 +66,7 @@
+ # Audio Sync speech recognition uses JNI to read configuration fields by name.
+ -keep class com.k2fsa.sherpa.onnx.** { *; }
+ -keep interface com.k2fsa.sherpa.onnx.** { *; }
++
++# Samsung Smart View SDK runtime callbacks and reflection-based service discovery.
++-keep class com.samsung.multiscreen.** { *; }
++-dontwarn com.samsung.multiscreen.**
+diff --git a/composeApp/src/androidMain/kotlin/com/nuvio/app/features/cast/NuvioCastSender.kt b/composeApp/src/androidMain/kotlin/com/nuvio/app/features/cast/NuvioCastSender.kt
+index 0c95ab1..494fe9a 100644
+--- a/composeApp/src/androidMain/kotlin/com/nuvio/app/features/cast/NuvioCastSender.kt
++++ b/composeApp/src/androidMain/kotlin/com/nuvio/app/features/cast/NuvioCastSender.kt
+@@ -6,7 +6,16 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.remember
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.unit.dp
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.size
++import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.rounded.CastConnected
++import androidx.compose.material3.Icon
++import androidx.compose.material3.IconButton
+ import androidx.compose.ui.viewinterop.AndroidView
+ import androidx.mediarouter.app.MediaRouteButton
+ import com.google.android.gms.cast.MediaInfo
+@@ -16,6 +25,7 @@ import com.google.android.gms.cast.framework.CastContext
+ import com.google.android.gms.cast.framework.CastSession
+ import com.google.android.gms.cast.framework.SessionManagerListener
+ import com.google.android.gms.cast.framework.CastButtonFactory
++import com.nuvio.app.features.profiles.ProfileRepository
+ import java.util.concurrent.atomic.AtomicReference
+ 
+ private data class PendingCastMedia(
+@@ -88,38 +98,72 @@ internal actual fun PlatformCastButton(
+     title: String,
+     positionMs: Long,
+     modifier: Modifier,
++    itemType: String,
++    itemId: String?,
++    seasonNumber: Int?,
++    episodeNumber: Int?,
+ ) {
+     val context = LocalContext.current
+     val currentUrl = remember(url) { url }
+     val currentTitle = remember(title) { title }
+     val currentPosition = remember(positionMs) { positionMs }
++    val currentItemType = remember(itemType) { itemType }
++    val currentItemId = remember(itemId, title) { itemId?.takeIf { it.isNotBlank() } ?: title }
+     DisposableEffect(context) {
+         runCatching { NuvioCastSender.initialize(context) }
+         onDispose { }
+     }
+-    AndroidView(
++    Row(
+         modifier = modifier,
+-        factory = { viewContext ->
+-            MediaRouteButton(viewContext).apply {
+-                CastButtonFactory.setUpMediaRouteButton(viewContext, this)
+-                contentDescription = "Cast to device"
+-                setOnTouchListener { _, event ->
++        horizontalArrangement = Arrangement.spacedBy(2.dp),
++        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
++    ) {
++        AndroidView(
++            modifier = Modifier.size(48.dp),
++            factory = { viewContext ->
++                MediaRouteButton(viewContext).apply {
++                    CastButtonFactory.setUpMediaRouteButton(viewContext, this)
++                    contentDescription = "Google Cast"
++                    setOnTouchListener { _, event ->
++                        if (event.action == MotionEvent.ACTION_UP) {
++                            // Capture the latest URL and playhead only when the user opens the
++                            // device picker; never reload the receiver on ordinary recompositions.
++                            NuvioCastSender.prepare(currentUrl, currentTitle, currentPosition)
++                        }
++                        false
++                    }
++                }
++            },
++            update = { button ->
++                button.setOnTouchListener { _, event ->
+                     if (event.action == MotionEvent.ACTION_UP) {
+-                        // Capture the latest URL and playhead only when the user opens the
+-                        // device picker; never reload the receiver on ordinary recompositions.
+                         NuvioCastSender.prepare(currentUrl, currentTitle, currentPosition)
+                     }
+                     false
+                 }
+-            }
+-        },
+-        update = { button ->
+-            button.setOnTouchListener { _, event ->
+-                if (event.action == MotionEvent.ACTION_UP) {
+-                    NuvioCastSender.prepare(currentUrl, currentTitle, currentPosition)
+-                }
+-                false
+-            }
+-        },
+-    )
++            },
++        )
++        IconButton(
++            modifier = Modifier.size(48.dp),
++            onClick = {
++                NuvioSmartViewSender.showDevicePicker(
++                    context = context,
++                    url = currentUrl,
++                    title = currentTitle,
++                    positionMs = currentPosition,
++                    itemType = currentItemType,
++                    itemId = currentItemId,
++                    seasonNumber = seasonNumber,
++                    episodeNumber = episodeNumber,
++                    profileIndex = ProfileRepository.activeProfileId,
++                )
++            },
++        ) {
++            Icon(
++                imageVector = Icons.Rounded.CastConnected,
++                contentDescription = "Cast to Samsung TV",
++                tint = Color.White,
++            )
++        }
++    }
+ }
+diff --git a/composeApp/src/androidMain/kotlin/com/nuvio/app/features/cast/NuvioSmartViewSender.kt b/composeApp/src/androidMain/kotlin/com/nuvio/app/features/cast/NuvioSmartViewSender.kt
+new file mode 100644
+index 0000000..f8d103d
+--- /dev/null
++++ b/composeApp/src/androidMain/kotlin/com/nuvio/app/features/cast/NuvioSmartViewSender.kt
+@@ -0,0 +1,247 @@
++package com.nuvio.app.features.cast
++
++import android.Manifest
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import android.content.pm.PackageManager
++import android.os.Build
++import android.os.Handler
++import android.os.Looper
++import android.content.ContextWrapper
++import android.graphics.Color as AndroidColor
++import android.view.Gravity
++import android.view.ViewGroup
++import android.widget.ArrayAdapter
++import android.widget.FrameLayout
++import android.widget.ListView
++import android.widget.TextView
++import android.widget.Toast
++import androidx.core.app.ActivityCompat
++import androidx.core.content.ContextCompat
++import com.nuvio.app.features.profiles.ProfileRepository
++import com.samsung.multiscreen.Application as SmartViewApplication
++import com.samsung.multiscreen.Client
++import com.samsung.multiscreen.Error as SmartViewError
++import com.samsung.multiscreen.Message
++import com.samsung.multiscreen.Result as SmartViewResult
++import com.samsung.multiscreen.Search
++import com.samsung.multiscreen.Service
++import org.json.JSONObject
++import java.util.concurrent.atomic.AtomicBoolean
++
++/** Samsung Smart View sender. It launches the installed Nuvio Tizen app, then sends its playback payload. */
++internal object NuvioSmartViewSender {
++    private const val TV_APPLICATION_ID = "NuvioTV001.NuvioTV"
++    private const val TV_CHANNEL_ID = "com.nuvio.smartview"
++
++    fun showDevicePicker(
++        context: Context,
++        url: String,
++        title: String,
++        positionMs: Long,
++        itemType: String,
++        itemId: String?,
++        seasonNumber: Int? = null,
++        episodeNumber: Int? = null,
++        profileIndex: Int = ProfileRepository.activeProfileId,
++    ) {
++        val activity = context.findActivity()
++        if (activity == null) {
++            Toast.makeText(context, "Unable to open Samsung TV picker", Toast.LENGTH_SHORT).show()
++            return
++        }
++        if (url.isBlank()) {
++            Toast.makeText(activity, "No playable stream is available", Toast.LENGTH_SHORT).show()
++            return
++        }
++        val missingPermissions = buildList {
++            if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(activity, Manifest.permission.NEARBY_WIFI_DEVICES) != PackageManager.PERMISSION_GRANTED) {
++                add(Manifest.permission.NEARBY_WIFI_DEVICES)
++            } else if (Build.VERSION.SDK_INT in 23..32 && ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
++                add(Manifest.permission.ACCESS_FINE_LOCATION)
++            }
++            if (Build.VERSION.SDK_INT >= 31) {
++                if (ContextCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) add(Manifest.permission.BLUETOOTH_SCAN)
++                if (ContextCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) add(Manifest.permission.BLUETOOTH_CONNECT)
++            }
++        }
++        if (missingPermissions.isNotEmpty()) {
++            ActivityCompat.requestPermissions(activity, missingPermissions.toTypedArray(), 7304)
++            Toast.makeText(activity, "Allow nearby-device permissions to discover Samsung TVs, then tap again", Toast.LENGTH_LONG).show()
++            return
++        }
++
++        val devices = mutableListOf<Service>()
++        val names = mutableListOf<String>()
++        val adapter = ArrayAdapter(activity, android.R.layout.simple_list_item_1, names)
++        val list = ListView(activity).apply {
++            this.adapter = adapter
++            dividerHeight = 1
++        }
++        val empty = TextView(activity).apply {
++            text = "Searching for Samsung TVs on your Wi-Fiâ€¦"
++            setTextColor(AndroidColor.WHITE)
++            textSize = 16f
++            gravity = Gravity.CENTER
++            setPadding(28, 36, 28, 36)
++        }
++        val frame = FrameLayout(activity).apply {
++            addView(list, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 320))
++            addView(empty, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 320))
++            list.emptyView = empty
++        }
++        val dialog = AlertDialog.Builder(activity)
++            .setTitle("Select Samsung TV")
++            .setView(frame)
++            .setNegativeButton("Cancel", null)
++            .create()
++
++        val search = runCatching { Service.search(activity) }.getOrElse { error ->
++            Toast.makeText(activity, "Samsung TV discovery failed: ${error.message ?: "unknown error"}", Toast.LENGTH_LONG).show()
++            return
++        }
++
++        list.setOnItemClickListener { _, _, position, _ ->
++            val selected = devices.getOrNull(position) ?: return@setOnItemClickListener
++            runCatching { search.stop() }
++            dialog.dismiss()
++            connectAndPlay(
++                activity = activity,
++                service = selected,
++                url = url,
++                title = title,
++                positionMs = positionMs,
++                itemType = itemType,
++                itemId = itemId,
++                seasonNumber = seasonNumber,
++                episodeNumber = episodeNumber,
++                profileIndex = profileIndex,
++            )
++        }
++
++        dialog.setOnCancelListener { runCatching { search.stop() } }
++        dialog.setOnDismissListener { runCatching { search.stop() } }
++
++        search.setOnServiceFoundListener(object : Search.OnServiceFoundListener {
++            override fun onFound(service: Service) {
++                activity.runOnUiThread {
++                    if (!devices.contains(service)) {
++                        devices.add(service)
++                        names.add(service.name ?: "Samsung TV")
++                        adapter.notifyDataSetChanged()
++                    }
++                }
++            }
++        })
++        search.setOnServiceLostListener(object : Search.OnServiceLostListener {
++            override fun onLost(service: Service) {
++                activity.runOnUiThread {
++                    val index = devices.indexOf(service)
++                    if (index >= 0) {
++                        devices.removeAt(index)
++                        names.removeAt(index)
++                        adapter.notifyDataSetChanged()
++                    }
++                }
++            }
++        })
++        dialog.setOnDismissListener { runCatching { search.stop() } }
++        dialog.show()
++        runCatching { search.start() }.onFailure { error ->
++            Toast.makeText(activity, "Samsung TV discovery could not start: ${error.message ?: "unknown error"}", Toast.LENGTH_LONG).show()
++        }
++    }
++
++    private fun connectAndPlay(
++        activity: Activity,
++        service: Service,
++        url: String,
++        title: String,
++        positionMs: Long,
++        itemType: String,
++        itemId: String?,
++        seasonNumber: Int?,
++        episodeNumber: Int?,
++        profileIndex: Int,
++    ) {
++        val application = runCatching { service.createApplication(TV_APPLICATION_ID, TV_CHANNEL_ID) }.getOrElse { error ->
++            Toast.makeText(activity, "Could not open Nuvio on ${service.name}: ${error.message ?: "unknown error"}", Toast.LENGTH_LONG).show()
++            return
++        }
++        val payload = JSONObject()
++            .put("videoName", title)
++            .put("title", title)
++            .put("videoId", itemId?.takeIf { it.isNotBlank() } ?: title)
++            .put("itemId", itemId?.takeIf { it.isNotBlank() } ?: title)
++            .put("itemType", itemType)
++            .put("streamUrl", url)
++            .put("positionMs", positionMs.coerceAtLeast(0L))
++            .put("profileIndex", profileIndex.coerceAtLeast(1))
++            .put("sourceName", "Nuvio Mobile")
++        if (seasonNumber != null) payload.put("season", seasonNumber)
++        if (episodeNumber != null) payload.put("episode", episodeNumber)
++
++        val responseReceived = AtomicBoolean(false)
++        val playSent = AtomicBoolean(false)
++        val sendPlay = {
++            if (playSent.compareAndSet(false, true)) {
++                runCatching {
++                    application.publish("play", payload.toString())
++                    activity.runOnUiThread {
++                        Toast.makeText(activity, "Sending playback to ${service.name}â€¦", Toast.LENGTH_SHORT).show()
++                    }
++                    Handler(Looper.getMainLooper()).postDelayed({
++                        if (!responseReceived.get()) {
++                            Toast.makeText(activity, "No response from Nuvio on ${service.name}. Check that the TV app is open.", Toast.LENGTH_LONG).show()
++                        }
++                    }, 10000L)
++                }.onFailure { error ->
++                    playSent.set(false)
++                    activity.runOnUiThread {
++                        Toast.makeText(activity, "Could not send playback: ${error.message ?: "unknown error"}", Toast.LENGTH_LONG).show()
++                    }
++                }
++            }
++        }
++        application.addOnMessageListener("connect", object : SmartViewApplication.OnMessageListener {
++            override fun onMessage(message: Message) {
++                sendPlay()
++            }
++        })
++        application.addOnMessageListener("play_TV", object : SmartViewApplication.OnMessageListener {
++            override fun onMessage(message: Message) {
++                if (!responseReceived.compareAndSet(false, true)) return
++                val response = message.toString()
++                val rejected = response.contains("\"ok\":false") || response.contains("ok=false")
++                activity.runOnUiThread {
++                    val status = if (rejected) "Nuvio on ${service.name} could not start this stream" else "Nuvio accepted playback on ${service.name}"
++                    Toast.makeText(activity, status, if (rejected) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
++                }
++            }
++        })
++
++        application.connect(object : SmartViewResult<Client>() {
++            override fun onSuccess(client: Client) {
++                // The receiver sends a ready event once its Tizen channel is connected.
++                // Fall back after a short delay for older Smart View runtimes that omit it.
++                Handler(Looper.getMainLooper()).postDelayed({ sendPlay() }, 2500L)
++            }
++
++            override fun onError(error: SmartViewError) {
++                activity.runOnUiThread {
++                    Toast.makeText(activity, "Could not launch Nuvio on ${service.name}: $error", Toast.LENGTH_LONG).show()
++                }
++            }
++        })
++    }
++
++    private fun Context.findActivity(): Activity? {
++        var current: Context? = this
++        while (current != null) {
++            if (current is Activity) return current
++            current = (current as? ContextWrapper)?.baseContext
++        }
++        return null
++    }
++}
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.kt
+index c354169..c4a3450 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.kt
+@@ -3,11 +3,15 @@ package com.nuvio.app.features.cast
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Modifier
+ 
+-/** Platform Cast sender action. Android provides Google Cast; other targets omit it. */
++/** Platform Cast sender action. Android supports Google Cast and Samsung Smart View. */
+ @Composable
+ internal expect fun PlatformCastButton(
+     url: String,
+     title: String,
+     positionMs: Long,
+     modifier: Modifier = Modifier,
++    itemType: String = "movie",
++    itemId: String? = null,
++    seasonNumber: Int? = null,
++    episodeNumber: Int? = null,
+ )
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControlActions.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControlActions.kt
+index a1c02ed..dec7422 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControlActions.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControlActions.kt
+@@ -98,7 +98,9 @@ internal fun PlayerToolbar(
+                     url = castSourceUrl,
+                     title = castTitle,
+                     positionMs = castPositionMs,
+-                    modifier = Modifier.size(48.dp),
++                    modifier = Modifier.size(width = 104.dp, height = 48.dp),
++                    itemType = "movie",
++                    itemId = castTitle,
+                 )
+             }
+             PlayerAction(
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt
+index 2d4ce07..1743f0d 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerControls.kt
+@@ -545,7 +545,11 @@ private fun PlayerHeader(
+                             url = castSourceUrl,
+                             title = title,
+                             positionMs = castPositionMs,
+-                            modifier = Modifier.size(metrics.headerIconSize + 16.dp),
++                            modifier = Modifier.size(width = 104.dp, height = metrics.headerIconSize + 16.dp),
++                            itemType = if (seasonNumber != null && episodeNumber != null) "episode" else "movie",
++                            itemId = title,
++                            seasonNumber = seasonNumber,
++                            episodeNumber = episodeNumber,
+                         )
+                     }
+                     if (onPartyClick != null) {
+diff --git a/composeApp/src/desktopMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.desktop.kt b/composeApp/src/desktopMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.desktop.kt
+index 80983cd..e97eda6 100644
+--- a/composeApp/src/desktopMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.desktop.kt
++++ b/composeApp/src/desktopMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.desktop.kt
+@@ -9,4 +9,8 @@ internal actual fun PlatformCastButton(
+     title: String,
+     positionMs: Long,
+     modifier: Modifier,
++    itemType: String,
++    itemId: String?,
++    seasonNumber: Int?,
++    episodeNumber: Int?,
+ ) = Unit
+diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.ios.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.ios.kt
+index 80983cd..e97eda6 100644
+--- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.ios.kt
++++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/cast/PlatformCastButton.ios.kt
+@@ -9,4 +9,8 @@ internal actual fun PlatformCastButton(
+     title: String,
+     positionMs: Long,
+     modifier: Modifier,
++    itemType: String,
++    itemId: String?,
++    seasonNumber: Int?,
++    episodeNumber: Int?,
+ ) = Unit
+diff --git a/scripts/fetch-samsung-smartview-sdk.sh b/scripts/fetch-samsung-smartview-sdk.sh
+new file mode 100755
+index 0000000..034f21e
+--- /dev/null
++++ b/scripts/fetch-samsung-smartview-sdk.sh
+@@ -0,0 +1,8 @@
++#!/usr/bin/env bash
++set -euo pipefail
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++mkdir -p "$ROOT/composeApp/libs"
++curl -fL --retry 3 --retry-delay 2 \
++  "https://raw.githubusercontent.com/SamsungDForum/SmartViewSDKIntegrateSample/8c84988149550293eb60a10d48bf4ea93b29ff98/Integrated_Device_Discovery_Android/libs/android-smartview-sdk-2.3.0.jar" \
++  -o "$ROOT/composeApp/libs/android-smartview-sdk-2.3.0.jar"
++sha256sum "$ROOT/composeApp/libs/android-smartview-sdk-2.3.0.jar"

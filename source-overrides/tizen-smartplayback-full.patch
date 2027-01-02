@@ -46,190 +46,1907 @@ index 0000000..28a88e0
 +++ b/assets/icons/ic_player_more.svg
 @@ -0,0 +1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="19" cy="12" r="1.9" fill="currentColor"/></svg>
-diff --git a/css/components-90.css b/css/componeÕÈZ®Ëkºwµçkz»§Â+a…æþ
-Þ§ûZŠWè­û¥–‹­¦ë\™Y[“Y]ÙËLKY[œÝ\™KZXY\‹]š\ÚX›KšœÂŠÊÊÈ‹ÚœËÝZKÜØÜ™Y[œËÜÙX\˜ÚÜÙX\˜ÚØÜ™Y[“Y]ÙËLKY[œÝ\™KZXY\‹]š\ÚX›KšœÂLÌKÈ
-ÌÌKL^Ü[˜Ý[ÛˆÜ™X]TÙX\˜ÚØÜ™Y[“Y]ÙÌJ
-HÂˆBˆBˆ\Ëœ]Y\žHH™^]Y\žKš[J
-NÂ‹HÛÛœÝ[^HH\Ëœ]Y\žK›[™ÝHˆÈÌŒˆLŒÂŠÈÛÛœÝ\Õ^™[ˆH\[Ùˆ[\›˜[Ë”]›Ü›OËš\Õ^™[ˆOOH™[˜Ý[Ûˆˆ	‰ˆ[\›˜[Ë”]›Ü›Kš\Õ^™[Š
-NÂŠÈÛÛœÝ[^HH\Õ^™[‚ŠÈÈ
-\Ëœ]Y\žK›[™ÝHˆÈNLˆ
-BŠÈˆ
-\Ëœ]Y\žK›[™ÝHˆÈÌŒˆLŒ
-NÂˆ\Ëš[œ]ÙX\˜Ú[Y\ˆHÙ][Y[Ý]
-
-
-HOˆÂˆ\Ëš[œ]ÙX\˜Ú[Y\ˆH[Âˆ›ÚY\Ëœ[”ÙX\˜Úœ›ÛR[œ]
-[œ]È]]Ñ›ØÝ\Ô™\Ý[Îˆ˜[ÙHJNÂ™Y™ˆKYÚ]KÚœËÝZKÜØÜ™Y[œËÜÙX\˜ÚÝ”ÙX\˜ÚÙ^X›Ø\™šœÈ‹ÚœËÝZKÜØÜ™Y[œËÜÙX\˜ÚÝ”ÙX\˜ÚÙ^X›Ø\™šœÂ›™]Èš[H[ÙHLš[™^‹˜ØÌÍ˜M˜B‹KKHÙ]‹Û[ŠÊÊÈ‹ÚœËÝZKÜØÜ™Y[œËÜÙX\˜ÚÝ”ÙX\˜ÚÙ^X›Ø\™šœÂL
-ÌKÈŠÙ^ÜÛÛœÝ—ÔÑPTÒÒÑVWÓVSÕUHØš™XÝ™œ™Y^™JÂŠÈØš™XÝ™œ™Y^™JÈH‹ˆ‹È‹‘‹‘H‹‘ˆ‹‘È‹’‹’H‹’ˆ—JKŠÈØš™XÝ™œ™Y^™JÈ’È‹“‹“H‹“ˆ‹“È‹”‹”H‹”ˆ‹”È‹•—JKŠÈØš™XÝ™œ™Y^™JÈ•H‹•ˆ‹•È‹–‹–H‹–ˆ‹Œ‹ŒH‹Œˆ‹ŒÈ—JKŠÈØš™XÝ™œ™Y^™JÈ‹H‹ˆ‹È‹Ž‹ŽH‹”ÔPÑH‹PÒÔÔPÑH‹ÓPTˆ‹‘Ó‘H—JBŠ×JNÂŠÂŠÙ^Ü[˜Ý[Ûˆ\U”ÙX\˜ÚÙ^J˜[YHHˆ‹Ù^HHˆŠHÂŠÈÛÛœÝÝ\œ™[HÝš[™Ê˜[YHˆŠNÂŠÈÝÚ]Ú
-Ýš[™ÊÙ^HˆŠKÕ\\Ø\ÙJ
-JHÂŠÈØ\ÙH”ÔPÑHŽ‚ŠÈ™]\›ˆÝ\œ™[	‰ˆK×ÉË\Ý
-Ý\œ™[
-HÈ	ØÝ\œ™[HˆÝ\œ™[ÂŠÈØ\ÙHPÒÔÔPÑHŽ‚ŠÈ™]\›ˆÝ\œ™[œÛXÙJLJNÂŠÈØ\ÙHÓPTˆŽ‚ŠÈ™]\›ˆˆŽÂŠÈØ\ÙH‘Ó‘HŽ‚ŠÈ™]\›ˆÝ\œ™[ÂŠÈY˜][‚ŠÈ™]\›ˆ×–ÐKVŒNWIË\Ý
-Ýš[™ÊÙ^HˆŠKÕ\\Ø\ÙJ
-JBŠÈÈ	ØÝ\œ™[IÔÝš[™ÊÙ^JKÕ\\Ø\ÙJ
-_XŠÈˆÝ\œ™[ÂŠÈBŠßBŠÂŠÙ^Ü[˜Ý[Ûˆ™[™\•”ÙX\˜ÚÙ^X›Ø\™X\šÝ\
-
-HÂŠÈ][™^HÂŠÈ™]\›ˆŠÈÙXÝ[ÛˆÛ\ÜÏH‹\ÙX\˜ÚZÙ^X›Ø\™ˆ›ÛOH™Ü›Ý\ˆ\šXK[X™[H“Û‹\ØÜ™Y[ˆÙX\˜ÚÙ^X›Ø\™‚ŠÈ]ˆÛ\ÜÏH‹\ÙX\˜ÚZÙ^X›Ø\™]]K\›ÝÈ‚ŠÈ]ˆÛ\ÜÏH‹\ÙX\˜ÚZÙ^X›Ø\™]]H”ÙX\˜ÚžH]OÙ]‚ŠÈ]ˆÛ\ÜÏH‹\ÙX\˜ÚZÙ^X›Ø\™Z[•\ÙH[Ý\ˆ™[[ÝHÈÚÛÜÙHH]\Ù]‚ŠÈÙ]‚ŠÈ]ˆÛ\ÜÏH‹\ÙX\˜ÚZÙ^KYÜšYˆ›ÛOH™Ü›Ý\ˆ\šXK[X™[H“]\œÈ[™ÙX\˜ÚXÝ[ÛœÈ‚ŠÈ	Õ—ÔÑPTÒÒÑVWÓVSÕU›X\
-
-›ÝË›ÝÒ[™^
-HOˆ›ÝË›X\
-
-Ù^KÛÛ[™^
-HOˆÂŠÈÛÛœÝÜXÚX[HÈ”ÔPÑH‹PÒÔÔPÑH‹ÓPTˆ‹‘Ó‘H—Kš[˜ÛY\ÊÙ^JNÂŠÈÛÛœÝX™[ÈHÈÔPÑNˆ”ÜXÙH‹PÒÔÔPÑNˆ¸£*È‹ÓPTŽˆÛX\ˆ‹Ó‘Nˆ‘ÛÈˆNÂŠÈÛÛœÝX™[HX™[ÖÚÙ^WHÙ^NÂŠÈÛÛœÝÝ\œ™[[™^H[™^
-ÊÎÂŠÈ™]\›ˆ]Ûˆ\OH˜]ÛˆˆÛ\ÜÏH‹\ÙX\˜ÚZÙ^H›ØÝ\ØX›IÜÜXÚX[Èˆ\ËXXÝ[ÛˆˆˆˆŸIÚÙ^HOOH‘Ó‘HˆÈˆ\Ë\š[X\žHˆˆˆŸH‚ŠÈ]K]‹\ÙX\˜ÚZÙ^OH‰ÚÙ^_Hˆ]KZÙ^KZ[™^H‰ØÝ\œ™[[™^Hˆ]KZÙ^K\›ÝÏH‰Ü›ÝÒ[™^Hˆ]KZÙ^KXÛÛH‰ØÛÛ[™^H‚ŠÈ\šXK[X™[H‰ÚÙ^HOOHPÒÔÔPÑHˆÈ˜XÚÜÜXÙHˆˆÙ^HOOH‘Ó‘HˆÈ”ÙX\˜ÚˆˆX™[H‰ÛX™[OØ]Û˜ÂŠÈJKš›Ú[ŠˆŠJKš›Ú[ŠˆŠ_BŠÈÙ]‚ŠÈÜÙXÝ[Û‚ŠÈÂŠßB™Y™ˆKYÚ]KÚœËÝZKÜØÜ™Y[œËÜÙX\˜ÚÝ”ÙX\˜ÚÙ^X›Ø\™\Ý›ZœÈ‹ÚœËÝZKÜØÜ™Y[œËÜÙX\˜ÚÝ”ÙX\˜ÚÙ^X›Ø\™\Ý›ZœÂ›™]Èš[H[ÙHLš[™^‹ÌŽNÂ‹KKHÙ]‹Û[ŠÊÊÈ‹ÚœËÝZKÜØÜ™Y[œËÜÙX\˜ÚÝ”ÙX\˜ÚÙ^X›Ø\™\Ý›ZœÂL
-ÌKNŠÚ[\Ü\Ýœ›ÛH››ÙN\ÝŽÂŠÚ[\Ü\ÜÙ\œ›ÛH››ÙN˜\ÜÙ\ÜÝšXÝŽÂŠÚ[\ÜÈ\U”ÙX\˜ÚÙ^K—ÔÑPTÒÒÑVWÓVSÕU™[™\•”ÙX\˜ÚÙ^X›Ø\™X\šÝ\Hœ›ÛH‹‹Ý”ÙX\˜ÚÙ^X›Ø\™šœÈŽÂŠÂŠÝ\Ý
-•ˆÙX\˜ÚÙ^X›Ø\™^ÜÙ\ÈHÝX›HLXÛÛ[[ˆ\Y^[Ý]‹
-
-HOˆÂŠÈ\ÜÙ\™\]X[
-—ÔÑPTÒÒÑVWÓVSÕU›[™Ý
-NÂŠÈ\ÜÙ\›ÚÊ—ÔÑPTÒÒÑVWÓVSÕU™]™\žJ
-›ÝÊHOˆ›ÝË›[™ÝOOHL
-JNÂŠÈ\ÜÙ\›X]Ú
-™[™\•”ÙX\˜ÚÙ^X›Ø\™X\šÝ\
-
-KÙ]K]‹\ÙX\˜ÚZÙ^OH‘Ó‘H‹ÊNÂŠßJNÂŠÂŠÝ\Ý
-•ˆÙX\˜ÚÙ^\È\[™Ú\˜XÝ\œÈ[™[™HY][™ÈXÝ[ÛœÈ‹
-
-HOˆÂŠÈ\ÜÙ\™\]X[
-\U”ÙX\˜ÚÙ^J‘šYÈ‹’ŠK‘šYÒŠNÂŠÈ\ÜÙ\™\]X[
-\U”ÙX\˜ÚÙ^J‘šYÚ‹”ÔPÑHŠK‘šYÚŠNÂŠÈ\ÜÙ\™\]X[
-\U”ÙX\˜ÚÙ^J‘šYÚ‹”ÔPÑHŠK‘šYÚŠNÂŠÈ\ÜÙ\™\]X[
-\U”ÙX\˜ÚÙ^J‘šYÚ‹PÒÔÔPÑHŠK‘šYÚŠNÂŠÈ\ÜÙ\™\]X[
-\U”ÙX\˜ÚÙ^J‘šYÚ‹ÓPTˆŠKˆŠNÂŠÈ\ÜÙ\™\]X[
-\U”ÙX\˜ÚÙ^J‘šYÚ‹‘Ó‘HŠK‘šYÚŠNÂŠßJNÂ™Y™ˆKYÚ]KÚœËÝZKÜØÜ™Y[œËÜÙ][™ÜËÜÙ][™ÜÔØÜ™Y[“Y]ÙËLK\™[™\‹XY˜[˜ÙY\ÙXÝ[Û‹šœÈ‹ÚœËÝZKÜØÜ™Y[œËÜÙ][™ÜËÜÙ][™ÜÔØÜ™Y[“Y]ÙËLK\™[™\‹XY˜[˜ÙY\ÙXÝ[Û‹šœÂš[™^MNMK‹XÈL‹KKHKÚœËÝZKÜØÜ™Y[œËÜÙ][™ÜËÜÙ][™ÜÔØÜ™Y[“Y]ÙËLK\™[™\‹XY˜[˜ÙY\ÙXÝ[Û‹šœÂŠÊÊÈ‹ÚœËÝZKÜØÜ™Y[œËÜÙ][™ÜËÜÙ][™ÜÔØÜ™Y[“Y]ÙËLK\™[™\‹XY˜[˜ÙY\ÙXÝ[Û‹šœÂMMÌ‹ˆ
-ÍMÌ‹L^Ü[˜Ý[ÛˆÜ™X]TÙ][™ÜÔØÜ™Y[“Y]ÙÌJ
-HÂˆ[YTÝÜ™KœÙ]
-È[[ÛYÝ\™˜XÙ\Ó[ÙNˆU[YTÝÜ™K™Ù]
-
-K˜[[ÛYÝ\™˜XÙ\Ó[ÙHJNÂˆ[YSX[˜YÙ\‹˜\JÈ[™›Ü˜ÙPXØÙ\ÜÎˆYKXØÙ\ÜÎˆ[Ù[Ë›Y[X™\XØÙ\ÜÈJNÂˆJNÂŠÈ\Ë˜XÝ[Û“X\œÙ]
-˜\X\˜[˜ÙN™Û\ÜÕZH‹
-
-HOˆÂŠÈ[YTÝÜ™KœÙ]
-ÈÛ\ÜÐ\X\˜[˜ÙQ[˜X›YˆP›ÛÛX[Š[YTÝÜ™K™Ù]
-
-K™Û\ÜÐ\X\˜[˜ÙQ[˜X›Y
-HJNÂŠÈ[YSX[˜YÙ\‹˜\JÈ[™›Ü˜ÙPXØÙ\ÜÎˆYKXØÙ\ÜÎˆ[Ù[Ë›Y[X™\XØÙ\ÜÈJNÂŠÈJNÂˆ\Ë˜XÝ[Û“X\œÙ]
-˜\X\˜[˜ÙN˜\XÛÛˆ‹
-
-HOˆÂˆ\Ë›Ü[“Ü[Û‘X[ÙÊÂˆ]Nˆ
-˜\X\˜[˜ÙWØ\ÚXÛÛ—ÜXÚÙ\—Ý]H‹ßKÚÛÜÙH\XÛÛˆ	ˆ˜[›™\ˆŠKMŒ‹ˆ
-ÍŒÌLˆ^Ü[˜Ý[ÛˆÜ™X]TÙ][™ÜÔØÜ™Y[“Y]ÙÌJ
-HÂˆJBˆˆˆ‚ˆBŠÈ	Ý\Ëœ™[™\•ÙÙÛT›ÝÊÂŠÈ›ØÝ\ÒÙ^Nˆ˜\X\˜[˜ÙN™Û\ÜÕZH‹ŠÈ]Nˆ
-˜\X\˜[˜ÙWÙÛ\Ü×ÝZH‹ßK‘Û\ÜÈRHŠKŠÈÝX]Nˆ
-˜\X\˜[˜ÙWÙÛ\Ü×ÝZWÜÝX]H‹ßK\HH˜[œÛXÙ[Û\ÜÈš[š\ÚXÜ›ÜÜÈH\ŠKŠÈÚXÚÙYˆ›ÛÛX[Š[Ù[[YK™Û\ÜÐ\X\˜[˜ÙQ[˜X›Y
-BŠÈJ_BˆÙ]‚ˆ]ˆÛ\ÜÏHœÙ][™ÜËYÜ›Ý\XØ\™Ù][™ÜËX\X\˜[˜ÙKYÜ›Ý\XØ\™‚ˆ]ˆÛ\ÜÏHœÙ][™ÜËYÜ›Ý\ZXY[™È‚™Y™ˆKYÚ]KÚœËÝZKÝ[YKÝ[YSX[˜YÙ\‹šœÈ‹ÚœËÝZKÝ[YKÝ[YSX[˜YÙ\‹šœÂš[™^™™X˜ŒÌK‹ŽYLL‹KKHKÚœËÝZKÝ[YKÝ[YSX[˜YÙ\‹šœÂŠÊÊÈ‹ÚœËÝZKÝ[YKÝ[YSX[˜YÙ\‹šœÂLLKˆ
-ÌLKL^ÜÛÛœÝ[YSX[˜YÙ\ˆHÂˆÞ[˜Ðœ˜[™ÛÜ™X\šÜÊ[YS˜[YJNÂˆÞ[˜ÓØY[™Ò[™XØ]Ü”[]JÛÛÜœÊNÂˆØÝ[Y[™ØÝ[Y[[[Y[œÝ[KœÙ]›Ü\J˜ÛÛÜ‹\ØÚ[YH‹™\šÈŠNÂŠÈÛÛœÝÛ\ÜÑ[˜X›YH[YK™Û\ÜÐ\X\˜[˜ÙQ[˜X›YOOHYNÂŠÈØÝ[Y[™ØÝ[Y[[[Y[˜Û\ÜÓ\ÝÙÙÛJ™Û\ÜË]ZH‹Û\ÜÑ[˜X›Y
-NÂŠÈØÝ[Y[™ØÝ[Y[[[Y[™]\Ù]›]š[ÑÛ\ÜÈHÛ\ÜÑ[˜X›YÈYHˆˆ™˜[ÙHŽÂŠÈØÝ[Y[˜›ÙOË˜Û\ÜÓ\ÝÙÙÛJ™Û\ÜË]ZH‹Û\ÜÑ[˜X›Y
-NÂˆˆYˆ
-TÕTÔ•×ÐÔÔ×ÕT”ÊHÂˆÛÛœÝÛÛÜ“X\HÂ™Y™ˆKYÚ]KÜXÚØYÙK[ØÚËšœÛÛˆ‹ÜXÚØYÙK[ØÚËšœÛÛ‚š[™^ØÎÌ‹‹ÍLÍL‹KKHKÜXÚØYÙK[ØÚËšœÛÛ‚ŠÊÊÈ‹ÜXÚØYÙK[ØÚËšœÛÛ‚LKLˆ
-ÌKLˆˆÂˆ›˜[YHŽˆ›]š[Ë]‹\ÛX\‹‹H™\œÚ[ÛˆŽˆŒ‹ŒŒÈ‹ŠÈ™\œÚ[ÛˆŽˆŒ‹ŒKŒ‹ˆ›ØÚÙš[U™\œÚ[ÛˆŽˆËˆœ™\]Z\™\ÈŽˆYKˆœXÚØYÙ\ÈŽˆÂˆˆŽˆÂˆ›˜[YHŽˆ›]š[Ë]‹\ÛX\‹‹H™\œÚ[ÛˆŽˆŒ‹ŒŒÈ‹ŠÈ™\œÚ[ÛˆŽˆŒ‹ŒKŒ‹ˆ™\[™[˜ÚY\ÈŽˆÂˆ˜\ÜÚœÈŽˆŒŒKŒL‹ˆ˜Üž\ËZœÈŽˆ—Œ‹Œ‹™Y™ˆKYÚ]KÜXÚØYÙKšœÛÛˆ‹ÜXÚØYÙKšœÛÛ‚š[™^ŒŒM‹ŽYŽ˜NNHL‹KKHKÜXÚØYÙKšœÛÛ‚ŠÊÊÈ‹ÜXÚØYÙKšœÛÛ‚L‹È
-Ì‹Èˆ›˜[YHŽˆ›]š[Ë]‹\ÛX\‹ˆœš]˜]HŽˆYKˆ\HŽˆ›[Ù[H‹‹H™\œÚ[ÛˆŽˆŒ‹ŒŒÈ‹ŠÈ™\œÚ[ÛˆŽˆŒ‹ŒKŒ‹ˆ™[™Ú[™\ÈŽˆÂˆ››ÙHŽˆ—ŒŒ‹ŒŒ‹ŒÈŒŒMKŒL‹Œ‚ˆK™Y™ˆKYÚ]KÜØÜš\ËÙ™]Ú\Ø[\Ý[™Ë\ÛX\šY]Ë\[[YKœÚ‹ÜØÜš\ËÙ™]Ú\Ø[\Ý[™Ë\ÛX\šY]Ë\[[YKœÚ›™]Èš[H[ÙHLÍMBš[™^‹™MYNÍ‚‹KKHÙ]‹Û[ŠÊÊÈ‹ÜØÜš\ËÙ™]Ú\Ø[\Ý[™Ë\ÛX\šY]Ë\[[YKœÚL
-ÌKŠÈÈKÝ\Ü‹Øš[‹Ù[ˆ˜\ÚŠÜÙ]Y][È\Y˜Z[ŠÔ“ÓÕH‰
-Ù‰
-\›˜[YH‰ÐTÒÔÓÕTÑVÌ_HŠKË‹ˆˆ	‰ˆÙ
-H‚ŠÛZÙ\ˆ\‰“ÓÕØ\ÜÙ]ËÛXœÈ‚ŠØÝ\›Y“K\™]žHÈK\™]žKY[^HˆŠÈšÎ‹ËÜ˜]Ë™Ú]X\Ù\˜ÛÛ[˜ÛÛKÔØ[\Ý[™Ñ›Ü[KÔÛX\šY]ÔÑÒ[YÜ˜]TØ[\KÎÎNMMMLŽLÙXŒLL™XNLØŒŽY™ŽNÒ[YÜ˜]YÑ]šXÙWÑ\ØÛÝ™\žWÕ‹Ì“›T•šNYž[Ý]X™]\ÝÚœËÛ\Ù‹›Z[‹šœÈˆŠÈ[È‰“ÓÕØ\ÜÙ]ËÛXœËÛ\Ù‹›Z[‹šœÈ‚ŠÜÚLMœÝ[H‰“ÓÕØ\ÜÙ]ËÛXœËÛ\Ù‹›Z[‹šœÈ‚™Y™ˆKYÚ]KÜØÜš\ËÝ\Ý[]™K\^Y\‹XÛÛ›ÛË›ZœÈ‹ÜØÜš\ËÝ\Ý[]™K\^Y\‹XÛÛ›ÛË›ZœÂš[™^˜LÍ˜Y‹‹˜LÙŒŒÈL‹KKHKÜØÜš\ËÝ\Ý[]™K\^Y\‹XÛÛ›ÛË›ZœÂŠÊÊÈ‹ÜØÜš\ËÝ\Ý[]™K\^Y\‹XÛÛ›ÛË›ZœÂLÌMÈ
-ÌÌMLÛÛœÝÈÜ™X]T^Y\”ØÜ™Y[“Y]ÙÌŽHBˆ]ØZ][\Ü
-‹‹‹ÚœËÝZKÜØÜ™Y[œËÜ^Y\‹Ü^Y\”ØÜ™Y[“Y]ÙËLŽ][˜š[™]šY[ËY]™[ËšœÈŠNÂˆÛÛœÝÈÜ™X]T^Y\•šY[ÓY™XÞXÛR[™\œÈHBˆ]ØZ][\Ü
-‹‹‹ÚœËÝZKÜØÜ™Y[œËÜ^Y\‹Ü^Y\•šY[ÓY™XÞXÛR[™\œËšœÈŠNÂ‹]\Ý
-˜ÛÛ›Û›ÝÈÚÝÜÈ]˜Z[X›H]Y[ËÜÝX]\È[™™\ÜÈHXÝX[^KÜ]\ÙHXÝ[Ûˆ‹
-
-HOˆÂŠÝ\Ý
-›YØXÞHÛÛ›Û›ÝÈÚÝÜÈ]˜Z[X›H]Y[ËÜÝX]\È[™™\ÜÈHXÝX[^KÜ]\ÙHXÝ[Ûˆ‹
-
-HOˆÂŠÈÛÛœÝ™]š[Ý\Ô]›Ü›HH]›Ü›K˜Ý\œ™[ÂŠÈ]›Ü›K˜Ý\œ™[HÈ˜[YNˆÙX›ÜÈˆNÂŠÈžHÂˆÛÛœÝÈHÂˆ‹‹˜Ü™X]T^Y\”ØÜ™Y[“Y]ÙÌŽ
-
-KˆÙ]^X˜XÚÐÛÛ›Û]\ÙYˆ
-
-HOˆ˜[ÙKLÍˆ
-ÌÍËH\Ý
-˜ÛÛ›Û›ÝÈÚÝÜÈ]˜Z[X›H]Y[ËÜÝX]\È[™™\ÜÈHXÝX[^KÜBˆ
-NÂˆË™Ù]^X˜XÚÐÛÛ›Û]\ÙYH
-
-HOˆYNÂˆ\ÜÙ\™\]X[
-Ë™Ù]ÛÛ›ÛYš[š][ÛœÊ
-VÌK]K”^HŠNÂŠÈHš[˜[HÂŠÈ]›Ü›K˜Ý\œ™[H™]š[Ý\Ô]›Ü›NÂŠÈBˆJNÂˆˆ\Ý
-˜H˜XÚÈ™[ØYÙ\È›Ý›\HÔÑÈ^HÛˆ[žHˆ‹
-
-HOˆÂM‹È
-ÍÌ‹L\Ý
-˜H\Ù\ˆ]\ÙH\š[™ÈHÝ\\Ø]HÝ\š]™\ÈH˜]]™H]\ÙH]™[‹
-
-BˆˆÛÛœÝÈÜ™X]T^Y\”ØÜ™Y[“Y]ÙÍŽHBˆ]ØZ][\Ü
-‹‹‹ÚœËÝZKÜØÜ™Y[œËÜ^Y\‹Ü^Y\”ØÜ™Y[“Y]ÙËMŽ[ØY\ÝX]\ËšœÈŠNÂ‹]\Ý
-“[Ü™HÜ[œÈHš\œÝÝ\ÜY^˜HXÝ[Ûˆ[™ÛÜÙ\ÈÛÈ^KÔ]\ÙH‹
-
-HOˆÂŠÝ\Ý
-•^™[ˆ[Ü™HÜ[œÈHš\œÝ[Øš[K[Ü™\™Y^˜HXÝ[Ûˆ[™ÛÜÙ\ÈÛÈ^KÔ]\ÙH‹
-
-HOˆÂŠÈÛÛœÝ™]š[Ý\Ô]›Ü›HH]›Ü›K˜Ý\œ™[ÂŠÈ]›Ü›K˜Ý\œ™[HÈ˜[YNˆ^™[ˆˆNÂŠÈžHÂˆ›Üˆ
-ÛÛœÝÜYYÈÙˆÖÌWKÌK—WJHÂˆÛÛœÝÈHÂˆ‹‹˜Ü™X]T^Y\”ØÜ™Y[“Y]ÙÌŽ
-
-KMËÈ
-ÍL‹È\Ý
-“[Ü™HÜ[œÈHš\œÝÝ\ÜY^˜HXÝ[Ûˆ[™ÛÜÙ\ÈÛÈ^KÔ]\ÙH‹
-ˆËœ\™›Ü›PÛÛ›ÛXÝ[ÛŠ›[Ü™HŠNÂˆ\ÜÙ\™\]X[
-ˆË™Ù]ÛÛ›ÛYš[š][ÛœÊ
-VÜË˜ÛÛ›Û›ØÝ\Ò[™^K˜XÝ[Û‹‹HÜYYË›[™ÝˆHÈœÜYYˆˆ˜\ÜXÝ‚ŠÈ˜\ÜXÝ‚ˆ
-NÂˆÛÛœÝ^[™YÛÛ›ÛÈHË™Ù]ÛÛ›ÛYš[š][ÛœÊ
-NÂˆÛÛœÝÝ™X[R[™›ÈH^[™YÛÛ›ÛË™š[™
-
-ÊHOˆË˜XÝ[ÛˆOOHœÝ™X[R[™›ÈŠNÂMMËH
-Í‹MH\Ý
-“[Ü™HÜ[œÈHš\œÝÝ\ÜY^˜HXÝ[Ûˆ[™ÛÜÙ\ÈÛÈ^KÔ]\ÙH‹
-ˆËœ\™›Ü›PÛÛ›ÛXÝ[ÛŠ˜˜XÚÑœ›ÛS[Ü™HŠNÂˆ\ÜÙ\™\]X[
-Ë™Ù]ÛÛ›ÛYš[š][ÛœÊ
-VÜË˜ÛÛ›Û›ØÝ\Ò[™^K˜XÝ[Û‹œ^T]\ÙHŠNÂˆBŠÈHš[˜[HÂŠÈ]›Ü›K˜Ý\œ™[H™]š[Ý\Ô]›Ü›NÂŠÈBˆJNÂˆ‹]\Ý
-˜H]›Ü›HÚ]HÚ[™ÛH\ÜXÝ[ÙH
-ÙX“ÔÊHY\È\ÜXÝ˜][È[™[Ü™H›ØÝ\Ù\ÈÝ™X[H[™›È‹
-
-HOˆÂŠÝ\Ý
-˜H]›Ü›HÚ]HÚ[™ÛH\ÜXÝ[ÙH
-ÙX“ÔÊHY\È\ÜXÝ˜][È[™[Ü™H›ØÝ\Ù\ÈÛÝ\˜Ù\Èš\œÝ‹
-
-HOˆÂŠÈÛÛœÝ™]š[Ý\Ô]›Ü›HH]›Ü›K˜Ý\œ™[ÂŠÈ]›Ü›K˜Ý\œ™[HÈ˜[YNˆÙX›ÜÈˆNÂŠÈžHÂˆÛÛœÝÈHÂˆ‹‹˜Ü™X]T^Y\”ØÜ™Y[“Y]ÙÌŽ
-
-Kˆ‹‹˜Ü™X]T^Y\”ØÜ™Y[“Y]ÙÍŽ
-
-KMÍ‹L
-ÍLKLÈ\Ý
-˜H]›Ü›HÚ]HÚ[™ÛH\ÜXÝ[ÙH
-ÙX“ÔÊHY\È\ÜXÝ˜][È[™[Ü™H‚ˆËœ\™›Ü›PÛÛ›ÛXÝ[ÛŠ›[Ü™HŠNÂˆ]XÝ[ÛœÈHË™Ù]ÛÛ›ÛYš[š][ÛœÊ
-K›X\
-
-ÊHOˆË˜XÝ[ÛŠNÂˆ\ÜÙ\›ÚÊXXÝ[ÛœËš[˜ÛY\Ê˜\ÜXÝŠJNÂ‹H\ÜÙ\™\]X[
-XÝ[ÛœÖÜË˜ÛÛ›Û›ØÝ\Ò[™^KœÝ™X[R[™›ÈŠNÂŠÈ\ÜÙ\™\]X[
-XÝ[ÛœÖÜË˜ÛÛ›Û›ØÝ\Ò[™^KœÛÝ\˜ÙHŠNÂˆË˜\ÜXÝ[Ù\ÈHÞÈYˆ“Ô’QÒSSˆKÈYˆ”Õ‘UÒˆWNÂˆXÝ[ÛœÈHË™Ù]ÛÛ›ÛYš[š][ÛœÊ
-K›X\
-
-ÊHOˆË˜XÝ[ÛŠNÂˆ\ÜÙ\›ÚÊXÝ[ÛœËš[˜ÛY\Ê˜\ÜXÝŠJNÂŠÈHš[˜[HÂŠÈ]›Ü›K˜Ý\œ™[H™]š[Ý\Ô]›Ü›NÂŠÈBˆJNÂˆˆÛÛœÝÈÜ™X]T^Y\”ØÜ™Y[“Y]ÙÍŒˆHB™Y™ˆKYÚ]KÜØÜš\ËÝ\Ý\ÙX\˜Ú\ÝX›Z]\\š]K›ZœÈ‹ÜØÜš\ËÝ\Ý\ÙX\˜Ú\ÝX›Z]\\š]K›ZœÂš[™^ŒÌXŒLÙ‹‹˜ØÍÙL™ˆL‹KKHKÜØÜš\ËÝ\Ý\ÙX\˜Ú\ÝX›Z]\\š]K›ZœÂŠÊÊÈ‹ÜØÜš\ËÝ\Ý\ÙX\˜Ú\ÝX›Z]\\š]K›ZœÂLKˆ
-ÌKÈˆ[\Ü\ÜÙ\œ›ÛH››ÙN˜\ÜÙ\ÜÝšXÝŽÂˆ[\ÜÈ™XYš[HHœ›ÛH››ÙN™œËÜ›ÛZ\Ù\ÈŽÂˆ[\Ü›Hœ›ÛH››ÙN›HŽÂŠÚ[\Ü
-ˆ\È”ÙX\˜ÚÙ^X›Ø\™œ›ÛH‹‹‹ÚœËÝZKÜØÜ™Y[œËÜÙX\˜ÚÝ”ÙX\˜ÚÙ^X›Ø\™šœÈŽÂˆˆÛÛœÝš^\™\ÈHÂˆš[SXY[™ÕÚ]\ÜXÙNˆ
-˜[YJHOˆ˜[YKš[TÝ\
-
-KLLKH
-ÌL‹LÛÛœÝš^\™\ÈHÂˆ\ØØ\R[ˆÝš[™ËˆÙX\˜ÚÜÝ\”Ý[Nˆ
-
-HOˆˆ‹ˆ›Ý]\ŽˆÈÙ]Ý\œ™[ˆ
-
-HOˆœÙX\˜ÚˆK‹Hˆ
-ÚÙ^KÜ\˜[\Ë˜[˜XÚÊHOˆ˜[˜XÚÂŠÈˆ
-ÚÙ^KÜ\˜[\Ë˜[˜XÚÊHOˆ˜[˜XÚËŠÈ]›Ü›NˆÈ\Õ^™[Žˆ
-
-HOˆ˜[ÙK\ÕŽˆ
-
-HOˆ˜[ÙK\ÕÙX“ÔÎˆ
-
-HOˆ˜[ÙHBˆNÂ‹XÛÛœÝÛÛ^H›K˜Ü™X]PÛÛ^
-Èš^\™\ËÙ][Y[Ý]ÛX\•[Y[Ý]JNÂŠØÛÛœÝÛÛ^H›K˜Ü™X]PÛÛ^
-Èš^\™\Ë”ÙX\˜ÚÙ^X›Ø\™Ù][Y[Ý]ÛX\•[Y[Ý]JNÂˆÛÛœÝY]ÙÈHßNÂˆ›Üˆ
-ÛÛœÝÛ[X™\‹˜[YWHÙˆÂˆÌK™Ù]\›Ý]K\Ý]KZÙ^H—KLËH
-ÌŽKH›Üˆ
-ÛÛœÝÛ[X™\‹˜[YWHÙˆÂˆ
-NÂˆ›Kœ[’[ÛÛ^
-ˆÛÝ\˜ÙB‹Hœ™\XÙJ×š[\ÜŠŽÉÛK˜ÛÛœÝ[\›˜[ÈHš^\™\ÎÈŠB‹Hœ™\XÙJ™^Ü[˜Ý[Ûˆ‹™[˜Ý[ÛˆŠB‹Hœ™\XÙJ˜ÛÛœÝ[\›˜[ÈHš^\™\ÎÈ‹˜\ˆ[\›˜[ÈHš^\™\ÎØ
-KŠÈœ™\XÙJ×š[\Ü
-ˆ\È[\›˜[Èœ›ÛHŠŽÉÙÛK˜\ˆ[\›˜[ÈHš^\™\ÎÈŠBŠÈœ™\XÙJ×š[\ÜÈ—ÔÑPTÒÒÑVWÓVSÕU™[™\•”ÙX\˜ÚÙ^X›Ø\™X\šÝ\\U”ÙX\˜ÚÙ^HHœ›ÛHŠŽÉÙÛK˜ÛÛœÝÈ—ÔÑPTÒÒÑVWÓVSÕU™[™\•”ÙX\˜ÚÙ^X›Ø\™X\šÝ\\U”ÙX\˜ÚÙ^HHH”ÙX\˜ÚÙ^X›Ø\™ÈŠBŠÈœ™\XÙJ×™^Ü[˜Ý[Û‹ÙÛK™[˜Ý[ÛˆŠKˆÛÛ^ˆ
-NÂˆØš™XÝ˜\ÜÚYÛŠY]ÙË›Kœ[’[ÛÛ^
-Ü™X]TÙX\˜ÚØÜ™Y[“Y]ÙÉÜÝY™š^J
-XÛÛ^
-JNÂ
+diff --git a/css/components-90.css b/css/components-90.css
+new file mode 100644
+index 0000000..98c1252
+--- /dev/null
++++ b/css/components-90.css
+@@ -0,0 +1,79 @@
++/* Global optional Glass UI. Fallback surfaces stay readable on older TV Chromium. */
++html.glass-ui body,
++html.glass-ui .home-shell,
++html.glass-ui .profile-screen,
++html.glass-ui .search-screen-shell,
++html.glass-ui .discover-shell,
++html.glass-ui .library-shell {
++  background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 38%), var(--bg-color);
++}
++
++html.glass-ui .settings-group-card,
++html.glass-ui .account-settings-card,
++html.glass-ui .nuvio-dialog-panel,
++html.glass-ui .modern-sidebar-panel,
++html.glass-ui .modern-sidebar-pill-chip,
++html.glass-ui .search-input-field,
++html.glass-ui .search-clear-btn,
++html.glass-ui .search-voice-btn,
++html.glass-ui .search-discover-btn,
++html.glass-ui .player-modal,
++html.glass-ui .player-sources-panel,
++html.glass-ui .player-quality-panel-shell,
++html.glass-ui .player-control-btn,
++html.glass-ui .settings-choice-card,
++html.glass-ui .settings-app-icon-dialog,
++html.glass-ui .tv-search-keyboard {
++  background-color: rgba(27, 30, 38, .78);
++  border-color: rgba(255,255,255,.16);
++  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 12px 34px rgba(0,0,0,.24);
++}
++
++html.glass-ui .search-input-field,
++html.glass-ui .search-clear-btn,
++html.glass-ui .search-voice-btn,
++html.glass-ui .search-discover-btn,
++html.glass-ui .player-control-btn,
++html.glass-ui .settings-choice-card,
++html.glass-ui .tv-search-key {
++  border: 1px solid rgba(255,255,255,.17);
++}
++
++html.glass-ui:not(.performance-constrained) .settings-group-card,
++html.glass-ui:not(.performance-constrained) .nuvio-dialog-panel,
++html.glass-ui:not(.performance-constrained) .modern-sidebar-panel,
++html.glass-ui:not(.performance-constrained) .search-input-field,
++html.glass-ui:not(.performance-constrained) .player-modal,
++html.glass-ui:not(.performance-constrained) .player-sources-panel,
++html.glass-ui:not(.performance-constrained) .player-quality-panel-shell,
++html.glass-ui:not(.performance-constrained) .tv-search-keyboard {
++  -webkit-backdrop-filter: blur(16px) saturate(135%);
++  backdrop-filter: blur(16px) saturate(135%);
++}
++
++html.glass-ui .player-control-btn.focused,
++html.glass-ui .tv-search-key.focused,
++html.glass-ui .tv-search-key:focus,
++html.glass-ui .settings-choice-card.focused {
++  background: rgba(255,255,255,.18);
++  border-color: rgba(255,255,255,.58);
++  box-shadow: 0 0 0 2px rgba(255,255,255,.18), 0 8px 26px rgba(0,0,0,.3);
++}
++
++html.glass-ui body.performance-constrained .settings-group-card,
++html.glass-ui body.performance-constrained .nuvio-dialog-panel,
++html.glass-ui body.performance-constrained .modern-sidebar-panel,
++html.glass-ui body.performance-constrained .search-input-field,
++html.glass-ui body.performance-constrained .player-modal,
++html.glass-ui body.performance-constrained .player-sources-panel,
++html.glass-ui body.performance-constrained .player-quality-panel-shell,
++html.glass-ui body.performance-constrained .tv-search-keyboard {
++  -webkit-backdrop-filter: none;
++  backdrop-filter: none;
++  box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
++}
++
++html.glass-ui .tv-search-keyboard,
++html.glass-ui .player-quality-panel-shell {
++  border: 1px solid rgba(255,255,255,.17);
++}
+diff --git a/css/components-91.css b/css/components-91.css
+new file mode 100644
+index 0000000..e54b9a3
+--- /dev/null
++++ b/css/components-91.css
+@@ -0,0 +1,98 @@
++/* D-pad-first Netflix / Prime-style search surface for Samsung TV. */
++.tv-search-layout {
++  display: grid;
++  grid-template-columns: minmax(560px, .82fr) minmax(0, 1.18fr);
++  gap: 34px;
++  align-items: start;
++  min-height: 0;
++  width: 100%;
++}
++
++.tv-search-keyboard-column { min-width: 0; }
++.tv-search-results-column { min-width: 0; max-height: calc(100vh - 255px); overflow: hidden; }
++.tv-search-keyboard {
++  padding: 26px;
++  border: 1px solid var(--border-color);
++  border-radius: 24px;
++  background: rgba(24, 27, 34, .94);
++}
++.tv-search-keyboard-title-row {
++  display: flex;
++  flex-direction: column;
++  gap: 7px;
++  margin-bottom: 20px;
++}
++.tv-search-keyboard-title { color: var(--text-color); font-size: 28px; font-weight: 700; }
++.tv-search-keyboard-hint { color: var(--text-secondary); font-size: 18px; }
++.tv-search-key-grid {
++  display: grid;
++  grid-template-columns: repeat(10, minmax(0, 1fr));
++  gap: 10px;
++}
++.tv-search-key {
++  aspect-ratio: 1 / 1;
++  min-width: 0;
++  min-height: 54px;
++  padding: 0;
++  border: 1px solid rgba(255,255,255,.12);
++  border-radius: 14px;
++  color: var(--text-color);
++  background: rgba(255,255,255,.055);
++  font-size: 25px;
++  font-weight: 650;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  transition: transform .12s ease, background .12s ease, border-color .12s ease;
++}
++.tv-search-key.is-action { font-size: 17px; font-weight: 600; }
++.tv-search-key.is-primary { background: var(--secondary-color); color: var(--on-secondary); border-color: transparent; }
++.tv-search-key.focused,
++.tv-search-key:focus {
++  outline: none;
++  transform: scale(1.045);
++  border-color: var(--secondary-color);
++  background: var(--focus-bg);
++  box-shadow: 0 0 0 2px rgba(var(--secondary-color-rgb-legacy), .28);
++}
++.tv-search-results-column .search-recent-section { margin-top: 0; }
++.tv-search-results-column .search-row:first-child { margin-top: 0; }
++
++.player-quality-panel {
++  position: absolute;
++  inset: 0;
++  z-index: 80;
++  display: flex;
++  align-items: center;
++  justify-content: flex-end;
++  padding: 4vh 4vw;
++  background: rgba(0,0,0,.48);
++}
++.player-quality-panel.hidden { display: none; }
++.player-quality-panel-shell {
++  width: min(620px, 42vw);
++  max-height: 82vh;
++  overflow: hidden;
++  border: 1px solid rgba(255,255,255,.15);
++  border-radius: 24px;
++  padding: 26px;
++  background: rgba(20,23,30,.97);
++  box-shadow: 0 18px 56px rgba(0,0,0,.45);
++}
++.player-quality-panel-header { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:18px; }
++.player-quality-panel-title { font-size:30px; font-weight:700; color:var(--text-color); }
++.player-quality-panel-close { border:1px solid var(--border-color); border-radius:12px; padding:10px 18px; color:var(--text-color); background:var(--card-bg); font-size:18px; }
++.player-quality-list { display:flex; flex-direction:column; gap:10px; max-height:65vh; overflow-y:auto; }
++.player-quality-option { display:flex; flex-direction:column; gap:5px; width:100%; text-align:left; border:1px solid var(--border-color); border-radius:14px; padding:15px 18px; color:var(--text-color); background:var(--card-bg); }
++.player-quality-option-title { font-size:22px; font-weight:700; }
++.player-quality-option-subtitle { font-size:16px; color:var(--text-secondary); }
++.player-quality-option.focused,
++.player-quality-option:focus { outline:none; border-color:var(--secondary-color); background:var(--focus-bg); box-shadow:0 0 0 2px rgba(var(--secondary-color-rgb-legacy),.25); }
++.player-quality-option.is-current .player-quality-option-title::after { content:"  â€¢  CURRENT"; font-size:13px; color:var(--secondary-color); }
++
++@media (max-width: 1500px) {
++  .tv-search-layout { grid-template-columns: minmax(440px, .9fr) minmax(0, 1.1fr); gap:24px; }
++  .tv-search-keyboard { padding:20px; }
++  .tv-search-key-grid { gap:7px; }
++  .tv-search-key { font-size:21px; }
++}
+diff --git a/css/components-92.css b/css/components-92.css
+new file mode 100644
+index 0000000..7f1cba9
+--- /dev/null
++++ b/css/components-92.css
+@@ -0,0 +1,21 @@
++/* Low-power TV rendering path: keep D-pad feedback clear without costly layers. */
++html.performance-constrained .tv-search-key,
++html.performance-constrained .player-quality-option,
++html.performance-constrained .player-control-btn,
++html.performance-constrained .settings-choice-card {
++  transition-duration: 80ms !important;
++  animation-duration: 80ms !important;
++}
++html.performance-constrained .tv-search-key.focused,
++html.performance-constrained .tv-search-key:focus,
++html.performance-constrained .player-quality-option.focused,
++html.performance-constrained .player-quality-option:focus {
++  transform: none !important;
++  box-shadow: none !important;
++}
++html.performance-constrained .tv-search-keyboard,
++html.performance-constrained .player-quality-panel-shell {
++  -webkit-backdrop-filter: none !important;
++  backdrop-filter: none !important;
++}
++html.performance-constrained * { scroll-behavior: auto !important; }
+diff --git a/index.html b/index.html
+index 2a62c9a..c249cd0 100644
+--- a/index.html
++++ b/index.html
+@@ -8,6 +8,7 @@
+       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+     />
+     <script src="assets/runtime/legacy-features.js"></script>
++    <script src="assets/libs/msf.min.js"></script>
+     <script>
+       (function configureTizenLaunch() {
+         var root = typeof globalThis !== "undefined" ? globalThis : window;
+diff --git a/js/app.js b/js/app.js
+index f1e94d7..007820f 100644
+--- a/js/app.js
++++ b/js/app.js
+@@ -25,6 +25,8 @@ import { AuthManager } from "./core/auth/authManager.js";
+ import { AuthState } from "./core/auth/authState.js";
+ import { DeviceSessionRegistration } from "./core/auth/deviceSessionRegistration.js";
+ import { ProfileManager } from "./core/profile/profileManager.js";
++import { startNuvioSmartViewReceiver } from "./platform/tizen/nuvioSmartViewReceiver.js";
++import { normalizeNuvioSmartViewPayload, buildNuvioSmartViewPlayerParams } from "./platform/tizen/nuvioSmartViewPayload.js";
+ import { MemberAccessRepository } from "./data/remote/supabase/memberAccessRepository.js";
+ import { ProfileSyncService } from "./core/profile/profileSyncService.js";
+ import { ProfileSettingsSyncService } from "./core/profile/profileSettingsSyncService.js";
+@@ -959,6 +961,21 @@ function setupPluginServiceLifecycle() {
+   });
+ }
+ 
++async function handleNuvioSmartViewPlay(payload = {}) {
++  const normalized = normalizeNuvioSmartViewPayload(payload);
++  if (normalized.profileIndex > 0) {
++    const profiles = await ProfileManager.getProfiles();
++    const targetProfile = profiles.find(
++      (profile) => Number(profile.profileIndex || profile.id || 0) === normalized.profileIndex
++    );
++    if (targetProfile && String(targetProfile.id) !== String(ProfileManager.getActiveProfileId())) {
++      await ProfileManager.setActiveProfile(targetProfile.id);
++      await enterWithLastProfile({ restoreWebOsRoute: false });
++    }
++  }
++  await Router.navigate("player", buildNuvioSmartViewPlayerParams(normalized));
++}
++
+ async function bootstrapApp() {
+   markBootStage("Rendering application shell");
+   renderAppShell();
+@@ -987,9 +1004,7 @@ async function bootstrapApp() {
+     markBootStage("PluginService starts on first plugin use");
+   }
+   applyPerformanceMode();
+-  watchTvFramePace();
+   startTvArtworkLazyLoader();
+-  installFrameBudgetSampler();
+   // Read the saved Home rows while the settings, session and profile are restored.
+   HomeCatalogSnapshotStore.preload();
+   markBootStage("Restoring local settings");
+@@ -1010,8 +1025,6 @@ async function bootstrapApp() {
+   installCustomPosterFallback();
+   preloadMaterialIconFont();
+   installWebOsImgurImageFallback();
+-  MediaServerSyncService.start();
+-  AmbientMode.start();
+   setPhysicalArrowsProvider(() => Boolean(Router.getCurrentScreen?.()?.usesPhysicalArrows?.()));
+   FocusEngine.init();
+   setupProviderCredentialForegroundLifecycle();
+@@ -1023,6 +1036,12 @@ async function bootstrapApp() {
+   ThemeManager.apply();
+   I18n.apply();
+   runAfterFirstHomePaint(() => {
++    // Keep the first TV frame focused on navigation and visible artwork.
++    // Diagnostics and background sync can start once Home is actually painted.
++    installFrameBudgetSampler();
++    watchTvFramePace();
++    MediaServerSyncService.start();
++    AmbientMode.start();
+     startLibraryStatusAutomation(savedLibraryRepository);
+     void checkForAppUpdateOnStartup();
+     if (Platform.isWebOS()) {
+@@ -1111,6 +1130,9 @@ async function bootstrapApp() {
+ 
+   markBootStage("Checking authentication");
+   await AuthManager.bootstrap();
++  if (Platform.isTizen()) {
++    startNuvioSmartViewReceiver({ onPlay: handleNuvioSmartViewPlay });
++  }
+   // Party toasts and the party availability request can wait for Home.
+   runAfterFirstHomePaint(() => installPartyEffects());
+ }
+diff --git a/js/core/player/playerControllerMethods-08-set-av-play-display-rect.js b/js/core/player/playerControllerMethods-08-set-av-play-display-rect.js
+index f48e9da..b562e66 100644
+--- a/js/core/player/playerControllerMethods-08-set-av-play-display-rect.js
++++ b/js/core/player/playerControllerMethods-08-set-av-play-display-rect.js
+@@ -1,4 +1,6 @@
+ import * as internals from "./playerController.js";
++import { getTvRuntimePerformanceProfile } from "../../platform/tvRuntimePerformance.js";
++import { getTizenSmartPlaybackProfile } from "./tizenSmartPlaybackPolicy.js";
+ 
+ export function createPlayerControllerMethods08() {
+   const {
+@@ -269,10 +271,39 @@ export function createPlayerControllerMethods08() {
+     },
+     configureAvPlayBuffering() {
+       const avplay = this.getAvPlay();
+-      if (!avplay || Platform.isTizen()) {
+-        // Leave buffering thresholds and the timeout to Samsung's model-specific
+-        // defaults on Tizen. Small fixed buffers can make high-bitrate REMUX
+-        // playback repeatedly drain and resume.
++      if (!avplay) return;
++
++      if (Platform.isTizen()) {
++        // Called immediately after AVPlay.open(), while the native session is
++        // IDLE and before prepareAsync(). Samsung only accepts ADAPTIVE_INFO
++        // during this window, so manual quality changes reopen at the saved time.
++        const adaptiveInfo = String(this.pendingAdaptiveInfo || "").trim();
++        if (adaptiveInfo) {
++          try {
++            avplay.setStreamingProperty?.("ADAPTIVE_INFO", adaptiveInfo);
++          } catch (error) {
++            console.warn("AVPlay rejected the requested adaptive bitrate", error);
++          }
++        }
++        this.pendingAdaptiveInfo = "";
++        // This is the AVPlay equivalent of the mobile Smart Playback policy;
++        // MPV cache/read-ahead flags do not apply to Samsung's native engine.
++        const profile = getTizenSmartPlaybackProfile(getTvRuntimePerformanceProfile());
++        try {
++          avplay.setBufferingParam?.("PLAYER_BUFFER_FOR_PLAY", "PLAYER_BUFFER_SIZE_IN_SECOND", profile.startBufferSeconds);
++        } catch (_) {
++          // Firmware may reject custom thresholds; AVPlay retains its defaults.
++        }
++        try {
++          avplay.setBufferingParam?.("PLAYER_BUFFER_FOR_RESUME", "PLAYER_BUFFER_SIZE_IN_SECOND", profile.resumeBufferSeconds);
++        } catch (_) {
++          // Keep the model-specific resume threshold when unsupported.
++        }
++        try {
++          avplay.setTimeoutForBuffering?.(profile.timeoutSeconds);
++        } catch (_) {
++          // Keep the native timeout when unsupported.
++        }
+         return;
+       }
+ 
+diff --git a/js/core/player/tizenSmartPlaybackPolicy.js b/js/core/player/tizenSmartPlaybackPolicy.js
+new file mode 100644
+index 0000000..985096c
+--- /dev/null
++++ b/js/core/player/tizenSmartPlaybackPolicy.js
+@@ -0,0 +1,15 @@
++/**
++ * AVPlay uses native TV buffering, not MPV/ExoPlayer cache controls. Keep the
++ * initial threshold above Samsung's 4-second minimum and increase the resume
++ * threshold to reduce repeated stalls on high-bitrate VOD sources.
++ */
++export function getTizenSmartPlaybackProfile(runtimeProfile = {}) {
++  const constrained = Boolean(
++    runtimeProfile.isPerformanceConstrained === true ||
++    runtimeProfile.isLegacyTvRuntime === true ||
++    runtimeProfile.isMeasuredSlow === true
++  );
++  return Object.freeze(constrained
++    ? { startBufferSeconds: 4, resumeBufferSeconds: 8, timeoutSeconds: 12, tier: "constrained" }
++    : { startBufferSeconds: 5, resumeBufferSeconds: 10, timeoutSeconds: 12, tier: "standard" });
++}
+diff --git a/js/core/player/tizenSmartPlaybackPolicy.test.mjs b/js/core/player/tizenSmartPlaybackPolicy.test.mjs
+new file mode 100644
+index 0000000..be494ff
+--- /dev/null
++++ b/js/core/player/tizenSmartPlaybackPolicy.test.mjs
+@@ -0,0 +1,15 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { getTizenSmartPlaybackProfile } from "./tizenSmartPlaybackPolicy.js";
++
++test("Tizen smart playback uses a conservative low-memory AVPlay profile", () => {
++  assert.deepEqual(getTizenSmartPlaybackProfile({ isPerformanceConstrained: true }), {
++    startBufferSeconds: 4, resumeBufferSeconds: 8, timeoutSeconds: 12, tier: "constrained"
++  });
++});
++
++test("Tizen smart playback keeps a slightly deeper resume buffer on capable TVs", () => {
++  assert.deepEqual(getTizenSmartPlaybackProfile({ isPerformanceConstrained: false }), {
++    startBufferSeconds: 5, resumeBufferSeconds: 10, timeoutSeconds: 12, tier: "standard"
++  });
++});
+diff --git a/js/core/streams/streamQuality.js b/js/core/streams/streamQuality.js
+new file mode 100644
+index 0000000..940ef25
+--- /dev/null
++++ b/js/core/streams/streamQuality.js
+@@ -0,0 +1,93 @@
++const QUALITY_PATTERNS = Object.freeze([
++  ["8K", /(?:^|[^a-z0-9])(?:8k|4320\s*p|7680\s*x\s*4320)(?![a-z0-9])/i],
++  ["4K", /(?:^|[^a-z0-9])(?:4k|uhd|2160\s*p|3840\s*x\s*2160)(?![a-z0-9])/i],
++  ["1440p", /(?:^|[^a-z0-9])(?:1440\s*p|qhd|2560\s*x\s*1440)(?![a-z0-9])/i],
++  ["1080p", /(?:^|[^a-z0-9])(?:1080\s*[pi]?|fhd|1920\s*x\s*1080)(?![a-z0-9])/i],
++  ["900p", /(?:^|[^a-z0-9])900\s*p(?![a-z0-9])/i],
++  ["720p", /(?:^|[^a-z0-9])(?:720\s*p|1280\s*x\s*720)(?![a-z0-9])/i],
++  ["576p", /(?:^|[^a-z0-9])576\s*p(?![a-z0-9])/i],
++  ["540p", /(?:^|[^a-z0-9])540\s*p(?![a-z0-9])/i],
++  ["480p", /(?:^|[^a-z0-9])(?:480\s*p|854\s*x\s*480)(?![a-z0-9])/i],
++  ["360p", /(?:^|[^a-z0-9])360\s*p(?![a-z0-9])/i],
++  ["240p", /(?:^|[^a-z0-9])240\s*p(?![a-z0-9])/i],
++  ["HD", /(?:^|[^a-z0-9])hd(?![a-z0-9])/i],
++  ["SD", /(?:^|[^a-z0-9])sd(?![a-z0-9])/i]
++]);
++
++const HEIGHTS = Object.freeze({ "8K": 4320, "4K": 2160, "1440p": 1440, "1080p": 1080, "900p": 900, "720p": 720, "576p": 576, "540p": 540, "480p": 480, "360p": 360, "240p": 240, HD: 720, SD: 480 });
++
++export function detectStreamQuality(stream = {}) {
++  const nested = stream?.stream && typeof stream.stream === "object" ? stream.stream : {};
++  const badges = Array.isArray(stream?.badges) ? stream.badges.map((item) => item?.name || item?.label || item) : [];
++  const text = [
++    stream?.name, stream?.title, stream?.description, stream?.filename,
++    stream?.quality, stream?.resolution, stream?.displayName,
++    nested?.name, nested?.title, nested?.description, nested?.filename, nested?.quality,
++    ...badges
++  ].filter(Boolean).join(" ");
++  return QUALITY_PATTERNS.find(([, pattern]) => pattern.test(text))?.[0] || null;
++}
++
++export function sortStreamQualities(labels = []) {
++  const order = new Map(QUALITY_PATTERNS.map(([label], index) => [label, index]));
++  return [...new Set(labels)].filter(Boolean).sort((a, b) => (order.get(a) ?? 999) - (order.get(b) ?? 999));
++}
++
++export function chooseAutoStreamQuality(qualities = [], bufferedAheadMs = 0) {
++  const available = [...new Set(qualities)].map((label) => [label, HEIGHTS[label]]).filter(([, height]) => Number.isFinite(height));
++  if (!available.length) return null;
++  const ceiling = bufferedAheadMs >= 60000 ? 4320 : bufferedAheadMs >= 25000 ? 2160 : bufferedAheadMs >= 10000 ? 1080 : bufferedAheadMs >= 4000 ? 720 : 480;
++  return available.filter(([, height]) => height <= ceiling).sort((a, b) => b[1] - a[1])[0]?.[0]
++    || available.sort((a, b) => a[1] - b[1])[0][0];
++}
++
++
++export function parseAvailableBitrates(value) {
++  const source = Array.isArray(value) ? value.join(" ") : String(value ?? "");
++  const numbers = source.match(/\d+(?:\.\d+)?/g) || [];
++  const kbps = numbers
++    .map((raw) => Number(raw))
++    .filter((number) => Number.isFinite(number) && number > 0)
++    .map((number) => Math.round(number > 100000 ? number / 1000 : number));
++  return [...new Set(kbps)].sort((a, b) => b - a);
++}
++
++function readTrackExtraInfo(track) {
++  const extra = track?.extra_info ?? track?.extraInfo ?? track?.extra ?? null;
++  if (extra && typeof extra === "object") return extra;
++  if (typeof extra === "string") {
++    try { return JSON.parse(extra); } catch (_) { return {}; }
++  }
++  return {};
++}
++
++export function mapBitrateToResolution(bitrateKbps, trackInfo = []) {
++  const target = Number(bitrateKbps);
++  if (!Number.isFinite(target) || target <= 0 || !Array.isArray(trackInfo)) return null;
++  let best = null;
++  let bestDelta = Infinity;
++  for (const track of trackInfo) {
++    if (String(track?.type || "").toUpperCase() !== "VIDEO") continue;
++    const info = readTrackExtraInfo(track);
++    const width = Number(info.Width ?? info.width ?? track.width ?? 0);
++    const height = Number(info.Height ?? info.height ?? track.height ?? 0);
++    const rawRate = Number(info.Bit_rate ?? info.Bitrate ?? info.bit_rate ?? info.bitrate ?? track.bitrate ?? 0);
++    if (!Number.isFinite(height) || height <= 0) continue;
++    const rateKbps = rawRate > 100000 ? rawRate / 1000 : rawRate;
++    const delta = rateKbps > 0 ? Math.abs(rateKbps - target) / target : 1;
++    if (delta < bestDelta) {
++      bestDelta = delta;
++      best = Math.round(height / 10) * 10;
++    }
++  }
++  return bestDelta <= 0.25 ? `${best}p` : null;
++}
++
++export function formatAdaptiveBitrateLabel(bitrateKbps, trackInfo = []) {
++  const kbps = Number(bitrateKbps);
++  if (!Number.isFinite(kbps) || kbps <= 0) return "Adaptive bitrate";
++  const resolution = mapBitrateToResolution(kbps, trackInfo);
++  const mbps = kbps / 1000;
++  const speed = `${mbps >= 10 ? mbps.toFixed(0) : mbps.toFixed(1).replace(/\.0$/, "")} Mbps`;
++  return resolution ? `${resolution} Â· ${speed}` : speed;
++}
+diff --git a/js/core/streams/streamQuality.test.mjs b/js/core/streams/streamQuality.test.mjs
+new file mode 100644
+index 0000000..d10ef33
+--- /dev/null
++++ b/js/core/streams/streamQuality.test.mjs
+@@ -0,0 +1,33 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { detectStreamQuality, sortStreamQualities, chooseAutoStreamQuality } from "./streamQuality.js";
++
++test("stream quality detection recognizes common resolution labels", () => {
++  assert.equal(detectStreamQuality({ name: "Fight Club 1080p WEB-DL" }), "1080p");
++  assert.equal(detectStreamQuality({ filename: "movie_2160p.mkv" }), "4K");
++  assert.equal(detectStreamQuality({ name: "source SD" }), "SD");
++});
++
++test("quality options are sorted from highest to lowest", () => {
++  assert.deepEqual(sortStreamQualities(["720p", "4K", "1080p", "720p"]), ["4K", "1080p", "720p"]);
++});
++
++test("Auto selects a conservative quality ceiling from buffer headroom", () => {
++  assert.equal(chooseAutoStreamQuality(["4K", "1080p", "720p", "480p"], 2000), "480p");
++  assert.equal(chooseAutoStreamQuality(["4K", "1080p", "720p", "480p"], 12000), "1080p");
++  assert.equal(chooseAutoStreamQuality(["4K", "1080p", "720p", "480p"], 70000), "4K");
++});
++
++
++test("AVPlay bitrate lists are normalized to descending kbps", async () => {
++  const { parseAvailableBitrates } = await import("./streamQuality.js");
++  assert.deepEqual(parseAvailableBitrates("500000, 1500000|3000000"), [3000, 1500, 500]);
++});
++
++test("AVPlay bitrate labels use track resolution when the metadata exposes it", async () => {
++  const { formatAdaptiveBitrateLabel } = await import("./streamQuality.js");
++  const label = formatAdaptiveBitrateLabel(5000, [
++    { type: "VIDEO", extra_info: JSON.stringify({ Width: 1920, Height: 1080, Bit_rate: 5000000 }) }
++  ]);
++  assert.equal(label, "1080p Â· 5 Mbps");
++});
+diff --git a/js/data/local/themeStore.js b/js/data/local/themeStore.js
+index 9e4c2a4..c67148d 100644
+--- a/js/data/local/themeStore.js
++++ b/js/data/local/themeStore.js
+@@ -12,6 +12,7 @@ const DEFAULT_THEME = {
+   amoledMode: false,
+   amoledSurfacesMode: false,
+   settingsUiStyle: "CLASSIC",
++  glassAppearanceEnabled: false,
+   customThemeColors: encodeCustomThemeColors()
+ };
+ 
+@@ -85,7 +86,8 @@ function normalizeTheme(settings = {}) {
+       String(settings?.settingsUiStyle || "").toUpperCase()
+     )
+       ? String(settings.settingsUiStyle).toUpperCase()
+-      : "CLASSIC"
++      : "CLASSIC",
++    glassAppearanceEnabled: settings?.glassAppearanceEnabled === true
+   };
+ }
+ 
+diff --git a/js/platform/tizen/nuvioSmartViewPayload.js b/js/platform/tizen/nuvioSmartViewPayload.js
+new file mode 100644
+index 0000000..badc471
+--- /dev/null
++++ b/js/platform/tizen/nuvioSmartViewPayload.js
+@@ -0,0 +1,60 @@
++export function normalizeNuvioSmartViewPayload(payload = {}) {
++  const streamUrl = String(payload.streamUrl || payload.url || "").trim();
++  if (!/^https?:\/\//i.test(streamUrl)) {
++    throw new Error("The cast request does not contain a valid stream URL.");
++  }
++  const title = String(payload.videoName || payload.title || "Nuvio Cast").trim() || "Nuvio Cast";
++  const itemId = String(payload.itemId || payload.videoId || title).trim() || title;
++  const requestedItemType = String(payload.itemType || "movie").trim().toLowerCase();
++  const itemType = ["episode", "series", "show", "tv"].includes(requestedItemType) ? "series" : "movie";
++  const profileIndex = Number(payload.profileIndex || payload.profileId || 0);
++  return Object.freeze({
++    streamUrl,
++    title,
++    itemId,
++    itemType,
++    profileIndex: Number.isInteger(profileIndex) && profileIndex > 0 ? profileIndex : 0,
++    positionMs: Math.max(0, Number(payload.positionMs || 0) || 0),
++    videoId: String(payload.videoId || itemId),
++    season: payload.season == null || payload.season === "" ? null : (Number.isFinite(Number(payload.season)) ? Number(payload.season) : null),
++    episode: payload.episode == null || payload.episode === "" ? null : (Number.isFinite(Number(payload.episode)) ? Number(payload.episode) : null),
++    posterUrl: String(payload.videoThumbnail || payload.posterUrl || "").trim() || null,
++    subtitle: String(payload.subtitle || "")
++  });
++}
++
++export function buildNuvioSmartViewPlayerParams(normalized) {
++  const sourceId = "nuvio-smartview-cast";
++  const candidate = {
++    id: sourceId,
++    url: normalized.streamUrl,
++    title: "Nuvio Mobile",
++    addonName: "Nuvio Mobile",
++    addonId: sourceId,
++    sourceProviderId: sourceId,
++    isSynthetic: true
++  };
++  return {
++    streamUrl: normalized.streamUrl,
++    itemId: normalized.itemId,
++    itemType: normalized.itemType,
++    videoId: normalized.videoId,
++    season: normalized.season,
++    episode: normalized.episode,
++    playerTitle: normalized.title,
++    playerSubtitle: normalized.subtitle,
++    playerBackdropUrl: normalized.posterUrl,
++    streamCandidates: [candidate],
++    preferredStreamId: sourceId,
++    resumePositionMs: normalized.positionMs,
++    returnToStreamOnBack: false,
++    returnToSearchOnBack: false,
++    fromCast: true,
++    playbackSourceContext: {
++      addonId: sourceId,
++      addonName: "Nuvio Mobile",
++      sourceProviderId: sourceId,
++      selectedStreamId: sourceId
++    }
++  };
++}
+diff --git a/js/platform/tizen/nuvioSmartViewPayload.test.mjs b/js/platform/tizen/nuvioSmartViewPayload.test.mjs
+new file mode 100644
+index 0000000..b520efd
+--- /dev/null
++++ b/js/platform/tizen/nuvioSmartViewPayload.test.mjs
+@@ -0,0 +1,42 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { normalizeNuvioSmartViewPayload, buildNuvioSmartViewPlayerParams } from "./nuvioSmartViewPayload.js";
++
++test("Smart View payload validates direct stream URLs and keeps the selected profile", () => {
++  const normalized = normalizeNuvioSmartViewPayload({
++    streamUrl: "https://media.example/video.m3u8",
++    videoName: "Fight Club",
++    itemId: "550",
++    itemType: "movie",
++    profileIndex: 2,
++    positionMs: 12500
++  });
++  assert.equal(normalized.title, "Fight Club");
++  assert.equal(normalized.itemId, "550");
++  assert.equal(normalized.profileIndex, 2);
++  assert.equal(normalized.positionMs, 12500);
++});
++
++test("Smart View series and episode types map to the TV series route", () => {
++  assert.equal(normalizeNuvioSmartViewPayload({ url: "https://media.example/e.m3u8", itemType: "episode" }).itemType, "series");
++});
++
++test("Smart View player params carry the source and saved playhead", () => {
++  const params = buildNuvioSmartViewPlayerParams(normalizeNuvioSmartViewPayload({
++    url: "https://media.example/v.m3u8", title: "Test", positionMs: 42000
++  }));
++  assert.equal(params.resumePositionMs, 42000);
++  assert.equal(params.streamCandidates[0].id, "nuvio-smartview-cast");
++  assert.equal(params.fromCast, true);
++});
++
++test("invalid Smart View URLs are rejected", () => {
++  assert.throws(() => normalizeNuvioSmartViewPayload({ url: "javascript:alert(1)" }));
++});
++
++
++test("Smart View missing season and episode metadata stays null", () => {
++  const normalized = normalizeNuvioSmartViewPayload({ url: "https://media.example/movie.m3u8" });
++  assert.equal(normalized.season, null);
++  assert.equal(normalized.episode, null);
++});
+diff --git a/js/platform/tizen/nuvioSmartViewReceiver.js b/js/platform/tizen/nuvioSmartViewReceiver.js
+new file mode 100644
+index 0000000..661a19c
+--- /dev/null
++++ b/js/platform/tizen/nuvioSmartViewReceiver.js
+@@ -0,0 +1,98 @@
++const NUVIO_SMART_VIEW_CHANNEL = "com.nuvio.smartview";
++let receiverStarted = false;
++let receiverChannel = null;
++
++function parseSmartViewMessage(message) {
++  if (message && typeof message === "object") return message;
++  const raw = String(message || "").trim();
++  if (!raw) return null;
++  try {
++    const parsed = JSON.parse(raw);
++    return parsed && typeof parsed === "object" ? parsed : null;
++  } catch (_) {
++    return null;
++  }
++}
++
++/**
++ * Samsung Smart View receiver. The mobile sender launches the Tizen app via
++ * the Nuvio application ID, then sends a play message over this channel.
++ */
++export function startNuvioSmartViewReceiver({ onPlay } = {}) {
++  if (receiverStarted) return true;
++  const root = typeof globalThis !== "undefined" ? globalThis : window;
++  const msf = root?.msf;
++  if (!msf || typeof msf.local !== "function") {
++    console.warn("Nuvio Smart View runtime is unavailable on this TV.");
++    return false;
++  }
++
++  receiverStarted = true;
++  try {
++    msf.local((error, service) => {
++      if (error || !service || typeof service.channel !== "function") {
++        receiverStarted = false;
++        console.warn("Nuvio Smart View service could not start", error || "missing service");
++        return;
++      }
++
++      const channel = service.channel(NUVIO_SMART_VIEW_CHANNEL);
++      receiverChannel = channel;
++      if (!channel || typeof channel.connect !== "function") {
++        receiverStarted = false;
++        console.warn("Nuvio Smart View channel is unavailable.");
++        return;
++      }
++
++      channel.connect({ name: "Nuvio TV" }, (connectError) => {
++        if (connectError) console.warn("Nuvio Smart View channel connect failed", connectError);
++      });
++
++      channel.on?.("clientConnect", (client) => {
++        const clientId = String(client?.id || "");
++        if (clientId) {
++          try {
++            channel.publish("connect", JSON.stringify({ ready: true, app: "Nuvio" }), clientId);
++          } catch (publishError) {
++            console.warn("Nuvio Smart View ready message failed", publishError);
++          }
++        }
++      });
++
++      channel.on?.("play", async (message, from) => {
++        const payload = parseSmartViewMessage(message);
++        const clientId = String(from?.id || "");
++        if (!payload) {
++          if (clientId) channel.publish?.("play_TV", JSON.stringify({ ok: false, error: "invalid-payload" }), clientId);
++          return;
++        }
++        try {
++          if (typeof onPlay !== "function") throw new Error("Nuvio receiver handler is not ready");
++          await onPlay(payload);
++          if (clientId) {
++            channel.publish?.("play_TV", JSON.stringify({ ok: true, title: String(payload.videoName || payload.title || "") }), clientId);
++          }
++        } catch (playError) {
++          console.error("Nuvio Smart View playback request failed", playError);
++          if (clientId) {
++            channel.publish?.("play_TV", JSON.stringify({ ok: false, error: String(playError?.message || playError || "play-failed") }), clientId);
++          }
++        }
++      });
++
++      channel.on?.("clientDisconnect", (client) => {
++        console.info("Nuvio Smart View client disconnected", client?.id || "");
++      });
++      console.info("Nuvio Smart View receiver ready", NUVIO_SMART_VIEW_CHANNEL);
++    });
++    return true;
++  } catch (error) {
++    receiverStarted = false;
++    console.warn("Nuvio Smart View receiver initialization failed", error);
++    return false;
++  }
++}
++
++export function isNuvioSmartViewReceiverReady() {
++  return Boolean(receiverChannel && receiverStarted);
++}
+diff --git a/js/ui/images/tvPosterRescaler.js b/js/ui/images/tvPosterRescaler.js
+index d7fc684..8b63ed1 100644
+--- a/js/ui/images/tvPosterRescaler.js
++++ b/js/ui/images/tvPosterRescaler.js
+@@ -460,7 +460,8 @@ export function artworkWorkerCount(cores, deviceMemory, profile = null) {
+     return 1;
+   }
+   const value = Number(cores) || 4;
+-  return Math.min(Math.max(value - 1, 1), 3);
++  const platformLimit = profile?.platform === "tizen" ? 2 : 3;
++  return Math.min(Math.max(value - 1, 1), platformLimit);
+ }
+ 
+ function workerCount() {
+diff --git a/js/ui/images/tvPosterRescaler.test.mjs b/js/ui/images/tvPosterRescaler.test.mjs
+index 772d400..20600f4 100644
+--- a/js/ui/images/tvPosterRescaler.test.mjs
++++ b/js/ui/images/tvPosterRescaler.test.mjs
+@@ -262,6 +262,8 @@ test("a constrained or measured-slow TV keeps one artwork worker", () => {
+   );
+   assert.equal(artworkWorkerCount(4, 2, { isPerformanceConstrained: false }), 3);
+   assert.equal(artworkWorkerCount(4, 1, { isPerformanceConstrained: false }), 1);
++  assert.equal(artworkWorkerCount(8, 4, { platform: "tizen", isPerformanceConstrained: false }), 2);
++  assert.equal(artworkWorkerCount(8, 4, { platform: "webos", isPerformanceConstrained: false }), 3);
+ });
+ 
+ function jpegWithDimensions(width, height) {
+diff --git a/js/ui/screens/player/playerScreen.js b/js/ui/screens/player/playerScreen.js
+index 56b8851..d5bd6cc 100644
+--- a/js/ui/screens/player/playerScreen.js
++++ b/js/ui/screens/player/playerScreen.js
+@@ -78,6 +78,7 @@ import { createPlayerScreenMethods74 } from "./playerScreenMethods-74-automatic-
+ import { createPlayerScreenMethods75 } from "./playerScreenMethods-75-hdr-presentation.js";
+ import { createPlayerScreenMethods76 } from "./playerScreenMethods-76-chapters-panel.js";
+ import { createPlayerScreenMethods77 } from "./playerScreenMethods-77-episode-options.js";
++import { createPlayerScreenMethods78 } from "./playerScreenMethods-78-quality-picker.js";
+ 
+ import { createPlayerPartyMethods } from "./playerParty.js";
+ export * from "./playerScreenContext.js";
+@@ -162,5 +163,6 @@ export const PlayerScreen = {
+   ...createPlayerScreenMethods75(),
+   ...createPlayerScreenMethods76(),
+   ...createPlayerScreenMethods77(),
++  ...createPlayerScreenMethods78(),
+   ...createPlayerPartyMethods()
+ };
+diff --git a/js/ui/screens/player/playerScreenContextDependencies-01.js b/js/ui/screens/player/playerScreenContextDependencies-01.js
+index 54d7a4f..591328c 100644
+--- a/js/ui/screens/player/playerScreenContextDependencies-01.js
++++ b/js/ui/screens/player/playerScreenContextDependencies-01.js
+@@ -91,6 +91,7 @@ import { metaRepository } from "../../../data/repository/metaRepository.js";
+ import { I18n } from "../../../i18n/index.js";
+ 
+ import { Environment } from "../../../platform/environment.js";
++import { Platform } from "../../../platform/index.js";
+ 
+ import { TizenCapabilities } from "../../../platform/tizen/tizenCapabilities.js";
+ 
+@@ -407,6 +408,7 @@ export {
+   metaRepository,
+   I18n,
+   Environment,
++  Platform,
+   TizenCapabilities,
+   Router,
+   renderLoadingIndicator,
+diff --git a/js/ui/screens/player/playerScreenMethods-15-apply-manifest-track-selection.js b/js/ui/screens/player/playerScreenMethods-15-apply-manifest-track-selection.js
+index c3379a4..f080636 100644
+--- a/js/ui/screens/player/playerScreenMethods-15-apply-manifest-track-selection.js
++++ b/js/ui/screens/player/playerScreenMethods-15-apply-manifest-track-selection.js
+@@ -172,6 +172,7 @@ export function createPlayerScreenMethods15() {
+             <div id="playerAudioDialog" class="player-modal player-audio-modal hidden"></div>
+             <div id="playerSpeedDialog" class="player-modal player-speed-modal hidden"></div>
+             <div id="playerSourcesPanel" class="player-sources-panel hidden"></div>
++            <div id="playerQualityPanel" class="player-quality-panel hidden" role="dialog" aria-label="Playback quality"></div>
+ 
+             <div id="playerControlsOverlay" class="player-controls-overlay">
+               <div class="player-controls-gradient player-controls-gradient-top"></div>
+@@ -274,6 +275,7 @@ export function createPlayerScreenMethods15() {
+             audioDialog: uiRoot.querySelector("#playerAudioDialog"),
+             speedDialog: uiRoot.querySelector("#playerSpeedDialog"),
+             sourcesPanel: uiRoot.querySelector("#playerSourcesPanel"),
++            qualityPanel: uiRoot.querySelector("#playerQualityPanel"),
+             controlsOverlay: uiRoot.querySelector("#playerControlsOverlay"),
+             controlsBottom: uiRoot.querySelector(".player-controls-bottom"),
+             playbackBadges: uiRoot.querySelector("#playerPlaybackBadges"),
+diff --git a/js/ui/screens/player/playerScreenMethods-28-unbind-video-events.js b/js/ui/screens/player/playerScreenMethods-28-unbind-video-events.js
+index edd0ac8..1dad177 100644
+--- a/js/ui/screens/player/playerScreenMethods-28-unbind-video-events.js
++++ b/js/ui/screens/player/playerScreenMethods-28-unbind-video-events.js
+@@ -4,7 +4,7 @@ import { PartyRepository } from "../../../core/party/partyRepository.js";
+ import { isTvPlaybackIntentActive, resolvePlaybackControlPaused } from "./playerPlaybackState.js";
+ 
+ export function createPlayerScreenMethods28() {
+-  const { PlayerController, Environment, t, clamp, escapeHtml } = internals;
++  const { PlayerController, Environment, Platform, t, clamp, escapeHtml } = internals;
+ 
+   return {
+     unbindVideoEvents() {
+@@ -33,6 +33,10 @@ export function createPlayerScreenMethods28() {
+       });
+     },
+     getControlDefinitions() {
++      const isTizen = typeof Platform?.isTizen === "function" && Platform.isTizen();
++      return isTizen ? this.getTizenControlDefinitions() : this.getLegacyControlDefinitions();
++    },
++    getLegacyControlDefinitions() {
+       const paused = this.getPlaybackControlPaused();
+       const uiState = this.getPlayerUiState();
+       const nextEpisode = this.resolveNextEpisodeInfo();
+@@ -155,6 +159,140 @@ export function createPlayerScreenMethods28() {
+         }
+       ];
+     },
++    getTizenControlDefinitions() {
++      const paused = this.getPlaybackControlPaused();
++      const uiState = this.getPlayerUiState();
++      const nextEpisode = this.resolveNextEpisodeInfo();
++      const base = [
++        {
++          action: "playPause",
++          label: paused ? ">" : "II",
++          icon: paused ? "assets/icons/ic_player_play.svg" : "assets/icons/ic_player_pause.svg",
++          title: paused ? t("cd_play", {}, "Play") : t("cd_pause", {}, "Pause"),
++          primary: true
++        }
++      ];
++
++      if (this.hasSubtitleTracksAvailable()) {
++        base.push({
++          action: "subtitleDialog",
++          icon: "assets/icons/ic_player_subtitles.svg",
++          title: t("subtitle_dialog_title", {}, "Subtitles")
++        });
++      }
++
++      base.push({
++        action: "more",
++        icon: "assets/icons/ic_player_chevron_right.svg",
++        useMask: true,
++        title: t("player_more_actions_title", {}, "More Actions")
++      });
++
++      if (!this.moreActionsVisible) return base;
++
++      const expanded = base.slice(0, -1);
++      this.syncAspectModesForEngine?.();
++      const aspectModes = this.aspectModes;
++      if ((aspectModes?.length ?? 2) >= 2) {
++        expanded.push({
++          action: "aspect",
++          icon: "assets/icons/ic_player_aspect_ratio.svg",
++          title: t("player_more_aspect_ratio", {}, "Aspect Ratio")
++        });
++      }
++
++      const playbackSpeed = this.getPlaybackSpeed();
++      const playbackSpeedOptions = this.getPlaybackSpeedOptions();
++      if (playbackSpeedOptions.length > 1) {
++        expanded.push({
++          action: "speed",
++          label: `${playbackSpeed.toFixed(playbackSpeed % 1 ? 2 : 0)}x`,
++          title: t("player_playback_speed", {}, "Playback speed")
++        });
++      }
++
++      if (this.hasAudioTracksAvailable()) {
++        expanded.push({
++          action: "audioTrack",
++          icon:
++            this.selectedAudioTrackIndex >= 0 || this.selectedManifestAudioTrackId
++              ? "assets/icons/ic_player_audio_filled.svg"
++              : "assets/icons/ic_player_audio_outline.svg",
++          useMask: true,
++          title: t("audio_dialog_title", {}, "Audio")
++        });
++      }
++
++      const currentCandidate = this.getCurrentStreamCandidate?.() || {};
++      const adaptiveSourceHint = [
++        this.activePlaybackUrl,
++        currentCandidate.mimeType,
++        currentCandidate.raw?.mimeType,
++        currentCandidate.url
++      ].join(" ").toLowerCase();
++      const hasAdaptiveSource = /m3u8|mpegurl|\.mpd|dash/.test(adaptiveSourceHint);
++      if ((Array.isArray(this.streamCandidates) && this.streamCandidates.length > 1) || (PlayerController.isUsingAvPlay?.() && hasAdaptiveSource)) {
++        expanded.push({
++          action: "quality",
++          label: "HD",
++          title: t("player_quality", {}, "Playback quality")
++        });
++      }
++
++      if (Array.isArray(this.playerChapters) && this.playerChapters.length > 1 && this.isLivePlayback?.() !== true) {
++        expanded.push({
++          action: "chapters",
++          icon: "assets/icons/ic_player_chapters.svg",
++          title: t("player_chapters", {}, "Chapters")
++        });
++      }
++
++      expanded.push({
++        action: "source",
++        icon: "assets/icons/ic_player_source.svg",
++        title: t("sources_title", {}, "Sources")
++      });
++
++      if (Array.isArray(uiState.episodesAll) && uiState.episodesAll.length) {
++        expanded.push({
++          action: "episodes",
++          icon: "assets/icons/ic_player_episodes.svg",
++          title: t("episodes_panel_title", {}, "Episodes")
++        });
++      }
++
++      if (nextEpisode?.hasAired && !this.nextEpisodeLaunching) {
++        expanded.push({
++          action: "playNextEpisode",
++          icon: "assets/icons/ic_player_skip_next.svg",
++          title: t("next_episode_label", {}, "Next episode")
++        });
++      }
++
++      if (this.isPartyButtonAvailable?.()) {
++        expanded.push({
++          action: "party",
++          icon: "assets/icons/ic_player_party.svg",
++          useMask: true,
++          title: t("party_title", {}, "Watch party"),
++          className: PartyRepository.getState().party ? "is-party-active" : ""
++        });
++      }
++
++      expanded.push({
++        action: "streamInfo",
++        icon: "assets/icons/ic_player_info.svg",
++        useMask: true,
++        title: t("cd_stream_info", {}, "Stream info")
++      });
++      expanded.push({
++        action: "backFromMore",
++        icon: "assets/icons/ic_player_chevron_left.svg",
++        useMask: true,
++        title: t("player_go_back", {}, "Back")
++      });
++      return expanded;
++    },
+     getControlRenderSignature(controls = this.getControlDefinitions()) {
+       return JSON.stringify(
+         controls.map((control) => [
+@@ -324,6 +462,7 @@ export function createPlayerScreenMethods28() {
+         this.subtitleDelayOverlayVisible ||
+         this.audioDialogVisible ||
+         this.sourcesPanelVisible ||
++        this.qualityPickerVisible ||
+         this.chaptersPanelVisible ||
+         this.episodePanelVisible ||
+         this.speedDialogVisible ||
+diff --git a/js/ui/screens/player/playerScreenMethods-68-load-subtitles.js b/js/ui/screens/player/playerScreenMethods-68-load-subtitles.js
+index 2e37748..296eca5 100644
+--- a/js/ui/screens/player/playerScreenMethods-68-load-subtitles.js
++++ b/js/ui/screens/player/playerScreenMethods-68-load-subtitles.js
+@@ -178,6 +178,12 @@ export function createPlayerScreenMethods68() {
+         return;
+       }
+ 
++      if (action === "quality") {
++        if (this.qualityPickerVisible) this.closeQualityPicker();
++        else this.openQualityPicker();
++        return;
++      }
++
+       if (action === "audioTrack") {
+         if (this.audioDialogVisible) {
+           this.closeAudioDialog();
+@@ -226,7 +232,7 @@ export function createPlayerScreenMethods68() {
+         this.controlFocusZone = "buttons";
+         this.controlFocusIndex = Math.max(
+           0,
+-          this.getControlDefinitions().findIndex((entry) => ["speed", "aspect", "streamInfo"].includes(entry.action))
++          this.getControlDefinitions().findIndex((entry) => ["audioTrack", "chapters", "source", "episodes", "party", "speed", "aspect", "streamInfo"].includes(entry.action))
+         );
+         this.renderControlButtons();
+         return;
+diff --git a/js/ui/screens/player/playerScreenMethods-70-on-pointer-activate.js b/js/ui/screens/player/playerScreenMethods-70-on-pointer-activate.js
+index c322ffe..1ae27a5 100644
+--- a/js/ui/screens/player/playerScreenMethods-70-on-pointer-activate.js
++++ b/js/ui/screens/player/playerScreenMethods-70-on-pointer-activate.js
+@@ -223,6 +223,7 @@ export function createPlayerScreenMethods70() {
+         (!this.controlsVisible && this.isNextEpisodeCardVisible()) ||
+         this.partyPanelVisible ||
+         this.sourcesPanelVisible ||
++        this.qualityPickerVisible ||
+         this.chaptersPanelVisible ||
+         this.subtitleTimingDialogVisible ||
+         this.subtitleDelayOverlayVisible ||
+@@ -246,6 +247,7 @@ export function createPlayerScreenMethods70() {
+         this.isStartupErrorVisible() ||
+         this.stillWatchingPromptVisible ||
+         this.sourcesPanelVisible ||
++        this.qualityPickerVisible ||
+         this.episodePanelVisible ||
+         this.episodeOptionsDialogVisible ||
+         this.chaptersPanelVisible ||
+@@ -261,6 +263,10 @@ export function createPlayerScreenMethods70() {
+     },
+     consumeBackRequest() {
+       // Back is routed here by the focus engine, never to onKeyDown.
++      if (this.qualityPickerVisible) {
++        this.closeQualityPicker();
++        return true;
++      }
+       if (this.streamInfoVisible) {
+         this.closeStreamInfo();
+         return true;
+diff --git a/js/ui/screens/player/playerScreenMethods-78-quality-picker.js b/js/ui/screens/player/playerScreenMethods-78-quality-picker.js
+new file mode 100644
+index 0000000..bbd7738
+--- /dev/null
++++ b/js/ui/screens/player/playerScreenMethods-78-quality-picker.js
+@@ -0,0 +1,218 @@
++import * as internals from "./playerScreenContext.js";
++import {
++  detectStreamQuality,
++  sortStreamQualities,
++  chooseAutoStreamQuality,
++  parseAvailableBitrates,
++  formatAdaptiveBitrateLabel
++} from "../../../core/streams/streamQuality.js";
++
++export function createPlayerScreenMethods78() {
++  const { PlayerController, t, escapeHtml } = internals;
++
++  return {
++    getTizenAdaptiveQualityOptions() {
++      if (!PlayerController?.isUsingAvPlay?.()) return [];
++      const avplay = PlayerController.getAvPlay?.();
++      if (!avplay || typeof avplay.getStreamingProperty !== "function") return [];
++      try {
++        const raw = avplay.getStreamingProperty("AVAILABLE_BITRATE");
++        const bitrates = parseAvailableBitrates(raw);
++        if (bitrates.length < 2) return [];
++        let trackInfo = [];
++        try { trackInfo = avplay.getTotalTrackInfo?.() || []; } catch (_) {}
++        return bitrates.map((bitrateKbps) => ({
++          bitrateKbps,
++          label: formatAdaptiveBitrateLabel(bitrateKbps, trackInfo)
++        }));
++      } catch (_) {
++        return [];
++      }
++    },
++
++    renderQualityPicker() {
++      const panel = this.uiRefs?.qualityPanel || this.container?.querySelector("#playerQualityPanel");
++      if (!panel) return;
++      if (!this.qualityPickerVisible) {
++        panel.classList.add("hidden");
++        panel.innerHTML = "";
++        return;
++      }
++
++      const candidates = Array.isArray(this.streamCandidates) ? this.streamCandidates : [];
++      const qualities = sortStreamQualities(candidates.map(detectStreamQuality).filter(Boolean));
++      const currentQuality = detectStreamQuality(
++        this.currentStreamCandidate || this.activeStreamCandidate || this.currentStream || this.streamCandidate || {}
++      );
++      const adaptiveOptions = this.getTizenAdaptiveQualityOptions();
++      const currentAdaptive = Number(this.selectedAdaptiveBitrateKbps || 0);
++      const rows = [
++        {
++          value: "AUTO",
++          title: t("player_quality_auto", {}, "Auto Â· Adaptive quality"),
++          subtitle: t("player_quality_auto_subtitle", {}, "Lets the TV adjust quality automatically"),
++          current: !currentQuality && !currentAdaptive
++        },
++        ...adaptiveOptions.map((option) => ({
++          value: `ADAPTIVE:${option.bitrateKbps}`,
++          title: option.label,
++          subtitle: t("player_quality_adaptive_subtitle", [option.bitrateKbps], `${option.bitrateKbps} kbps Â· TV adaptive stream`),
++          current: option.bitrateKbps === currentAdaptive
++        })),
++        ...qualities.map((quality) => ({
++          value: quality,
++          title: quality,
++          subtitle: quality === currentQuality
++            ? t("player_quality_current", {}, "Currently playing")
++            : t("player_quality_switch", [quality], `Switch to a ${quality} source`),
++          current: quality === currentQuality
++        }))
++      ];
++
++      panel.classList.remove("hidden");
++      panel.innerHTML = `
++        <div class="player-quality-panel-shell">
++          <div class="player-quality-panel-header">
++            <div class="player-quality-panel-title">${escapeHtml(t("player_quality", {}, "Playback quality"))}</div>
++            <button type="button" class="player-quality-panel-close" data-quality-action="close">${escapeHtml(t("action_close", {}, "Close"))}</button>
++          </div>
++          <div class="player-quality-list">
++            ${rows.map((row) => `
++              <button type="button" class="player-quality-option${row.current ? " is-current" : ""}"
++                data-quality-value="${escapeHtml(row.value)}" aria-pressed="${row.current ? "true" : "false"}">
++                <span class="player-quality-option-title">${escapeHtml(row.title)}</span>
++                <span class="player-quality-option-subtitle">${escapeHtml(row.subtitle)}</span>
++              </button>
++            `).join("")}
++            ${candidates.length === 0 ? `<div class="player-quality-option-subtitle">${escapeHtml(t("player_quality_no_sources", {}, "No playable sources are available yet."))}</div>` : ""}
++            ${candidates.length > 0 && qualities.length === 0 ? `<div class="player-quality-option-subtitle">${escapeHtml(t("player_quality_unknown_sources", {}, "Source quality is not labeled. Auto will choose the best available source."))}</div>` : ""}
++          </div>
++        </div>
++      `;
++
++      if (!panel.__nuvioQualityEventsBound) {
++        const screen = this;
++        panel.__nuvioQualityEventsBound = true;
++        panel.addEventListener("click", (event) => {
++          const close = event.target?.closest?.("[data-quality-action='close']");
++          if (close) {
++            screen.closeQualityPicker();
++            return;
++          }
++          const option = event.target?.closest?.("[data-quality-value]");
++          if (option) {
++            const value = String(option.dataset.qualityValue || "AUTO");
++            void screen.selectQuality(value === "AUTO" ? null : value);
++          }
++        });
++        panel.addEventListener("keydown", (event) => {
++          if (!screen.qualityPickerVisible) return;
++          const code = Number(event.keyCode || event.which || 0);
++          if ([27, 8, 10009].includes(code)) {
++            event.preventDefault();
++            event.stopPropagation();
++            screen.closeQualityPicker();
++            return;
++          }
++          const buttons = Array.from(panel.querySelectorAll("[data-quality-value], [data-quality-action='close']"));
++          const active = event.target?.closest?.("[data-quality-value], [data-quality-action='close']");
++          const index = Math.max(0, buttons.indexOf(active));
++          if (code === 38 || code === 40) {
++            const next = buttons[Math.max(0, Math.min(buttons.length - 1, index + (code === 38 ? -1 : 1)))];
++            if (next) {
++              event.preventDefault();
++              event.stopPropagation();
++              next.focus?.();
++            }
++          } else if (code === 13 && active) {
++            event.preventDefault();
++            event.stopPropagation();
++            active.click?.();
++          }
++        });
++      }
++
++      const firstOption = panel.querySelector("[data-quality-value]") || panel.querySelector("[data-quality-action='close']");
++      if (firstOption && !panel.contains(document.activeElement)) firstOption.focus?.();
++    },
++
++    openQualityPicker() {
++      this.qualityPickerVisible = true;
++      this.moreActionsVisible = false;
++      this.controlsVisible = false;
++      this.renderQualityPicker();
++    },
++
++    closeQualityPicker({ restoreControls = true } = {}) {
++      this.qualityPickerVisible = false;
++      this.renderQualityPicker();
++      if (restoreControls) {
++        this.controlsVisible = true;
++        this.renderControlButtons();
++      }
++    },
++
++    async selectQuality(requestedQuality = null) {
++      const candidates = Array.isArray(this.streamCandidates) ? this.streamCandidates : [];
++      const currentCandidate = this.getCurrentStreamCandidate?.() || candidates[0] || null;
++      if (!currentCandidate) {
++        this.showAspectToast?.(t("player_quality_no_sources", {}, "No playable sources are available yet."));
++        return;
++      }
++
++      let bufferedAheadMs = 10000;
++      try {
++        const video = PlayerController?.video;
++        if (video?.buffered?.length && Number.isFinite(Number(video.currentTime))) {
++          const end = video.buffered.end(video.buffered.length - 1);
++          bufferedAheadMs = Math.max(0, (Number(end) - Number(video.currentTime)) * 1000);
++        } else if (Number.isFinite(Number(this.bufferedAheadMs))) {
++          bufferedAheadMs = Math.max(0, Number(this.bufferedAheadMs));
++        }
++      } catch (_) {
++        // AVPlay does not expose an HTML MediaSource buffer range on every TV.
++      }
++
++      const resumeSeconds = Math.max(0, Number(this.getPlaybackCurrentSeconds?.() || 0));
++      this.pendingPlaybackRestore = {
++        timeSeconds: resumeSeconds,
++        paused: this.getPlaybackControlPaused?.() === true,
++        attempts: 0,
++        lastAttemptAt: 0
++      };
++      PlayerController.pendingAdaptiveInfo = "";
++
++      let selected = currentCandidate;
++      if (typeof requestedQuality === "string" && requestedQuality.startsWith("ADAPTIVE:")) {
++        const bitrateKbps = Number(requestedQuality.slice("ADAPTIVE:".length));
++        if (!Number.isFinite(bitrateKbps) || bitrateKbps <= 0) return;
++        PlayerController.pendingAdaptiveInfo = `BITRATES=${Math.round(bitrateKbps)}`;
++        this.selectedAdaptiveBitrateKbps = Math.round(bitrateKbps);
++      } else if (requestedQuality && requestedQuality !== "AUTO") {
++        const matching = candidates.filter((candidate) => detectStreamQuality(candidate) === requestedQuality);
++        selected = matching[0] || null;
++        if (!selected) {
++          this.showAspectToast?.(t("player_quality_unavailable", [requestedQuality], `The ${requestedQuality} source is not available.`));
++          return;
++        }
++        this.selectedAdaptiveBitrateKbps = null;
++      } else {
++        // Auto clears the fixed AVPlay constraint and lets the TV adapt again.
++        this.selectedAdaptiveBitrateKbps = null;
++        const availableQualities = candidates.map(detectStreamQuality).filter(Boolean);
++        const autoSourceQuality = chooseAutoStreamQuality(availableQualities, bufferedAheadMs);
++        if (autoSourceQuality) {
++          selected = candidates.find((candidate) => detectStreamQuality(candidate) === autoSourceQuality) || currentCandidate;
++        }
++      }
++
++      this.closeQualityPicker({ restoreControls: false });
++      await this.playStreamCandidate(selected, {
++        preservePlaybackState: true,
++        mountToken: this.playerMountToken
++      });
++      this.controlsVisible = true;
++      this.renderControlButtons();
++    }
++  };
++}
+diff --git a/js/ui/screens/search/searchPendingState.test.mjs b/js/ui/screens/search/searchPendingState.test.mjs
+index bfcb0cc..3e59098 100644
+--- a/js/ui/screens/search/searchPendingState.test.mjs
++++ b/js/ui/screens/search/searchPendingState.test.mjs
+@@ -1,6 +1,7 @@
+ import assert from "node:assert/strict";
+ import { readFile } from "node:fs/promises";
+ import test from "node:test";
++import { rankSearchItems, rankSearchRows } from "./searchRelevance.js";
+ 
+ let answers = {};
+ 
+@@ -34,12 +35,16 @@ async function load(file, name) {
+     "posterGridArtwork",
+     "renderPosterGridLogo",
+     "posterFallbackAttributes",
++    "rankSearchItems",
++    "rankSearchRows",
+     `${source}\nreturn ${name}();`
+   )(
+     internals,
+     (item) => ({ item, shapeClass: "", image: item.poster }),
+     () => "",
+-    () => ""
++    () => "",
++    rankSearchItems,
++    rankSearchRows
+   );
+ }
+ 
+diff --git a/js/ui/screens/search/searchRelevance.js b/js/ui/screens/search/searchRelevance.js
+new file mode 100644
+index 0000000..30a1b3b
+--- /dev/null
++++ b/js/ui/screens/search/searchRelevance.js
+@@ -0,0 +1,56 @@
++export function normalizeSearchTerm(value = "") {
++  return String(value || "")
++    .normalize("NFD")
++    .replace(/[\u0300-\u036f]/g, "")
++    .toLowerCase()
++    .replace(/[^a-z0-9\u0600-\u06FF]+/gi, " ")
++    .trim()
++    .replace(/\s+/g, " ");
++}
++
++function getSearchableTitle(item = {}) {
++  return [item?.name, item?.title, item?.displayName, item?.originalName, item?.releaseTitle, item?.label]
++    .filter(Boolean)
++    .join(" ");
++}
++
++function isSubsequence(query, title) {
++  let cursor = 0;
++  let gaps = 0;
++  for (const char of query) {
++    const found = title.indexOf(char, cursor);
++    if (found < 0) return null;
++    gaps += Math.max(0, found - cursor);
++    cursor = found + 1;
++  }
++  return gaps;
++}
++
++export function scoreSearchItem(item, query) {
++  const needle = normalizeSearchTerm(query);
++  if (!needle) return 0;
++  const title = normalizeSearchTerm(getSearchableTitle(item));
++  if (!title) return 1000;
++  if (title === needle) return 0;
++  if (title.startsWith(needle)) return 10;
++  if (title.split(" ").some((word) => word.startsWith(needle))) return 15;
++  if (title.includes(needle)) return 20;
++  const gapCount = isSubsequence(needle.replace(/\s/g, ""), title.replace(/\s/g, ""));
++  return gapCount == null ? 100 : 35 + Math.min(50, gapCount);
++}
++
++export function rankSearchItems(items = [], query = "") {
++  if (!Array.isArray(items) || items.length < 2 || !normalizeSearchTerm(query)) return Array.isArray(items) ? items : [];
++  return items
++    .map((item, index) => ({ item, index, score: scoreSearchItem(item, query) }))
++    .sort((a, b) => a.score - b.score || a.index - b.index)
++    .map(({ item }) => item);
++}
++
++export function rankSearchRows(rows = [], query = "") {
++  if (!Array.isArray(rows) || rows.length < 2 || !normalizeSearchTerm(query)) return Array.isArray(rows) ? rows : [];
++  return rows
++    .map((row, index) => ({ row, index, score: scoreSearchItem(row?.items?.[0], query) }))
++    .sort((a, b) => a.score - b.score || a.index - b.index)
++    .map(({ row }) => row);
++}
+diff --git a/js/ui/screens/search/searchRelevance.test.mjs b/js/ui/screens/search/searchRelevance.test.mjs
+new file mode 100644
+index 0000000..60272d4
+--- /dev/null
++++ b/js/ui/screens/search/searchRelevance.test.mjs
+@@ -0,0 +1,24 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { rankSearchItems, rankSearchRows, scoreSearchItem } from "./searchRelevance.js";
++
++test("partial title queries rank the closest title first", () => {
++  const items = [
++    { name: "The Fight Club Documentary" },
++    { name: "Fight Club" },
++    { name: "A Night at the Museum" }
++  ];
++  assert.equal(rankSearchItems(items, "Fight")[0].name, "Fight Club");
++});
++
++test("short fuzzy subsequences can still surface a matching title", () => {
++  assert.ok(scoreSearchItem({ title: "Fight Club" }, "Fig") < 100);
++});
++
++test("search catalog rows with the best first match are promoted", () => {
++  const rows = [
++    { title: "Catalog A", items: [{ name: "Another Film" }] },
++    { title: "Catalog B", items: [{ name: "Fight Club" }] }
++  ];
++  assert.equal(rankSearchRows(rows, "Fight")[0].title, "Catalog B");
++});
+diff --git a/js/ui/screens/search/searchRowsPublish.test.mjs b/js/ui/screens/search/searchRowsPublish.test.mjs
+index a5f1836..a530d3c 100644
+--- a/js/ui/screens/search/searchRowsPublish.test.mjs
++++ b/js/ui/screens/search/searchRowsPublish.test.mjs
+@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
+ import vm from "node:vm";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
++import { rankSearchItems, rankSearchRows } from "./searchRelevance.js";
+ 
+ // Android SearchViewModel publishes catalog rows on every response: the first
+ // immediately, the rest folded together while responses are still pending.
+@@ -23,6 +24,8 @@ function loadMethods02(internals) {
+   let nextTimerId = 0;
+   const sandbox = {
+     internals,
++    rankSearchItems,
++    rankSearchRows,
+     console: { warn() {} },
+     set: new Set(),
+     Set,
+diff --git a/js/ui/screens/search/searchScreenMethods-02-load-discover-rows.js b/js/ui/screens/search/searchScreenMethods-02-load-discover-rows.js
+index b7ebf86..c71c068 100644
+--- a/js/ui/screens/search/searchScreenMethods-02-load-discover-rows.js
++++ b/js/ui/screens/search/searchScreenMethods-02-load-discover-rows.js
+@@ -1,6 +1,7 @@
+ import { posterFallbackAttributes } from "../../../core/poster/customPoster.js";
+ import { posterGridArtwork, renderPosterGridLogo } from "../../components/posterGrid.js";
+ import * as internals from "./searchScreen.js";
++import { rankSearchItems, rankSearchRows } from "./searchRelevance.js";
+ 
+ export function createSearchScreenMethods02() {
+   const {
+@@ -182,12 +183,13 @@ export function createSearchScreenMethods02() {
+         }
+       };
+ 
+-      const buildRows = () =>
+-        responses
++      const buildRows = () => {
++        const rows = responses
+           .filter(({ result } = {}) => result?.status === "success" && result?.data?.items?.length)
+           .map(({ catalog, result }) => {
+             const rawItems = result?.data?.items || [];
+-            const items = this.layoutPrefs?.hideUnreleasedContent ? filterReleasedItems(rawItems) : rawItems;
++            const filteredItems = this.layoutPrefs?.hideUnreleasedContent ? filterReleasedItems(rawItems) : rawItems;
++            const items = rankSearchItems(filteredItems, query);
+             return {
+               title: formatCatalogRowTitle(catalog.catalogName, catalog.type, this.layoutPrefs?.catalogTypeSuffixEnabled !== false),
+               subtitle: this.layoutPrefs?.catalogAddonNameEnabled !== false ? `from ${catalog.addonName || "Addon"}` : "",
+@@ -207,6 +209,8 @@ export function createSearchScreenMethods02() {
+             };
+           })
+           .filter((row) => row.items.length);
++        return rankSearchRows(rows, query);
++      };
+ 
+       const publishResults = () => {
+         if (publishTimer !== null) {
+diff --git a/js/ui/screens/search/searchScreenMethods-03-render-recent-searches.js b/js/ui/screens/search/searchScreenMethods-03-render-recent-searches.js
+index 9e545f4..07a9dbc 100644
+--- a/js/ui/screens/search/searchScreenMethods-03-render-recent-searches.js
++++ b/js/ui/screens/search/searchScreenMethods-03-render-recent-searches.js
+@@ -1,9 +1,11 @@
+ import * as internals from "./searchScreen.js";
++import { TV_SEARCH_KEY_LAYOUT, renderTvSearchKeyboardMarkup, applyTvSearchKey } from "./tvSearchKeyboard.js";
+ 
+ export function createSearchScreenMethods03() {
+   const {
+     searchPosterStyle,
+     ScreenUtils,
++    Platform,
+     contentTextDirection,
+     bindRootSidebarEvents,
+     getRootSidebarNodes,
+@@ -106,6 +108,7 @@ export function createSearchScreenMethods03() {
+                     id="searchInput"
+                     class="search-input-field focusable"
+                     type="text"
++                    ${Platform.isTizen() ? "readonly aria-readonly=\"true\"" : ""}
+                     data-action="searchInput"
+                     autocomplete="off"
+                     autocapitalize="off"
+@@ -125,7 +128,14 @@ export function createSearchScreenMethods03() {
+                   </button>
+                 </div>
+               </section>
+-              ${this.renderRows()}
++              ${
++                Platform.isTizen()
++                  ? `<div class="tv-search-layout">
++                      <div class="tv-search-keyboard-column">${renderTvSearchKeyboardMarkup()}</div>
++                      <div class="tv-search-results-column">${this.renderRows()}</div>
++                    </div>`
++                  : this.renderRows()
++              }
+             </main>
+           </div>
+         `;
+@@ -141,6 +151,7 @@ export function createSearchScreenMethods03() {
+       });
+       this.bindSearchInputEvents();
+       this.bindActionEvents();
++      if (Platform.isTizen()) this.bindTvSearchKeyboardEvents();
+       const input = this.container.querySelector("#searchInput");
+       input?.blur?.();
+       this.restoreScrollState();
+@@ -163,6 +174,55 @@ export function createSearchScreenMethods03() {
+         this.pendingAutoFocusResults = false;
+       }
+     },
++    bindTvSearchKeyboardEvents() {
++      const keyboard = this.container?.querySelector(".tv-search-keyboard");
++      if (!keyboard || keyboard.__nuvioKeyboardBound) return;
++      keyboard.__nuvioKeyboardBound = true;
++
++      const getKeys = () => Array.from(keyboard.querySelectorAll(".tv-search-key"));
++      const applyKey = async (button) => {
++        const key = String(button?.dataset?.tvSearchKey || "").toUpperCase();
++        const input = this.container?.querySelector("#searchInput");
++        if (!input || !key) return;
++        if (key === "DONE") {
++          this.cancelScheduledInputSearch();
++          await this.runSearchFromInput(input, { autoFocusResults: true, rememberToHistory: true });
++          return;
++        }
++        input.value = applyTvSearchKey(input.value, key);
++        input.dispatchEvent(new Event("input", { bubbles: true }));
++        button.focus?.();
++      };
++
++      keyboard.addEventListener("click", (event) => {
++        const button = event.target?.closest?.(".tv-search-key");
++        if (button) void applyKey(button);
++      });
++
++      keyboard.addEventListener("keydown", (event) => {
++        const button = event.target?.closest?.(".tv-search-key");
++        if (!button) return;
++        const code = Number(event.keyCode || event.which || 0);
++        if ([37, 38, 39, 40].includes(code)) {
++          const row = Number(button.dataset.keyRow || 0);
++          const col = Number(button.dataset.keyCol || 0);
++          const nextRow = Math.max(0, Math.min(TV_SEARCH_KEY_LAYOUT.length - 1, row + (code === 38 ? -1 : code === 40 ? 1 : 0)));
++          const nextCol = Math.max(0, Math.min(9, col + (code === 37 ? -1 : code === 39 ? 1 : 0)));
++          const next = keyboard.querySelector(`[data-key-row="${nextRow}"][data-key-col="${nextCol}"]`);
++          if (next) {
++            event.preventDefault();
++            event.stopPropagation();
++            next.focus?.();
++          }
++          return;
++        }
++        if (code === 13) {
++          event.preventDefault();
++          event.stopPropagation();
++          button.click();
++        }
++      });
++    },
+     isPosterHoldTarget(node) {
+       return (
+         node instanceof HTMLElement && node.classList.contains("search-result-card") && String(node.dataset.action || "") === "openDetail"
+diff --git a/js/ui/screens/search/searchScreenMethods-05-ensure-header-visible.js b/js/ui/screens/search/searchScreenMethods-05-ensure-header-visible.js
+index ba51bdf..38c4977 100644
+--- a/js/ui/screens/search/searchScreenMethods-05-ensure-header-visible.js
++++ b/js/ui/screens/search/searchScreenMethods-05-ensure-header-visible.js
+@@ -301,7 +301,10 @@ export function createSearchScreenMethods05() {
+         }
+       }
+       this.query = nextQuery.trim();
+-      const delay = this.query.length >= 2 ? 320 : 120;
++      const isTizen = typeof internals.Platform?.isTizen === "function" && internals.Platform.isTizen();
++      const delay = isTizen
++        ? (this.query.length >= 2 ? 190 : 80)
++        : (this.query.length >= 2 ? 320 : 120);
+       this.inputSearchTimer = setTimeout(() => {
+         this.inputSearchTimer = null;
+         void this.runSearchFromInput(input, { autoFocusResults: false });
+diff --git a/js/ui/screens/search/tvSearchKeyboard.js b/js/ui/screens/search/tvSearchKeyboard.js
+new file mode 100644
+index 0000000..cc36a6a
+--- /dev/null
++++ b/js/ui/screens/search/tvSearchKeyboard.js
+@@ -0,0 +1,47 @@
++export const TV_SEARCH_KEY_LAYOUT = Object.freeze([
++  Object.freeze(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]),
++  Object.freeze(["K", "L", "M", "N", "O", "P", "Q", "R", "S", "T"]),
++  Object.freeze(["U", "V", "W", "X", "Y", "Z", "0", "1", "2", "3"]),
++  Object.freeze(["4", "5", "6", "7", "8", "9", "SPACE", "BACKSPACE", "CLEAR", "DONE"])
++]);
++
++export function applyTvSearchKey(value = "", key = "") {
++  const current = String(value || "");
++  switch (String(key || "").toUpperCase()) {
++    case "SPACE":
++      return current && !/\s$/.test(current) ? `${current} ` : current;
++    case "BACKSPACE":
++      return current.slice(0, -1);
++    case "CLEAR":
++      return "";
++    case "DONE":
++      return current;
++    default:
++      return /^[A-Z0-9]$/.test(String(key || "").toUpperCase())
++        ? `${current}${String(key).toUpperCase()}`
++        : current;
++  }
++}
++
++export function renderTvSearchKeyboardMarkup() {
++  let index = 0;
++  return `
++    <section class="tv-search-keyboard" role="group" aria-label="On-screen search keyboard">
++      <div class="tv-search-keyboard-title-row">
++        <div class="tv-search-keyboard-title">Search by title</div>
++        <div class="tv-search-keyboard-hint">Use your remote to choose a letter</div>
++      </div>
++      <div class="tv-search-key-grid" role="group" aria-label="Letters and search actions">
++        ${TV_SEARCH_KEY_LAYOUT.map((row, rowIndex) => row.map((key, colIndex) => {
++          const special = ["SPACE", "BACKSPACE", "CLEAR", "DONE"].includes(key);
++          const labels = { SPACE: "Space", BACKSPACE: "âŒ«", CLEAR: "Clear", DONE: "Go" };
++          const label = labels[key] || key;
++          const currentIndex = index++;
++          return `<button type="button" class="tv-search-key focusable${special ? " is-action" : ""}${key === "DONE" ? " is-primary" : ""}"
++            data-tv-search-key="${key}" data-key-index="${currentIndex}" data-key-row="${rowIndex}" data-key-col="${colIndex}"
++            aria-label="${key === "BACKSPACE" ? "Backspace" : key === "DONE" ? "Search" : label}">${label}</button>`;
++        }).join("")).join("")}
++      </div>
++    </section>
++  `;
++}
+diff --git a/js/ui/screens/search/tvSearchKeyboard.test.mjs b/js/ui/screens/search/tvSearchKeyboard.test.mjs
+new file mode 100644
+index 0000000..724f987
+--- /dev/null
++++ b/js/ui/screens/search/tvSearchKeyboard.test.mjs
+@@ -0,0 +1,18 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { applyTvSearchKey, TV_SEARCH_KEY_LAYOUT, renderTvSearchKeyboardMarkup } from "./tvSearchKeyboard.js";
++
++test("TV search keyboard exposes a stable 10-column D-pad layout", () => {
++  assert.equal(TV_SEARCH_KEY_LAYOUT.length, 4);
++  assert.ok(TV_SEARCH_KEY_LAYOUT.every((row) => row.length === 10));
++  assert.match(renderTvSearchKeyboardMarkup(), /data-tv-search-key="DONE"/);
++});
++
++test("TV search keys append characters and handle editing actions", () => {
++  assert.equal(applyTvSearchKey("Fig", "H"), "FigH");
++  assert.equal(applyTvSearchKey("Fight", "SPACE"), "Fight ");
++  assert.equal(applyTvSearchKey("Fight ", "SPACE"), "Fight ");
++  assert.equal(applyTvSearchKey("Fight", "BACKSPACE"), "Figh");
++  assert.equal(applyTvSearchKey("Fight", "CLEAR"), "");
++  assert.equal(applyTvSearchKey("Fight", "DONE"), "Fight");
++});
+diff --git a/js/ui/screens/settings/settingsScreenMethods-05-render-advanced-section.js b/js/ui/screens/settings/settingsScreenMethods-05-render-advanced-section.js
+index 0558e4e..40445b7 100644
+--- a/js/ui/screens/settings/settingsScreenMethods-05-render-advanced-section.js
++++ b/js/ui/screens/settings/settingsScreenMethods-05-render-advanced-section.js
+@@ -572,6 +572,10 @@ export function createSettingsScreenMethods05() {
+         ThemeStore.set({ amoledSurfacesMode: !ThemeStore.get().amoledSurfacesMode });
+         ThemeManager.apply({ enforceAccess: true, access: model?.memberAccess });
+       });
++      this.actionMap.set("appearance:glassUi", () => {
++        ThemeStore.set({ glassAppearanceEnabled: !Boolean(ThemeStore.get().glassAppearanceEnabled) });
++        ThemeManager.apply({ enforceAccess: true, access: model?.memberAccess });
++      });
+       this.actionMap.set("appearance:appIcon", () => {
+         this.openOptionDialog({
+           title: t("appearance_app_icon_picker_title", {}, "Choose App Icon & Banner"),
+@@ -626,6 +630,12 @@ export function createSettingsScreenMethods05() {
+                   })
+                 : ""
+             }
++            ${this.renderToggleRow({
++              focusKey: "appearance:glassUi",
++              title: t("appearance_glass_ui", {}, "Glass UI"),
++              subtitle: t("appearance_glass_ui_subtitle", {}, "Apply a translucent glass finish across the app"),
++              checked: Boolean(model.theme.glassAppearanceEnabled)
++            })}
+           </div>
+           <div class="settings-group-card settings-appearance-group-card">
+             <div class="settings-group-heading">
+diff --git a/js/ui/theme/themeManager.js b/js/ui/theme/themeManager.js
+index ffebb31..8d1f490 100644
+--- a/js/ui/theme/themeManager.js
++++ b/js/ui/theme/themeManager.js
+@@ -251,6 +251,10 @@ export const ThemeManager = {
+     syncBrandWordmarks(themeName);
+     syncLoadingIndicatorPalette(colors);
+     document.documentElement.style.setProperty("color-scheme", "dark");
++    const glassEnabled = theme.glassAppearanceEnabled === true;
++    document.documentElement.classList.toggle("glass-ui", glassEnabled);
++    document.documentElement.dataset.nuvioGlass = glassEnabled ? "true" : "false";
++    document.body?.classList.toggle("glass-ui", glassEnabled);
+ 
+     if (!SUPPORTS_CSS_VARS) {
+       const colorMap = {
+diff --git a/package-lock.json b/package-lock.json
+index cc84c0b..7648934 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "nuvio-tv-smart",
+-  "version": "2.0.3",
++  "version": "2.1.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "nuvio-tv-smart",
+-      "version": "2.0.3",
++      "version": "2.1.0",
+       "dependencies": {
+         "assjs": "0.1.10",
+         "crypto-js": "^4.2.0",
+diff --git a/package.json b/package.json
+index 2204a48..9f8fa99 100644
+--- a/package.json
++++ b/package.json
+@@ -2,7 +2,7 @@
+   "name": "nuvio-tv-smart",
+   "private": true,
+   "type": "module",
+-  "version": "2.0.3",
++  "version": "2.1.0",
+   "engines": {
+     "node": "^22.22.3 || ^24.15.0 || >=26.0"
+   },
+diff --git a/scripts/fetch-samsung-smartview-runtime.sh b/scripts/fetch-samsung-smartview-runtime.sh
+new file mode 100755
+index 0000000..d15e836
+--- /dev/null
++++ b/scripts/fetch-samsung-smartview-runtime.sh
+@@ -0,0 +1,8 @@
++#!/usr/bin/env bash
++set -euo pipefail
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++mkdir -p "$ROOT/assets/libs"
++curl -fL --retry 3 --retry-delay 2 \
++  "https://raw.githubusercontent.com/SamsungDForum/SmartViewSDKIntegrateSample/8c84988149550293eb60a10d48bf4ea93b29ff98/Integrated_Device_Discovery_TV/0rLFmRVi9d.youtubetest/js/msf.min.js" \
++  -o "$ROOT/assets/libs/msf.min.js"
++sha256sum "$ROOT/assets/libs/msf.min.js"
+diff --git a/scripts/test-live-player-controls.mjs b/scripts/test-live-player-controls.mjs
+index 4ba36af..a03f0f3 100644
+--- a/scripts/test-live-player-controls.mjs
++++ b/scripts/test-live-player-controls.mjs
+@@ -314,7 +314,10 @@ const { createPlayerScreenMethods28 } =
+   await import("../js/ui/screens/player/playerScreenMethods-28-unbind-video-events.js");
+ const { createPlayerVideoLifecycleHandlers } =
+   await import("../js/ui/screens/player/playerVideoLifecycleHandlers.js");
+-test("control row shows available audio/subtitles and reports the actual play/pause action", () => {
++test("legacy control row shows available audio/subtitles and reports the actual play/pause action", () => {
++  const previousPlatform = Platform.current;
++  Platform.current = { name: "webos" };
++  try {
+   const s = {
+     ...createPlayerScreenMethods28(),
+     getPlaybackControlPaused: () => false,
+@@ -344,6 +347,9 @@ test("control row shows available audio/subtitles and reports the actual play/pa
+   );
+   s.getPlaybackControlPaused = () => true;
+   assert.equal(s.getControlDefinitions()[0].title, "Play");
++  } finally {
++    Platform.current = previousPlatform;
++  }
+ });
+ 
+ test("a track reload does not flip the OSD to Play on any TV", () => {
+@@ -426,7 +432,10 @@ test("a user pause during the startup gate survives the native pause event", ()
+ 
+ const { createPlayerScreenMethods68 } =
+   await import("../js/ui/screens/player/playerScreenMethods-68-load-subtitles.js");
+-test("More opens the first supported extra action and closes onto Play/Pause", () => {
++test("Tizen More opens the first mobile-ordered extra action and closes onto Play/Pause", () => {
++  const previousPlatform = Platform.current;
++  Platform.current = { name: "tizen" };
++  try {
+   for (const speeds of [[1], [1, 2]]) {
+     const s = {
+       ...createPlayerScreenMethods28(),
+@@ -443,7 +452,7 @@ test("More opens the first supported extra action and closes onto Play/Pause", (
+     s.performControlAction("more");
+     assert.equal(
+       s.getControlDefinitions()[s.controlFocusIndex].action,
+-      speeds.length > 1 ? "speed" : "aspect"
++      "aspect"
+     );
+     const expandedControls = s.getControlDefinitions();
+     const streamInfo = expandedControls.find((c) => c.action === "streamInfo");
+@@ -457,9 +466,15 @@ test("More opens the first supported extra action and closes onto Play/Pause", (
+     s.performControlAction("backFromMore");
+     assert.equal(s.getControlDefinitions()[s.controlFocusIndex].action, "playPause");
+   }
++  } finally {
++    Platform.current = previousPlatform;
++  }
+ });
+ 
+-test("a platform with a single aspect mode (webOS) hides Aspect Ratio and More focuses Stream info", () => {
++test("a platform with a single aspect mode (webOS) hides Aspect Ratio and More focuses Sources first", () => {
++  const previousPlatform = Platform.current;
++  Platform.current = { name: "webos" };
++  try {
+   const s = {
+     ...createPlayerScreenMethods28(),
+     ...createPlayerScreenMethods68(),
+@@ -476,10 +491,13 @@ test("a platform with a single aspect mode (webOS) hides Aspect Ratio and More f
+   s.performControlAction("more");
+   let actions = s.getControlDefinitions().map((c) => c.action);
+   assert.ok(!actions.includes("aspect"));
+-  assert.equal(actions[s.controlFocusIndex], "streamInfo");
++  assert.equal(actions[s.controlFocusIndex], "source");
+   s.aspectModes = [{ id: "ORIGINAL" }, { id: "STRETCH" }];
+   actions = s.getControlDefinitions().map((c) => c.action);
+   assert.ok(actions.includes("aspect"));
++  } finally {
++    Platform.current = previousPlatform;
++  }
+ });
+ 
+ const { createPlayerScreenMethods62 } =
+diff --git a/scripts/test-search-submit-parity.mjs b/scripts/test-search-submit-parity.mjs
+index f31b13f..cc7e2f6 100644
+--- a/scripts/test-search-submit-parity.mjs
++++ b/scripts/test-search-submit-parity.mjs
+@@ -1,6 +1,7 @@
+ import assert from "node:assert/strict";
+ import { readFile } from "node:fs/promises";
+ import vm from "node:vm";
++import * as tvSearchKeyboard from "../js/ui/screens/search/tvSearchKeyboard.js";
+ 
+ const fixtures = {
+   trimLeadingWhitespace: (value) => value.trimStart(),
+@@ -11,9 +12,10 @@ const fixtures = {
+   escapeHtml: String,
+   searchPosterStyle: () => "",
+   Router: { getCurrent: () => "search" },
+-  t: (_key, _params, fallback) => fallback
++  t: (_key, _params, fallback) => fallback,
++  Platform: { isTizen: () => false, isTv: () => false, isWebOS: () => false }
+ };
+-const context = vm.createContext({ fixtures, setTimeout, clearTimeout });
++const context = vm.createContext({ fixtures, tvSearchKeyboard, setTimeout, clearTimeout });
+ const methods = {};
+ for (const [number, name] of [
+   [1, "get-route-state-key"],
+@@ -27,9 +29,9 @@ for (const [number, name] of [
+   );
+   vm.runInContext(
+     source
+-      .replace(/^import .*;$/m, "const internals = fixtures;")
+-      .replace("export function", "function")
+-      .replace("const internals = fixtures;", `var internals = fixtures;`),
++      .replace(/^import \* as internals from .*;$/gm, "var internals = fixtures;")
++      .replace(/^import \{ TV_SEARCH_KEY_LAYOUT, renderTvSearchKeyboardMarkup, applyTvSearchKey \} from .*;$/gm, "const { TV_SEARCH_KEY_LAYOUT, renderTvSearchKeyboardMarkup, applyTvSearchKey } = tvSearchKeyboard;")
++      .replace(/^export function/gm, "function"),
+     context
+   );
+   Object.assign(methods, vm.runInContext(`createSearchScreenMethods${suffix}()`, context));
