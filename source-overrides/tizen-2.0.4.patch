@@ -1,0 +1,227 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,13 @@
++## 2.0.4
++
++### Samsung Tizen performance and Search UI update
++
++- Add a memory-aware HLS buffer budget for Tizen while retaining Samsung AVPlay native buffering defaults.
++- Cap concurrent artwork rescaling at two workers on Tizen and one on constrained or low-memory TVs.
++- Add a glass treatment to Search controls, with backdrop blur disabled on performance-constrained TVs.
++- Preserve the existing playback, profiles, subtitles, add-ons, services and TV navigation behavior.
++- Casting from Nuvio Mobile and manual manifest quality selection are not claimed in this release: neither implementation exists in the supplied Android TV source as a transferable feature.
++
+ ## 2.0.0
+ 
+ Nuvio TV Smart 2.0.0 brings the latest Android TV features to Samsung, LG, VIDAA and Fire TV (Vega OS), steadier live TV, faster resume and a lighter Home and source list.
+--- a/appinfo.json
++++ b/appinfo.json
+@@ -1,12 +1,17 @@
+ {
+   "id": "space.nuvio.webos",
+-  "version": "2.0.3",
++  "version": "2.0.4",
+   "vendor": "Nuvio Media",
+   "type": "web",
+   "main": "index.html",
+   "title": "Nuvio",
+   "appDescription": "Bring your sources together in one TV library.",
+-  "keywords": ["streaming", "video", "media", "tv"],
++  "keywords": [
++    "streaming",
++    "video",
++    "media",
++    "tv"
++  ],
+   "category": "entertainment",
+   "icon": "icon.png",
+   "largeIcon": "largeIcon.png",
+@@ -15,8 +20,14 @@
+   "handlesRelaunch": true,
+   "resolution": "1920x1080",
+   "transparent": false,
+-  "services": ["space.nuvio.webos.service"],
+-  "requiredPermissions": ["internet", "media.operation", "media.query"],
++  "services": [
++    "space.nuvio.webos.service"
++  ],
++  "requiredPermissions": [
++    "internet",
++    "media.operation",
++    "media.query"
++  ],
+   "requiredACG": [
+     "application.launcher",
+     "application.query",
+--- a/css/components-71.css
++++ b/css/components-71.css
+@@ -130,3 +130,52 @@
+ .detail-artwork-background .detail-comments-mode:not(.selected):not(.focused) {
+   background: rgba(255, 255, 255, 0.12);
+ }
++
++
++/* Search glass surface ported to the TV UI. Keep the effect compositor-only:
++   constrained Tizen generations use the translucent fallback without blur. */
++.search-header {
++  position: relative;
++  isolation: isolate;
++  border: 1px solid rgba(255, 255, 255, 0.13);
++  border-radius: 28px;
++  padding: 18px 22px;
++  margin-left: 48px;
++  margin-right: 48px;
++  background: linear-gradient(135deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035));
++  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 12px 32px rgba(0, 0, 0, 0.12);
++}
++
++.search-input-field,
++.search-discover-btn,
++.search-voice-btn,
++.search-clear-btn {
++  background: rgba(255, 255, 255, 0.075);
++  border-color: rgba(255, 255, 255, 0.14);
++  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
++}
++
++.search-input-field.focused,
++.search-discover-btn.focused,
++.search-voice-btn.focused,
++.search-clear-btn.focused {
++  background: rgba(var(--secondary-color-rgb-legacy), 0.17);
++  border-color: var(--secondary-color);
++  box-shadow: 0 0 0 2px rgba(var(--secondary-color-rgb-legacy), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
++}
++
++@supports (backdrop-filter: blur(1px)) {
++  body:not(.performance-constrained) .search-header,
++  body:not(.performance-constrained) .search-input-field,
++  body:not(.performance-constrained) .search-discover-btn,
++  body:not(.performance-constrained) .search-voice-btn,
++  body:not(.performance-constrained) .search-clear-btn {
++    -webkit-backdrop-filter: blur(18px) saturate(135%);
++    backdrop-filter: blur(18px) saturate(135%);
++  }
++}
++
++body.performance-constrained .search-header {
++  box-shadow: none;
++  background: rgba(255, 255, 255, 0.055);
++}
+--- a/js/core/player/playerControllerMethods-13-resolve-remote-media-source-type.js
++++ b/js/core/player/playerControllerMethods-13-resolve-remote-media-source-type.js
+@@ -8,6 +8,9 @@
+ import { createLiveStartPlaylistLoader } from "./liveHlsStart.js";
+ import { nudgeStuckLiveBuffer } from "./hlsStuckBuffer.js";
+ import { stripAudioAdaptationSets } from "./dashVideoOnlyManifest.js";
++import { getTizenHlsBufferPolicy } from "../../platform/tvPlaybackBufferPolicy.js";
++import { getDeviceMemoryGb } from "../../platform/tvPerformancePolicy.js";
++import { getTvRuntimePerformanceProfile } from "../../platform/tvRuntimePerformance.js";
+ import * as internals from "./playerController.js";
+ 
+ const HLS_MAX_NETWORK_RECOVERY_ATTEMPTS = 2;
+@@ -81,14 +84,19 @@
+         ? createDelayedAudioStreamController(Hls, this.currentStreamAudioDelay)
+         : null;
+       const mpegAudioController = createMpegAudioBufferController(Hls);
++      const hlsBufferPolicy = getTizenHlsBufferPolicy(
++        getTvRuntimePerformanceProfile(),
++        getDeviceMemoryGb(),
++        { maxBufferLength: HLS_MAX_BUFFER_SECONDS, backBufferLength: HLS_BACK_BUFFER_SECONDS }
++      );
+       return {
+         autoStartLoad: false,
+         enableWorker: !isWebOs,
+         lowLatencyMode: false,
+         initialLiveManifestSize: isWebOs && isLivePlayback ? WEBOS_LIVE_INITIAL_MANIFEST_SIZE : 1,
+-        backBufferLength: HLS_BACK_BUFFER_SECONDS,
+-        maxBufferLength: HLS_MAX_BUFFER_SECONDS,
+-        maxMaxBufferLength: HLS_MAX_BUFFER_SECONDS,
++        backBufferLength: hlsBufferPolicy.backBufferLength,
++        maxBufferLength: hlsBufferPolicy.maxBufferLength,
++        maxMaxBufferLength: hlsBufferPolicy.maxBufferLength,
+         maxBufferHole: 0.5,
+         // At a small hole between two live segments the default 0.1 s lands before the
+         // new video, and Tizen then goes back to the last keyframe: the viewer sees
+--- /dev/null
++++ b/js/platform/tvPlaybackBufferPolicy.js
+@@ -0,0 +1,20 @@
++/** Memory-aware HLS buffer budget for Tizen. AVPlay keeps Samsung's own model-specific
++ * native buffer defaults; this policy applies to the hls.js path only. */
++export function getTizenHlsBufferPolicy(profile = null, deviceMemoryGb = 0, defaults = {}) {
++  const fallback = {
++    maxBufferLength: Number(defaults.maxBufferLength) || 50,
++    backBufferLength: Number(defaults.backBufferLength) || 30
++  };
++  if (profile?.platform !== "tizen") return fallback;
++
++  const memory = Number(deviceMemoryGb) || 0;
++  if (profile.isPerformanceConstrained || profile.isMeasuredSlow || (memory > 0 && memory <= 1)) {
++    return { maxBufferLength: 16, backBufferLength: 4 };
++  }
++  if (profile.isLegacyTvRuntime || (memory > 0 && memory <= 2)) {
++    return { maxBufferLength: 22, backBufferLength: 6 };
++  }
++  // Unknown RAM is treated conservatively on Tizen: avoid retaining a 50s
++  // high-bitrate buffer, while keeping enough headroom for ordinary Wi-Fi.
++  return { maxBufferLength: 28, backBufferLength: 8 };
++}
+--- /dev/null
++++ b/js/platform/tvPlaybackBufferPolicy.test.mjs
+@@ -0,0 +1,23 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { getTizenHlsBufferPolicy } from "./tvPlaybackBufferPolicy.js";
++
++test("non-Tizen engines retain their configured HLS buffer values", () => {
++  assert.deepEqual(getTizenHlsBufferPolicy({ platform: "webos" }, 2, { maxBufferLength: 50, backBufferLength: 30 }), { maxBufferLength: 50, backBufferLength: 30 });
++});
++
++test("constrained and measured-slow Tizen devices use a small buffer budget", () => {
++  assert.deepEqual(getTizenHlsBufferPolicy({ platform: "tizen", isPerformanceConstrained: true }, 4), { maxBufferLength: 16, backBufferLength: 4 });
++  assert.deepEqual(getTizenHlsBufferPolicy({ platform: "tizen", isMeasuredSlow: true }, 4), { maxBufferLength: 16, backBufferLength: 4 });
++  assert.deepEqual(getTizenHlsBufferPolicy({ platform: "tizen" }, 1), { maxBufferLength: 16, backBufferLength: 4 });
++});
++
++test("legacy and 2 GB Tizen devices get a moderate buffer", () => {
++  assert.deepEqual(getTizenHlsBufferPolicy({ platform: "tizen", isLegacyTvRuntime: true }, 4), { maxBufferLength: 22, backBufferLength: 6 });
++  assert.deepEqual(getTizenHlsBufferPolicy({ platform: "tizen" }, 2), { maxBufferLength: 22, backBufferLength: 6 });
++});
++
++test("modern Tizen devices use a moderate default instead of the 50s ceiling", () => {
++  assert.deepEqual(getTizenHlsBufferPolicy({ platform: "tizen" }, 4), { maxBufferLength: 28, backBufferLength: 8 });
++  assert.deepEqual(getTizenHlsBufferPolicy({ platform: "tizen" }, 0), { maxBufferLength: 28, backBufferLength: 8 });
++});
+--- a/js/ui/images/tvPosterRescaler.js
++++ b/js/ui/images/tvPosterRescaler.js
+@@ -460,7 +460,8 @@
+     return 1;
+   }
+   const value = Number(cores) || 4;
+-  return Math.min(Math.max(value - 1, 1), 3);
++  const platformLimit = profile?.platform === "tizen" ? 2 : 3;
++  return Math.min(Math.max(value - 1, 1), platformLimit);
+ }
+ 
+ function workerCount() {
+--- a/js/ui/images/tvPosterRescaler.test.mjs
++++ b/js/ui/images/tvPosterRescaler.test.mjs
+@@ -261,6 +261,7 @@
+     1
+   );
+   assert.equal(artworkWorkerCount(4, 2, { isPerformanceConstrained: false }), 3);
++  assert.equal(artworkWorkerCount(8, 4, { platform: "tizen", isPerformanceConstrained: false }), 2);
+   assert.equal(artworkWorkerCount(4, 1, { isPerformanceConstrained: false }), 1);
+ });
+ 
+--- a/package.json
++++ b/package.json
+@@ -2,7 +2,7 @@
+   "name": "nuvio-tv-smart",
+   "private": true,
+   "type": "module",
+-  "version": "2.0.3",
++  "version": "2.0.4",
+   "engines": {
+     "node": "^22.22.3 || ^24.15.0 || >=26.0"
+   },
