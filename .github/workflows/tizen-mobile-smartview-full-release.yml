@@ -1,0 +1,204 @@
+name: Nuvio Tizen + Mobile Smart View Full Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tizen-mobile-smartview-full-release.yml'
+      - 'source-overrides/tizen-smartplayback-full.patch'
+      - 'source-overrides/mobile-smartview-cast.patch'
+      - 'source-overrides/TIZEN-2.1.0-REPORT.md'
+      - 'source-overrides/MOBILE-SMARTVIEW-REPORT.md'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nuvio-tizen-mobile-smartview-2.1.0
+  cancel-in-progress: true
+
+jobs:
+  build-tizen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download clean Tizen source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/work/tizen" "$RUNNER_TEMP/release"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/tizen-source.zip" \
+            'https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v2/NuvioTVSmart-main.zip'
+          unzip -q "$RUNNER_TEMP/tizen-source.zip" -d "$RUNNER_TEMP/work/tizen"
+          echo "TIZEN_ROOT=$RUNNER_TEMP/work/tizen/NuvioTVSmart-main" >> "$GITHUB_ENV"
+      - name: Apply Tizen feature port and fetch Samsung runtime
+        shell: bash
+        working-directory: ${{ runner.temp }}/work/tizen/NuvioTVSmart-main
+        run: |
+          set -euo pipefail
+          git apply --check "$GITHUB_WORKSPACE/source-overrides/tizen-smartplayback-full.patch"
+          git apply "$GITHUB_WORKSPACE/source-overrides/tizen-smartplayback-full.patch"
+          ./scripts/fetch-samsung-smartview-runtime.sh
+      - name: Build and test Tizen source
+        shell: bash
+        working-directory: ${{ runner.temp }}/work/tizen/NuvioTVSmart-main
+        run: |
+          set -euo pipefail
+          npm ci
+          (cd vega && npm ci)
+          npm test 2>&1 | tee "$RUNNER_TEMP/tizen-test.log"
+          npm run package:tizen
+      - name: Package WGT and clean source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          WGT_SOURCE="$(find "$TIZEN_ROOT" -maxdepth 2 -type f -name '*.wgt' | head -n 1)"
+          test -n "$WGT_SOURCE"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/original-tizen.wgt" \
+            'https://github.com/gogyloly50-ai/Nuvio/releases/download/Source-v2/NuvioTV-Tizen-2.0.3.wgt'
+          mkdir -p "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/wgt-stage" "$RUNNER_TEMP/source-tizen"
+          unzip -p "$RUNNER_TEMP/original-tizen.wgt" nuvio.env.js > "$RUNNER_TEMP/runtime/nuvio.env.js"
+          unzip -q "$WGT_SOURCE" -d "$RUNNER_TEMP/wgt-stage"
+          cp "$RUNNER_TEMP/runtime/nuvio.env.js" "$RUNNER_TEMP/wgt-stage/nuvio.env.js"
+          (cd "$RUNNER_TEMP/wgt-stage" && zip -qr "$RUNNER_TEMP/release/NuvioTV-Tizen-Full-2.1.0.wgt" .)
+          unzip -t "$RUNNER_TEMP/release/NuvioTV-Tizen-Full-2.1.0.wgt" >/dev/null
+          test "$(unzip -p "$RUNNER_TEMP/release/NuvioTV-Tizen-Full-2.1.0.wgt" nuvio.env.js | sha256sum | cut -d' ' -f1)" = "$(sha256sum "$RUNNER_TEMP/runtime/nuvio.env.js" | cut -d' ' -f1)"
+          rsync -a --exclude='.git' --exclude='.cache' --exclude='node_modules' --exclude='dist' --exclude='*.wgt' --exclude='assets/libs/msf.min.js' "$TIZEN_ROOT/" "$RUNNER_TEMP/source-tizen/"
+          mkdir -p "$RUNNER_TEMP/source-tizen/release-runtime"
+          cp "$RUNNER_TEMP/runtime/nuvio.env.js" "$RUNNER_TEMP/source-tizen/release-runtime/nuvio.env.js"
+          cp source-overrides/TIZEN-2.1.0-REPORT.md source-overrides/THIRD-PARTY-NOTICES.md source-overrides/BUILD-README.md "$RUNNER_TEMP/source-tizen/"
+          (cd "$RUNNER_TEMP/source-tizen" && zip -qr "$RUNNER_TEMP/release/NuvioTV-Tizen-Source-2.1.0.zip" .)
+          cp source-overrides/TIZEN-2.1.0-REPORT.md source-overrides/THIRD-PARTY-NOTICES.md source-overrides/BUILD-README.md "$RUNNER_TEMP/release/"
+          TESTS="$(awk '/^# tests /{v=$3} END{print v+0}' "$RUNNER_TEMP/tizen-test.log")"
+          PASSED="$(awk '/^# pass /{v=$3} END{print v+0}' "$RUNNER_TEMP/tizen-test.log")"
+          FAILED="$(awk '/^# fail /{v=$3} END{print v+0}' "$RUNNER_TEMP/tizen-test.log")"
+          cat > "$RUNNER_TEMP/release/TIZEN-BUILD-REPORT.md" <<REPORT
+          # Tizen 2.1.0 build result
+
+          - Source: clean NuvioTVSmart-main archive + `tizen-smartplayback-full.patch`.
+          - `npm ci`: passed.
+          - `npm test`: ${PASSED}/${TESTS} passed; ${FAILED} failed.
+          - WGT package integrity: passed.
+          - Existing `nuvio.env.js` SHA-256 preserved exactly.
+          - Samsung Smart View runtime: fetched from pinned Samsung sample revision.
+          - Signing: unsigned installer-input WGT; use Nuvio TV Installer for target DUID signing.
+          - Physical TV benchmark/Cast pairing: not performed by GitHub Actions.
+          REPORT
+          cp "$RUNNER_TEMP/tizen-test.log" "$RUNNER_TEMP/release/TIZEN-TEST-LOG.txt"
+          (cd "$RUNNER_TEMP/release" && sha256sum *.wgt *.zip *.md *.txt > SHA256SUMS-TIZEN.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tizen-artifacts
+          path: ${{ runner.temp }}/release/*
+          if-no-files-found: error
+
+  compile-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Download mobile source and apply Smart View sender
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/work/mobile" "$RUNNER_TEMP/release"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/mobile-source.zip" \
+            'https://github.com/gogyloly50-ai/Nuvio/releases/download/nuvio-smart-playback-full-4/Nuvio-Player-Controls-Source.zip'
+          unzip -q "$RUNNER_TEMP/mobile-source.zip" -d "$RUNNER_TEMP/work/mobile"
+          cd "$RUNNER_TEMP/work/mobile"
+          git apply --check "$GITHUB_WORKSPACE/source-overrides/mobile-smartview-cast.patch"
+          git apply "$GITHUB_WORKSPACE/source-overrides/mobile-smartview-cast.patch"
+          ./scripts/fetch-samsung-smartview-sdk.sh
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+      - name: Compile and test mobile Android sources
+        shell: bash
+        working-directory: ${{ runner.temp }}/work/mobile
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --no-configuration-cache -Pnuvio.android.distribution=full :composeApp:generateRuntimeConfigs
+          ./gradlew --no-daemon --no-configuration-cache -Pnuvio.android.distribution=full :composeApp:testAndroidHostTest :androidApp:assembleFullDebug --stacktrace 2>&1 | tee "$RUNNER_TEMP/mobile-test.log"
+      - name: Package mobile source and compile report
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source-mobile"
+          rsync -a --exclude='.git' --exclude='.gradle' --exclude='.kotlin' --exclude='build' --exclude='local.properties' --exclude='composeApp/libs/android-smartview-sdk-2.3.0.jar' "$RUNNER_TEMP/work/mobile/" "$RUNNER_TEMP/source-mobile/"
+          cp source-overrides/MOBILE-SMARTVIEW-REPORT.md source-overrides/THIRD-PARTY-NOTICES.md source-overrides/BUILD-README.md "$RUNNER_TEMP/source-mobile/"
+          (cd "$RUNNER_TEMP/source-mobile" && zip -qr "$RUNNER_TEMP/release/Nuvio-Mobile-SmartView-Source.zip" .)
+          cp source-overrides/MOBILE-SMARTVIEW-REPORT.md "$RUNNER_TEMP/release/"
+          cat > "$RUNNER_TEMP/release/MOBILE-COMPILE-REPORT.md" <<REPORT
+          # Mobile Smart View source compile
+
+          - Android source patch: applied.
+          - Samsung Smart View SDK: fetched from pinned Samsung sample revision for compile.
+          - Android host tests: passed.
+          - `:androidApp:assembleFullDebug`: compile validation only; the debug APK is not distributed.
+          - No release APK was assembled or signed; no private signing key was used in CI.
+          - Installable mobile update requires signing with a private, uncompromised Android release key.
+          REPORT
+          (cd "$RUNNER_TEMP/release" && sha256sum *.zip *.md > SHA256SUMS-MOBILE.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-artifacts
+          path: ${{ runner.temp }}/release/*
+          if-no-files-found: error
+
+  publish-release:
+    runs-on: ubuntu-latest
+    needs: [build-tizen, compile-mobile]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-artifacts'
+          path: release
+          merge-multiple: true
+      - name: Create consolidated report and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > release/BUILD-REPORT.md <<'REPORT'
+          # Nuvio Smart TV Sync 2.1.0
+
+          ## Delivered
+          - Tizen 2.1.0 WGT installer-input package and clean source archive.
+          - Mobile Smart View sender source archive and Android host-test report.
+          - Tizen/mobile feature reports, third-party notices, and SHA-256 manifests.
+
+          ## Important signing and test notes
+          - The Tizen WGT is not Samsung Store-signed; sign it for the target TV DUID with Nuvio TV Installer.
+          - No new mobile APK is included. The Smart View sender source compiles/tests in CI, but an installable mobile APK must be signed with a private Android release key.
+          - Automated tests do not replace a physical Samsung TV/phone pairing and playback test.
+          - Seek Preview and custom fonts were deliberately excluded.
+          REPORT
+          (cd release && sha256sum *.wgt *.zip *.md *.txt > SHA256SUMS.txt)
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: Nuvio-Tizen-Mobile-SmartView-2.1.0
+          target_commitish: main
+          name: Nuvio Tizen + Mobile Smart View 2.1.0
+          body_path: release/BUILD-REPORT.md
+          files: release/*
+          overwrite_files: true
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
